@@ -1,6 +1,6 @@
 # The members' site's storage on Cloudflare
 
-`functions/api/store.js` is the storage for the members' site. It runs on Cloudflare at the site's own address (`/api/store`), so it also works for members in mainland China, where Google is blocked.
+`src/api/store.js` is the storage for the members' site. It runs on Cloudflare at the site's own address (`/api/store`), so it also works for members in mainland China, where Google is blocked.
 
 ## What it keeps
 
@@ -17,18 +17,22 @@ Nothing private is written in the file. The words are typed into the Cloudflare 
 
 ## Setting it up (about ten minutes, once)
 
-These steps are done in the Cloudflare dashboard, in the same account and Pages project that serves the members' site.
+These steps are done in the Cloudflare dashboard, in the same account as the `ucghk-members` Worker that serves the members' site.
 
-The file is already in this repository, so Cloudflare deploys it with the site.
+The storage is already in this repository, so Cloudflare deploys it with the site.
 
 **1. Make the database.**
 In the Cloudflare dashboard open "D1 SQL database", choose "Create Database", give it a name such as `ucghk-members`, and choose "Create". Leave it empty. The storage makes its own tables the first time it is used.
 
-**2. Connect the database and set the words.**
-Open Workers & Pages, choose the members' site's Pages project, then Settings.
+On the database's page, copy its **Database ID** (a long code of letters, numbers and dashes).
 
-- Under **Bindings**, choose Add, then "D1 database". Variable name: `DB` (capital letters). Database: the one made in step 1. Save.
-- Under **Variables and Secrets**, choose Add for each line below, type the name and the value, choose "Encrypt", and save.
+**2. Connect the database.**
+Send the Database ID to Claude, who adds it to `wrangler.jsonc`. To do it yourself, follow the note at the bottom of `wrangler.jsonc`.
+Do not add the database under the Worker's Bindings in the dashboard: bindings come from `wrangler.jsonc`, and the next deploy would remove one added there.
+
+**3. Set the words.**
+Open Workers & Pages, choose the `ucghk-members` Worker, then Settings, then **Variables and Secrets**. Choose Add for each line below,
+choose the type "Secret", type the name and the value, and deploy. Secrets are kept from one deploy to the next.
 
 | Name | Value |
 |---|---|
@@ -39,10 +43,8 @@ Open Workers & Pages, choose the members' site's Pages project, then Settings.
 
 Capital letters and extra spaces in the words do not matter when someone types them.
 
-**3. Deploy again.**
-Settings only take effect on the next deployment. In the Pages project open Deployments and choose "Retry deployment" on the latest one, or simply push any change to GitHub.
-
 **4. Check it.**
+Saving the Database ID in GitHub makes Cloudflare build and publish the site again by itself, within a few minutes.
 Open the site's address followed by `/api/store` in a browser. It should show:
 
 ```
@@ -52,7 +54,7 @@ Open the site's address followed by `/api/store` in a browser. It should show:
 It never shows the words themselves.
 
 **5. Switch the site over.**
-Ask Claude to do this, or in `index.html`, in the settings near the top of the main script:
+Ask Claude to do this, or in `public/index.html`, in the settings near the top of the main script:
 
 - change `const REG_ENDPOINT='';` to `const REG_ENDPOINT='/api/store';`
 - change `const PASTOR_PREVIEW_KEY='k1ps08di';` to `const PASTOR_PREVIEW_KEY='';`

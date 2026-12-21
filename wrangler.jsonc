@@ -1,0 +1,32 @@
+// Cloudflare reads this file each time the main branch changes on GitHub, and publishes the site from it.
+{
+  // Must stay the same as the Worker's name in the Cloudflare dashboard, or the build fails.
+  "name": "ucghk-members",
+  "compatibility_date": "2026-06-01",
+
+  // The small script for the sermons and the storage. Everything else is plain files.
+  "main": "src/worker.js",
+
+  "assets": {
+    // The website itself: every file in this folder is served as it is, with the rules in public/_headers.
+    "directory": "./public",
+    "binding": "ASSETS",
+    // Only these addresses go to the script; all others are answered straight from public/.
+    "run_worker_first": ["/api/*", "/audio/*"]
+  },
+
+  // The R2 bucket that holds the sermon recordings. bucket_name must be the bucket's exact name in Cloudflare.
+  "r2_buckets": [
+    { "binding": "SERMONS", "bucket_name": "sermons" }
+  ]
+
+  // The storage's D1 database. Once the database has been made in Cloudflare (STORAGE.md, step 1),
+  // put a comma after the r2_buckets entry above and add these lines with the database's ID:
+  //
+  // "d1_databases": [
+  //   { "binding": "DB", "database_name": "ucghk-members", "database_id": "the ID shown on the database's page" }
+  // ]
+  //
+  // The words (MEMBER_WORD, PASTOR_WORD, ...) are not written here: they are encrypted secrets,
+  // set in the dashboard under the Worker's Settings > Variables and Secrets, and kept from one deploy to the next.
+}

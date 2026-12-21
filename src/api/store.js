@@ -1,6 +1,6 @@
 // /api/store
 // The members' site's storage, kept on Cloudflare at the same address as the site, so it also works where Google is blocked.
-// A Cloudflare Pages Function with a D1 database. The setup steps are in the README beside this folder.
+// Part of the site's Cloudflare Worker (src/worker.js sends /api/store here), with a D1 database. The setup steps are in STORAGE.md.
 //
 // What it does
 //   1. Saves every Festival registration from the Festival Registration page.
@@ -11,13 +11,13 @@
 //   5. Keeps the announcements for each Sabbath, entered with the entry code and shown to every member.
 //
 // Nothing private is written in this file. The words and the pastor's email are set in the Cloudflare dashboard
-// (this Pages project > Settings > Variables and Secrets), where only the account's owner can see them:
+// (the ucghk-members Worker > Settings > Variables and Secrets, as encrypted secrets), where only the account's owner can see them:
 //   MEMBER_WORD     the members' word, the same as on the site. Left out: the check is skipped.
 //   PASTOR_WORD     the pastor's word. Left out: every request that needs it is refused.
 //   ANNOUNCE_CODE   optional. A separate entry code for announcements. The pastor's word always works for them too.
 //   FEAST           optional. The heading for the list, such as "Feast of Tabernacles 2027".
 //   PASTOR_EMAIL, EMAIL_FROM, EMAIL_ACCOUNT_ID, EMAIL_API_TOKEN   optional, all four together: also email each message to the pastor.
-// The database is connected under Settings > Bindings > D1 database, with the variable name DB. Its tables are made here on first use.
+// The database is connected in wrangler.jsonc, under d1_databases, with the binding name DB. Its tables are made here on first use.
 //
 // Who can see the data
 //   The registrations and the messages: whoever types the pastor's word on the site, and the owner of the Cloudflare account. Nobody else.

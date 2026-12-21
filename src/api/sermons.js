@@ -1,6 +1,6 @@
 // GET /api/sermons
 // Lists the recordings in the Cloudflare R2 bucket "sermons", newest first, for the Sermons page.
-// The bucket is connected to this Pages project as the binding SERMONS (Settings > Bindings > R2 bucket).
+// The bucket is connected to the site as the binding SERMONS, in wrangler.jsonc.
 //
 // Each recording's title, date and speaker come from, in this order:
 //   1. custom metadata on the file in R2: title, title_zh, speaker, date (YYYY-MM-DD), kind, minutes
