@@ -13,12 +13,9 @@
     "binding": "ASSETS",
     // Only these addresses go to the script; all others are answered straight from public/.
     "run_worker_first": ["/api/*", "/audio/*"]
-  },
+  }
 
   // The R2 bucket that holds the sermon recordings. bucket_name must be the bucket's exact name in Cloudflare.
-  "r2_buckets": [
-    { "binding": "SERMONS", "bucket_name": "sermons" }
-  ]
 
   // The storage's D1 database. Once the database has been made in Cloudflare (STORAGE.md, step 1),
   // put a comma after the r2_buckets entry above and add these lines with the database's ID:
