@@ -21,6 +21,23 @@ project (Settings, Access policy), so members sign in with a code sent to their 
 | `manifest.json` | Lets members add the site to a phone's home screen |
 | `updates.csv` | Sermons and upcoming services, read by the page each time it opens |
 | `_headers`, `robots.txt` | The search-engine settings described above |
+| `functions/api/sermons.js` | `/api/sermons`: lists the recordings in the R2 bucket `sermons` for the Sermons page |
+| `functions/audio/[[path]].js` | `/audio/…`: plays one recording from the bucket, with jumping and resuming |
+
+## Sermons from R2
+
+The Sermons page lists every audio file in the Cloudflare R2 bucket `sermons`. Upload a recording to the bucket and it
+appears on the site the next time the page is opened; nothing in this repository needs to change.
+
+- **Connecting the bucket:** in this Pages project, Settings > Bindings > Add > R2 bucket, variable name `SERMONS`,
+  bucket `sermons`, for Production (and Preview if wanted). Then redeploy once. Until then the page uses the sheet alone.
+- **Naming a file:** `2026-12-19 Walking in the Light - Mr. Chan.mp3` gives the date, the title and the speaker. Put
+  "Sermonette" in the name for a sermonette. A name with no date takes the day it was uploaded.
+- **With the weekly updates sheet:** a recording is matched to the sheet's Sermon row with the same date (or the same
+  title, when one day has two). The sheet's title, speaker and minutes are kept, and the bucket supplies the audio.
+  While the sheet still holds the example rows, the bucket's recordings replace them.
+- **Custom metadata** on a file in R2 overrides the name: `title`, `title_zh`, `speaker`, `date` (YYYY-MM-DD), `kind`, `minutes`.
+- Do not add a `wrangler.toml` to this repository: it would replace the bindings set in the dashboard.
 
 ## Cloudflare Pages settings
 

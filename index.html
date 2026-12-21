@@ -865,6 +865,7 @@ const CAL_URL='';  // at launch: the public web address of holy-days.ics, such a
 const ANN_ENDPOINT='';  // web address that saves announcements typed in the "Enter announcements" pop-up into the weekly updates sheet. Empty: they stay on the device where they were typed.
 
 const UPDATES='updates.csv';  // the weekly updates sheet. At launch, put the sheet's "Publish to the web" CSV link here.
+const SERMONS_API='/api/sermons';  // the recordings in the Cloudflare R2 bucket "sermons" (functions/api/sermons.js). Empty: the sheet alone lists the sermons.
 let SVC={},ann=[],sample=true;  // filled from the weekly updates sheet; these built-in values show when it cannot be read
 
 let lang='en';
@@ -1377,6 +1378,26 @@ function applyUpdates(R){
   SVC=svc;ann=an;SERM=se;sample=ex;
   indexSerm();drawSerm();drawDay();return true}
 
+/* ---------- the recordings in the R2 bucket ---------- */
+// Each recording is matched to its Sermon row in the updates sheet by date (and by title when one day has more than one),
+// so the sheet's title and speaker are kept and the bucket supplies the audio. A recording with no row in the sheet is listed
+// with the title, date and speaker read from its file name. While the sheet still holds the example rows, the bucket's
+// recordings replace them. Inside Claude, or before the bucket is connected, the request fails and nothing changes.
+const normT=s=>String(s||'').toLowerCase().replace(/[^a-z0-9\u3400-\u9fff]+/g,'');
+function applyBucket(list){
+  if(!Array.isArray(list)||!list.length)return;
+  const rows=(sample?[]:SERM).map(x=>x.slice());
+  for(const f of list){
+    if(!f||!f.src||!f.date)continue;
+    if(rows.some(x=>x[7]===f.src))continue;
+    const open=rows.filter(x=>x[0]===f.date&&!x[7]),sameDay=list.filter(g=>g&&g.date===f.date).length;
+    const m=open.find(x=>normT(x[1])===normT(f.title))||(open.length===1&&sameDay===1?open[0]:null);
+    if(m){m[7]=f.src;if(!m[4]&&f.minutes)m[4]=f.minutes;if(!m[6]&&f.speaker)m[6]=f.speaker}
+    else rows.push([f.date,f.title,f.titleZh||'',f.kind||'Sermon',f.minutes||0,isHolyDate(f.date)||HOLYRX.test(f.kind||'')?1:0,f.speaker||'',f.src]);
+  }
+  rows.sort((a,b)=>b[0].localeCompare(a[0]));
+  SERM=rows;sample=false;indexSerm();drawSerm()}
+
 /* ---------- the storage script: registrations, the pastor's list, messages to the pastor ---------- */
 // Sent as plain text because a Google Apps Script web app refuses a JSON content type from a browser. The answer is JSON: {ok:true,…} or {ok:false,error:'…'}.
 async function sendStore(payload){
@@ -1487,7 +1508,9 @@ function pastorOff(){pastorWord=null;const d=el('plist-dlg');if(d.open)d.close()
 addPerson();drawSerm();drawStudies();drawCourse();drawCal();route();sum();
 drawDay();drawRoll();refreshHeard();
 setInterval(drawDay,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)drawDay()});
-if(UPDATES)fetch(UPDATES,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const R=csv(t);if(R.length>1)applyUpdates(R)}).catch(()=>{});
+const gotSheet=UPDATES?fetch(UPDATES,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const R=csv(t);if(R.length>1)applyUpdates(R)}).catch(()=>{}):Promise.resolve();
+const gotBucket=SERMONS_API?fetch(SERMONS_API,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>j&&j.ok?j.sermons:null).catch(()=>null):Promise.resolve(null);
+Promise.all([gotSheet,gotBucket]).then(([,list])=>{if(list)applyBucket(list)});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
