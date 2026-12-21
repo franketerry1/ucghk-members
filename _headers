@@ -1,3 +1,4 @@
-# Members' site: not for search engines.
+# Read by Cloudflare Pages and Netlify. Sends the "do not index" instruction with every file,
+# including pictures and the updates sheet, which cannot carry a tag of their own.
 /*
-  X-Robots-Tag: noindex, nofollow, noarchive
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex

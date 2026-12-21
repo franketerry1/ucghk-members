@@ -1,10 +1,10 @@
-Type,Date,Title,Speaker,Details,Link,Time,Minutes
-Examples,,These rows are examples,,"Delete this row once your own rows are in. While it is here, the site labels the sermons as samples.",,,
-Service,26 Dec 2026,,,,,,
-Service,2 Jan 2027,,,,,,
-Sermon,19 Dec 2026,Walking in the Light,,Sermon,,,48
-Sermon,12 Dec 2026,The Fruit of Patience,,Sermon,,,52
-Sermon,5 Dec 2026,Why the Sabbath Is a Delight,,Sermonette,,,18
-Sermon,28 Nov 2026,Preparing for Passover Starts Now,,Sermon,,,45
-Sermon,3 Oct 2026,The Eighth Day: Every Person Called,,Last Great Day,,,61
-Sermon,26 Sep 2026,A Foretaste of the Kingdom,,Feast of Tabernacles,,,55
+Type,Date,Title,Speaker,Details,Link,Time,Minutes,Scripture
+Examples,,These rows are examples,,"Delete this row once your own rows are in. While it is here, the site labels the sermons as samples.",,,,
+Service,26 Dec 2026,,,,,,,
+Service,2 Jan 2027,,,,,,,
+Sermon,19 Dec 2026,Walking in the Light,,Sermon,,,48,1 John 1:5-7
+Sermon,12 Dec 2026,The Fruit of Patience,,Sermon,,,52,Galatians 5:22-23; James 5:7-8
+Sermon,5 Dec 2026,Why the Sabbath Is a Delight,,Sermonette,,,18,Isaiah 58:13-14
+Sermon,28 Nov 2026,Preparing for Passover Starts Now,,Sermon,,,45,1 Corinthians 11:27-28
+Sermon,3 Oct 2026,The Eighth Day: Every Person Called,,Last Great Day,,,61,John 7:37-38; Revelation 20:11-12
+Sermon,26 Sep 2026,A Foretaste of the Kingdom,,Feast of Tabernacles,,,55,Leviticus 23:39-43; Isaiah 11:6-9

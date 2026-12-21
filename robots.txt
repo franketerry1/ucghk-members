@@ -1,3 +1,19 @@
-# Members' site: not for search engines.
+# Members site: keep every page out of search engines.
+#
+# Google, Bing (which also supplies Yahoo and DuckDuckGo), Yandex and Apple obey the
+# "noindex" instruction on each page, but only if they are allowed to read the page.
+# Blocking them here would hide that instruction, and the address could still be listed.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Slurp
+User-agent: DuckDuckBot
+User-agent: YandexBot
+User-agent: Applebot
+Allow: /
+
+# Every other crawler, including other search engines and AI crawlers, is told to stay out.
+# The one exception is the Holy Day calendar file, so that calendar services can fetch it
+# when a member subscribes to it.
 User-agent: *
+Allow: /holy-days.ics
 Disallow: /

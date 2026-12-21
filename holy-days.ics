@@ -1,0 +1,173 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//UCG Hong Kong//Members//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Holy Days
+NAME:Holy Days
+X-WR-CALDESC:God's Holy Days for 2027 and 2028\, from the United Churc
+ h of God\, Hong Kong members' site.
+REFRESH-INTERVAL;VALUE=DURATION:P1W
+X-PUBLISHED-TTL:P1W
+BEGIN:VEVENT
+UID:2027-04-21-passover@ucghk-members
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20270421
+DTEND;VALUE=DATE:20270422
+SUMMARY:Passover
+DESCRIPTION:Observed the evening it begins. Begins at sunset the eveni
+ ng before: Tue 20 Apr\, 6:45 pm in Hong Kong.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-22-first-day-of-unleavened-bread@ucghk-members
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20270422
+DTEND;VALUE=DATE:20270423
+SUMMARY:First Day of Unleavened Bread
+DESCRIPTION:Holy Day. Begins at sunset the evening before: Wed 21 Apr\
+ , 6:46 pm in Hong Kong.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-28-last-day-of-unleavened-bread@ucghk-members
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20270428
+DTEND;VALUE=DATE:20270429
+SUMMARY:Last Day of Unleavened Bread
+DESCRIPTION:Holy Day. Begins at sunset the evening before: Tue 27 Apr\
+ , 6:48 pm in Hong Kong.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-13-pentecost@ucghk-members
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20270613
+DTEND;VALUE=DATE:20270614
+SUMMARY:Pentecost
+DESCRIPTION:Holy Day. Begins at sunset the evening before: Sat 12 Jun\
+ , 7:07 pm in Hong Kong.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-10-02-feast-of-trumpets@ucghk-members
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20271002
+DTEND;VALUE=DATE:20271003
+SUMMARY:Feast of Trumpets
+DESCRIPTION:Holy Day. Begins at sunset the evening before: Fri 1 Oct\,
+  6:12 pm in Hong Kong.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-10-11-day-of-atonement@ucghk-members
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20271011
+DTEND;VALUE=DATE:20271012
+SUMMARY:Day of Atonement
+DESCRIPTION:Holy Day\, a day of fasting. Begins at sunset the evening 
+ before: Sun 10 Oct\, 6:03 pm in Hong Kong.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-10-16-feast-of-tabernacles@ucghk-members
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20271016
+DTEND;VALUE=DATE:20271023
+SUMMARY:Feast of Tabernacles
+DESCRIPTION:Seven days\, 16 to 22 October\; the first is a Holy Day. B
+ egins at sunset the evening before: Fri 15 Oct\, 5:59 pm in Hong Kong
+ .
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-10-23-last-great-day@ucghk-members
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20271023
+DTEND;VALUE=DATE:20271024
+SUMMARY:Last Great Day
+DESCRIPTION:Holy Day. Begins at sunset the evening before: Fri 22 Oct\
+ , 5:53 pm in Hong Kong.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-04-10-passover@ucghk-members
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20280410
+DTEND;VALUE=DATE:20280411
+SUMMARY:Passover
+DESCRIPTION:Observed the evening it begins. Begins at sunset the eveni
+ ng before: Sun 9 Apr\, 6:42 pm in Hong Kong.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-04-11-first-day-of-unleavened-bread@ucghk-members
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20280411
+DTEND;VALUE=DATE:20280412
+SUMMARY:First Day of Unleavened Bread
+DESCRIPTION:Holy Day. Begins at sunset the evening before: Mon 10 Apr\
+ , 6:42 pm in Hong Kong.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-04-17-last-day-of-unleavened-bread@ucghk-members
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20280417
+DTEND;VALUE=DATE:20280418
+SUMMARY:Last Day of Unleavened Bread
+DESCRIPTION:Holy Day. Begins at sunset the evening before: Sun 16 Apr\
+ , 6:44 pm in Hong Kong.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-06-04-pentecost@ucghk-members
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20280604
+DTEND;VALUE=DATE:20280605
+SUMMARY:Pentecost
+DESCRIPTION:Holy Day. Begins at sunset the evening before: Sat 3 Jun\,
+  7:05 pm in Hong Kong.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-09-21-feast-of-trumpets@ucghk-members
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20280921
+DTEND;VALUE=DATE:20280922
+SUMMARY:Feast of Trumpets
+DESCRIPTION:Holy Day. Begins at sunset the evening before: Wed 20 Sept
+ \, 6:21 pm in Hong Kong.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-09-30-day-of-atonement@ucghk-members
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20280930
+DTEND;VALUE=DATE:20281001
+SUMMARY:Day of Atonement
+DESCRIPTION:Holy Day\, a day of fasting. Begins at sunset the evening 
+ before: Fri 29 Sept\, 6:13 pm in Hong Kong.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-10-05-feast-of-tabernacles@ucghk-members
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20281005
+DTEND;VALUE=DATE:20281012
+SUMMARY:Feast of Tabernacles
+DESCRIPTION:Seven days\, 5 to 11 October\; the first is a Holy Day. Be
+ gins at sunset the evening before: Wed 4 Oct\, 6:08 pm in Hong Kong.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-10-12-last-great-day@ucghk-members
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20281012
+DTEND;VALUE=DATE:20281013
+SUMMARY:Last Great Day
+DESCRIPTION:Holy Day. Begins at sunset the evening before: Wed 11 Oct\
+ , 6:01 pm in Hong Kong.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

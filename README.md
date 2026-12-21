@@ -16,13 +16,16 @@ project (Settings, Access policy), so members sign in with a code sent to their 
 
 | Path | What it is |
 |---|---|
-| `index.html` | The whole site: English and Chinese (the switch is in the header) |
+| `index.html` | The whole site, in English |
 | `img/` | The night-sky banner photographs and the app icons |
+| `fonts/` | The site's two typefaces (Hanken Grotesk and Literata, SIL Open Font License), served from the site itself so the lettering also loads where Google is blocked |
+| `holy-days.ics` | The Holy Days as a calendar file, for members to add to their phones |
 | `manifest.json` | Lets members add the site to a phone's home screen |
 | `updates.csv` | Sermons and upcoming services, read by the page each time it opens |
 | `_headers`, `robots.txt` | The search-engine settings described above |
 | `functions/api/sermons.js` | `/api/sermons`: lists the recordings in the R2 bucket `sermons` for the Sermons page |
 | `functions/audio/[[path]].js` | `/audio/…`: plays one recording from the bucket, with jumping and resuming |
+| `functions/api/store.js` | `/api/store`: the site's storage (Festival registrations, the pastor's list, messages to the pastor, speakers, announcements) in a Cloudflare D1 database. Setup steps: [STORAGE.md](STORAGE.md) |
 
 ## Sermons from R2
 
@@ -48,6 +51,13 @@ appears on the site the next time the page is opened; nothing in this repository
 
 ## Settings to fill in before launch
 
-These are near the top of the main script in `index.html`: `MAIN` (the public site's address), `PREVIEW_TOOLS`
-(set to `false`), `REG_ENDPOINT` and `ANN_ENDPOINT` (the Google Sheet storage script), `CAL_URL`, and
-`WHATSAPP_GROUP`. The members' word is set just above `</head>`.
+These are near the top of the main script in `index.html`: `MAIN` (the public site's address), `CAL_URL`,
+`WHATSAPP_GROUP`, and the pastor's WeChat ID in `PASTOR`. `PREVIEW_TOOLS` is already `false`. The members' word is set
+in the small script just above `</head>`.
+
+**Storage:** `REG_ENDPOINT` stays empty until the D1 database and the words are set up in Cloudflare (see
+[STORAGE.md](STORAGE.md)). Then set it to `'/api/store'` and empty `PASTOR_PREVIEW_KEY`. Until then registrations,
+messages and the pastor's list show as a design preview and nothing is saved.
+
+The pastor's word and the members' word for the storage are set as encrypted secrets in the Cloudflare dashboard,
+never in this repository.
