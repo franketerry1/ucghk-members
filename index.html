@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-22 07:15 Alaska time -->
+<!-- build 2026-12-22 07:20 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -335,7 +335,9 @@ section.feast-info{padding-bottom:0}
 .fi-addcal{display:grid;gap:12px;margin:16px -22px -20px;padding:18px 22px 20px;background:var(--navy);border-top:1px solid var(--navy)}   /* add the Feast schedule to a phone: offered only once someone has registered (the thank-you screen and "You are registered") */
 :is(.fi-card,.done-box,.reg-have) .fi-addcal .fi-addcal-h{color:#fff;font-size:17px;font-weight:700}
 :is(.fi-card,.done-box,.reg-have) .fi-addcal p{color:#D4DDEB}
-.btn.android{background:#3DDC84;color:#04210F}   /* the calendar buttons: iPhone in gold, Android in green */
+/* the calendar buttons have colours of their own, chosen to sit well with the navy and gold: iPhone in soft lavender (the opposite of gold on the colour wheel), Android in sea green (a neighbour of navy) */
+.btn.ios{background:#C9B8F5;color:#1D1443}
+.btn.android{background:#7FD8C4;color:#05261F}
 .fi-addcal-b{display:flex;gap:10px;flex-wrap:wrap}
 .fi-addcal-b .btn{min-width:170px}
 .fi-addcal-steps{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:14px 18px;color:#D4DDEB}
@@ -923,7 +925,7 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
       <div class="acts"><a class="btn navy" href="#contact">Contact the pastor</a><button type="button" class="linkbtn" id="reg-another">Register another household</button><button type="button" class="linkbtn" id="reg-clear" hidden>Clear this note</button></div>
       <div class="fi-addcal">
         <div><p class="fi-addcal-h">Add the Feast schedule to your phone</p><p>Every service, dinner and sunset time of the Feast goes into your phone's calendar. Choose your phone.</p></div>
-        <div class="fi-addcal-b"><button class="btn" type="button" id="hcal-ios">iPhone or iPad</button><button class="btn android" type="button" id="hcal-android">Android</button></div>
+        <div class="fi-addcal-b"><button class="btn ios" type="button" id="hcal-ios">iPhone or iPad</button><button class="btn android" type="button" id="hcal-android">Android</button></div>
         <div class="fi-addcal-steps" id="hcal-steps" role="status" hidden></div>
         <p class="fi-addcal-pc"><button type="button" id="hcal-pc">On a computer? Save the calendar file</button></p>
       </div>
@@ -992,7 +994,7 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
       <button class="btn ghost" type="button" id="again"><span class="en">Start a new registration</span></button>
       <div class="fi-addcal">
         <div><p class="fi-addcal-h">Add the Feast schedule to your phone</p><p>Every service, dinner and sunset time of the Feast goes into your phone's calendar. Choose your phone.</p></div>
-        <div class="fi-addcal-b"><button class="btn" type="button" id="dcal-ios">iPhone or iPad</button><button class="btn android" type="button" id="dcal-android">Android</button></div>
+        <div class="fi-addcal-b"><button class="btn ios" type="button" id="dcal-ios">iPhone or iPad</button><button class="btn android" type="button" id="dcal-android">Android</button></div>
         <div class="fi-addcal-steps" id="dcal-steps" role="status" hidden></div>
         <p class="fi-addcal-pc"><button type="button" id="dcal-pc">On a computer? Save the calendar file</button></p>
       </div>
@@ -1027,7 +1029,7 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
     <div class="addcal">
       <div><h2>Add the Holy Days to your phone</h2><p id="addcal-p">Put every Holy Day into your phone's calendar. Choose your phone.</p></div>
       <label class="addcal-sab"><input type="checkbox" id="cal-sab"><span id="cal-sab-t">Also add the weekly Sabbath service</span></label>
-      <div class="addcal-b"><button class="btn" type="button" id="cal-ios">iPhone or iPad</button><button class="btn android" type="button" id="cal-android">Android</button></div>
+      <div class="addcal-b"><button class="btn ios" type="button" id="cal-ios">iPhone or iPad</button><button class="btn android" type="button" id="cal-android">Android</button></div>
       <div class="addcal-steps" id="cal-steps" role="status" hidden></div>
       <p class="addcal-pc"><button type="button" id="ics-cal">On a computer? Save the calendar file</button></p>
     </div>
