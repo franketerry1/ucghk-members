@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-22 09:37 Alaska time -->
+<!-- build 2026-12-22 09:42 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -1598,6 +1598,9 @@ function quizWeek(){const wk=Math.floor((hk().today.getTime()/864e5+4)/7);
   const order=all.map((_,i)=>i);for(let i=n-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
   const pick=all[order[((wk%n)+n)%n]],st=pick.s,L=(QUIZ[st[1]]||[]).map(q=>({st,q}));
   return {wk,st,g:pick.g,L}}
+// the quiz record kept on this phone or computer. A record from the earlier six-question quiz (no version mark) is dropped, so an old "6 of 6" never shows against a five-question quiz.
+const QUIZ_V=2;
+function quizRec(){const r=store.get('m-quiz');if(r&&r.v===QUIZ_V)return r;if(r)store.del('m-quiz');return null}
 // the streak: how many weeks in a row the quiz has been finished on this phone or computer (last week's streak still counts until this week is over)
 function quizStreak(r,wk){return r&&(r.lastWk===wk||r.lastWk===wk-1)?r.streak||1:0}
 function quizBadges(r,wk){const st=quizStreak(r,wk),be=r&&r.bestEver;if(!st&&!be)return'';
@@ -1605,7 +1608,7 @@ function quizBadges(r,wk){const st=quizStreak(r,wk),be=r&&r.bestEver;if(!st&&!be
 // the one-line teaser on the home page, under the two tiles
 function quizTease(st,mine,n){const t=el('quiz-tease-t'),g=el('quiz-tease-go');if(!t)return;
   t.textContent=mine?`You scored ${mine.score} of ${mine.of} on ${st[2]}.`:`${n} questions on ${st[2]}.`;g.textContent=mine?'Take it again':'Start'}
-function quizIntro(){const {wk,st,g,L}=quizWeek(),b=el('quiz-body'),r=store.get('m-quiz');qz=null;
+function quizIntro(){const {wk,st,g,L}=quizWeek(),b=el('quiz-body'),r=quizRec();qz=null;
   el('quiz-lede').innerHTML=`${['No','One','Two','Three','Four','Five','Six','Seven'][L.length]||L.length} questions on one In Black and White study. Each answer comes with the verse that shows it. A new study every Sunday.`;
   const mine=r&&r.wk===wk?r:null;
   b.innerHTML=`<p class="qz-from">This week's study: <a href="${MAIN}${st[1]}" data-p="${st[1]}" data-g="${esc(g)}">${esc(st[2])}</a> <span>(${esc(g)})</span></p>`
@@ -1632,11 +1635,11 @@ function quizAnswer(k){const {L,i}=qz,{st,q}=L[i],ok=k===0;if(ok)qz.score++;
     <div class="qz-acts" style="margin-top:16px"><button type="button" class="btn" id="qz-next">${last?'See your score':'Next question'}</button></div>`;
   el('qz-res').focus({preventScroll:true});
   el('qz-next').addEventListener('click',()=>{if(last)quizEnd();else{qz.i++;quizAsk(true)}})}
-function quizEnd(){const {wk,st,L,score}=qz,of=L.length,old=store.get('m-quiz')||{};
+function quizEnd(){const {wk,st,L,score}=qz,of=L.length,old=quizRec()||{};
   const best=Math.max(score,old.wk===wk?old.best||old.score||0:0);
   const streak=old.lastWk===wk?old.streak||1:old.lastWk===wk-1?(old.streak||1)+1:1;   // weeks in a row
   const ob=old.bestEver,bestEver=!ob||score/of>ob.score/ob.of||(score/of===ob.score/ob.of&&score>ob.score)?{score,of}:ob;
-  const rec={wk,score,of,best,at:Date.now(),streak,lastWk:wk,bestEver};store.set('m-quiz',rec);
+  const rec={v:QUIZ_V,wk,score,of,best,at:Date.now(),streak,lastWk:wk,bestEver};store.set('m-quiz',rec);
   const msg=score===of?'Excellent! Every answer right.':score>=of-1?'Well done!':score>=2?'Good effort. The verses are worth a second look.':'The study is there to read. Try again after reading it.';
   el('quiz-body').innerHTML=`<p class="qz-k">Your score</p><p class="qz-score" id="qz-score" tabindex="-1">${score} of ${of}</p><p class="qz-msg">${msg}</p>${quizBadges(rec,wk)}
     <p class="qz-note">A new study comes on Sunday.</p>
@@ -1650,7 +1653,7 @@ function drawProg(){if(!el('prog'))return;
   el('pg-st').textContent=ns;el('pg-st-t').textContent=`of ${all.length} studies done`;
   el('pg-ls').textContent=nl;el('pg-ls-t').textContent=`of ${LESSONS.length} lessons done`;
   el('pg-bk').textContent=nb;el('pg-bk-t').textContent=`of ${bks.length} booklets read`;
-  const r=store.get('m-quiz'),wk=Math.floor((hk().today.getTime()/864e5+4)/7),st=quizStreak(r,wk),be=r&&r.bestEver;
+  const r=quizRec(),wk=Math.floor((hk().today.getTime()/864e5+4)/7),st=quizStreak(r,wk),be=r&&r.bestEver;
   el('pg-qz-n').textContent=st;el('pg-qz-t').textContent=(st===1?'week of the quiz so far':'weeks of the quiz in a row')+(be?` · best ${be.score} of ${be.of}`:'')}
 function drawRoll(){
   const wk=Math.floor((hk().today.getTime()/864e5+4)/7),R=readAll();
