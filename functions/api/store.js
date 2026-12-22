@@ -3,7 +3,8 @@
 // A Cloudflare Pages Function with a D1 database. The setup steps are in the README beside this folder.
 //
 // What it does
-//   1. Saves every Festival registration from the Festival Registration page.
+//   1. Saves every Festival registration from the Festival Registration page, and emails the person who registered
+//      a summary of their registration (once email is set up, see the README).
 //   2. Hands the list of everyone who has registered to the site, only when the pastor's word has been typed on the entry screen.
 //   3. Keeps "Send a message" notes from the Contact the pastor page, to be read under the pastor's word.
 //      It can also email each one to the pastor; that part is optional (see the README).
@@ -16,7 +17,8 @@
 //   PASTOR_WORD     the pastor's word. Left out: every request that needs it is refused.
 //   ANNOUNCE_CODE   optional. A separate entry code for announcements. The pastor's word always works for them too.
 //   FEAST           optional. The heading for the list, such as "Feast of Tabernacles 2027".
-//   PASTOR_EMAIL, EMAIL_FROM, EMAIL_ACCOUNT_ID, EMAIL_API_TOKEN   optional, all four together: also email each message to the pastor.
+//   EMAIL_FROM, EMAIL_ACCOUNT_ID, EMAIL_API_TOKEN   all three together: email each person who registers a summary of their registration.
+//   PASTOR_EMAIL    optional, with the three above: also email each message to the pastor.
 // The database is connected under Settings > Bindings > D1 database, with the variable name DB. Its tables are made here on first use.
 //
 // Who can see the data
@@ -54,6 +56,7 @@ export async function onRequestGet({ env }) {
     database: env.DB ? 'connected' : 'not connected yet (binding DB)',
     membersWord: env.MEMBER_WORD ? 'set' : 'not set',
     pastorsWord: env.PASTOR_WORD ? 'set' : 'not set',
+    confirmationEmail: sendReady(env) ? 'set' : 'not set yet (EMAIL_FROM, EMAIL_ACCOUNT_ID, EMAIL_API_TOKEN)',
     emailToPastor: emailReady(env) ? 'set' : 'not set (optional)',
   });
 }
@@ -83,7 +86,7 @@ export async function handleStore(request, env, ctx) {
     if (action === 'add' || action === 'remove') return json(await announce(env, d, action));
     // with the members' word
     if (env.MEMBER_WORD && !(await same(d.word, env.MEMBER_WORD))) return json({ ok: false, error: 'word' });
-    if (action === 'register') return json(await register(env, d));
+    if (action === 'register') return json(await register(env, d, ctx));
     if (action === 'message') return json(await message(env, d, ctx));
     if (action === 'speakers') return json({ ok: true, speakers: await speakers(env.DB), announcements: await announcements(env.DB) });
     return json({ ok: false, error: 'action' });
@@ -94,12 +97,13 @@ export async function handleStore(request, env, ctx) {
 }
 
 /* ---------- 1. save a registration ---------- */
-async function register(env, d) {
-  const household = line(d.household, 80);
+async function register(env, d, ctx) {
+  const household = line(d.household, 80), email = line(d.email, 120);
   const people = (Array.isArray(d.people) ? d.people : []).slice(0, 40)
     .map(p => ({ name: line(p && p.name, 80), age: line(p && p.age, 3), baptized: String(p && p.bap) === 'yes' ? 'Yes' : 'No' }))
     .filter(p => p.name);
   if (!household || !people.length) return { ok: false, error: 'missing' };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: 'email' };   // the email is needed: the confirmation goes there
 
   const now = Date.now();
   if (await bump(env.DB, 'registrations', now) > MAX_REGISTRATIONS_PER_DAY) return { ok: false, error: 'busy' };
@@ -114,12 +118,44 @@ async function register(env, d) {
   await db.batch([
     db.prepare(`INSERT INTO registrations (id, received, household, email, phone, language, people, adults, children, who, site, arriving, leaving, nights, accommodation, meals, serving, notes)
                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18)`)
-      .bind(id, t.slice(0, 16), household, line(d.email, 120), line(d.phone, 40), line(d.language, 30), people.length, people.length - children, children, who,
+      .bind(id, t.slice(0, 16), household, email, line(d.phone, 40), line(d.language, 30), people.length, people.length - children, children, who,
         site, arriving, leaving, Math.max(0, Math.min(999, Math.round(Number(d.nights)) || 0)), line(d.accommodation, 160), line(d.meals, 200), line(d.serving, 300), text(d.notes, 2000)),
     ...people.map(p => db.prepare('INSERT INTO people (reg_id, household, name, age, baptized, site, arriving, leaving) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)')
       .bind(id, household, p.name, p.age, p.baptized, site, arriving, leaving)),
   ]);
-  return { ok: true, id };
+  // The registration is saved. The confirmation email is an extra, so a failure there does not lose it.
+  if (sendReady(env)) {
+    const sending = sendEmail(env, email, 'Your registration for the ' + feastName(env), confirmation(env, d, id, household, email, people), 'the confirmation to ' + email);
+    if (ctx && ctx.waitUntil) ctx.waitUntil(sending); else await sending;
+  }
+  return { ok: true, id, email: sendReady(env) ? 'on' : 'off' };
+}
+
+const feastName = env => env.FEAST || 'Feast of Tabernacles 2027';
+
+/** The summary emailed to the person who registered. It is written here from what was saved, not taken from the page. */
+function confirmation(env, d, id, household, email, people) {
+  const none = v => { const x = line(v, 300); return x && x !== '\u2014' ? x : 'None'; };
+  return [
+    'Thank you for registering for the ' + feastName(env) + '. This is a summary of your registration.',
+    '',
+    'Reference: ' + id,
+    'Household: ' + household,
+    'Email: ' + email,
+    'Phone: ' + (line(d.phone, 40) || 'None'),
+    'Preferred language: ' + (line(d.language, 30) || 'None'),
+    '',
+    'Who is coming (' + people.length + '):',
+    ...people.map(p => '  - ' + p.name + (p.age ? ', ' + p.age : '') + (p.baptized === 'Yes' ? ', baptized' : '')),
+    '',
+    'Meals and needs: ' + none(d.meals),
+    'Offering to serve: ' + none(d.serving),
+    'Notes: ' + (text(d.notes, 2000) || 'None'),
+    '',
+    'To change anything, contact the Festival coordinator or the pastor.',
+    '',
+    'United Church of God, Hong Kong',
+  ].join('\n');
 }
 
 /* ---------- 2. hand the list to the site when the pastor's word is typed ---------- */
@@ -195,22 +231,26 @@ async function messageList(db) {
   return r.map(m => ({ id: m.id, received: m.received, name: m.name || '', reply: m.reply || '', message: m.message || '' }));
 }
 
-const emailReady = env => !!(env.PASTOR_EMAIL && env.EMAIL_FROM && env.EMAIL_ACCOUNT_ID && env.EMAIL_API_TOKEN);
+const sendReady = env => !!(env.EMAIL_FROM && env.EMAIL_ACCOUNT_ID && env.EMAIL_API_TOKEN);   // what any email needs
+const emailReady = env => !!(env.PASTOR_EMAIL && sendReady(env));                              // and, for messages, the pastor's address
 
-/** Optional: also sends the message to the pastor's email through Cloudflare Email Service. */
-async function emailPastor(env, name, reply, body) {
+/** Optional: also sends the message to the pastor's email. */
+function emailPastor(env, name, reply, body) {
+  return sendEmail(env, env.PASTOR_EMAIL, 'Members site: a message from ' + name,
+    'From: ' + name + '\nAnswer at: ' + reply + '\n\n' + body + '\n\nSent from the Contact the pastor page of the members site. It is also kept in the pastor\'s view of the site.', 'the pastor');
+}
+
+/** Sends one plain-text email through Cloudflare Email Service. A failure is logged and never thrown. */
+async function sendEmail(env, to, subject, body, what) {
   try {
     const r = await fetch('https://api.cloudflare.com/client/v4/accounts/' + encodeURIComponent(env.EMAIL_ACCOUNT_ID) + '/email/sending/send', {
       method: 'POST',
       headers: { authorization: 'Bearer ' + env.EMAIL_API_TOKEN, 'content-type': 'application/json' },
-      body: JSON.stringify({
-        to: env.PASTOR_EMAIL, from: env.EMAIL_FROM, subject: 'Members site: a message from ' + name,
-        text: 'From: ' + name + '\nAnswer at: ' + reply + '\n\n' + body + '\n\nSent from the Contact the pastor page of the members site. It is also kept in the pastor\'s view of the site.',
-      }),
+      body: JSON.stringify({ to, from: env.EMAIL_FROM, subject, text: body }),
     });
-    if (!r.ok) console.error('The email to the pastor was not accepted:', r.status, (await r.text()).slice(0, 300));
+    if (!r.ok) console.error('The email to ' + what + ' was not accepted:', r.status, (await r.text()).slice(0, 300));
   } catch (err) {
-    console.error('The email to the pastor could not be sent:', err);
+    console.error('The email to ' + what + ' could not be sent:', err);
   }
 }
 
