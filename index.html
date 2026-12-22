@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-22 06:02 Alaska time -->
+<!-- build 2026-12-22 06:03 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -1086,7 +1086,7 @@ const FEAST={year:2027,
     '2027-10-19':['Morning service begins at 10:00 am'],
     '2027-10-20':['Morning service begins at 10:00 am'],
     '2027-10-21':['Morning service begins at 10:00 am'],
-    '2027-10-22':['Morning service begins at 10:00 am'],
+    '2027-10-22':['Morning service begins at 10:00 am','Last Great Day dinner begins at 6:00 pm'],
     '2027-10-23':['Morning service begins at 10:00 am','Afternoon service begins at 2:00 pm']},
   services:{}                 // service times by date, such as {'2027-10-15':'7:30 pm','2027-10-16':'10:30 am and 2:30 pm'}
 };
@@ -1436,7 +1436,7 @@ function drawFeast(){
   for(let i=0;i<7;i++)rows.push([add(d1,i),i?`Day ${i+1}`:'First day','',!i]);
   rows.push([add(d1,7),'Last Great Day','',1]);
   let missing=0;
-  el('fi-days').innerHTML=rows.map(([d,n,sm,holy])=>{const k=iso(d),t=(SVC[k]&&SVC[k].time)||FEAST.services[k]||'';if(!t)missing++;
+  el('fi-days').innerHTML=rows.map(([d,n,sm,holy])=>{const k=iso(d),t=(SVC[k]&&SVC[k].time)||FEAST.services[k]||'';if(!t&&!(FEAST.dayNotes||{})[k]&&!(k===iso(eve)&&FEAST.openingService))missing++;   // a day whose lines give its times counts as known
     sm=[sm,...((FEAST.dayNotes||{})[k]||[]).map(esc)].filter(Boolean).join('<br>');
     return `<li class="${holy?'holy':''}"><span class="d">${fmt(d,{weekday:'short',day:'numeric',month:'short'})}</span><span class="n"><b>${n}</b>${sm?`<small>${sm}</small>`:''}</span><span class="t">${esc(t)}</span></li>`}).join('');
   el('fi-days-note').textContent=missing===rows.length?'Service times will be posted here when they are confirmed.':'The other service times will be posted here when they are confirmed.';
