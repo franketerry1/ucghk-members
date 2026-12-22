@@ -63,6 +63,8 @@ After this, registrations, messages, speakers and announcements are real, and th
 
 ## Safeguards built in
 
+- Members see only how many people have registered for the Feast (a number on the Feast page), never any names or details.
+
 - The pastor's word is checked on Cloudflare, never in the page. After 20 wrong words within 15 minutes, every word is refused until 15 minutes have passed. Members can still register and send messages during that time.
 - At most 40 messages and 200 registrations are accepted in one day, to keep a flood out.
 - Speakers and announcements older than 14 days are no longer sent to the site.
@@ -104,7 +106,7 @@ The D1 database is included in Cloudflare's free plan: 5 million rows read a day
 
 ## What was tested
 
-The storage was run on Cloudflare's own local runtime (the same engine as the live service) with a real D1 database file: 65 checks of the storage by itself, 13 of the email to the pastor and the not-set-up cases, 15 of the registration confirmation email, and 22 with the site's page talking to it (a member registers and is told their reference, sends a message and enters an announcement; the pastor's word opens the list and the messages; a second member's phone sees the speaker and announcement and nothing private).
+The storage was run on Cloudflare's own local runtime (the same engine as the live service) with a real D1 database file: 67 checks of the storage by itself, 13 of the email to the pastor and the not-set-up cases, 15 of the registration confirmation email, and 22 with the site's page talking to it (a member registers and is told their reference, sends a message and enters an announcement; the pastor's word opens the list and the messages; a second member's phone sees the speaker and announcement and nothing private).
 
 Not tested: a live Cloudflare account, the live email service, and access from mainland China.
 

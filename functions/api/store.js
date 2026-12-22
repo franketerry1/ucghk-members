@@ -24,6 +24,7 @@
 // Who can see the data
 //   The registrations and the messages: whoever types the pastor's word on the site, and the owner of the Cloudflare account. Nobody else.
 //   The speakers' names and the announcements: every member, on the home page.
+//   How many people have registered (a number only, no names): every member, on the Feast page.
 //   The pastor's word is checked here, never on the site, and too many wrong tries close the door for a while.
 
 const MAX_WRONG_TRIES = 20;            // after this many wrong words...
@@ -88,7 +89,7 @@ export async function handleStore(request, env, ctx) {
     if (env.MEMBER_WORD && !(await same(d.word, env.MEMBER_WORD))) return json({ ok: false, error: 'word' });
     if (action === 'register') return json(await register(env, d, ctx));
     if (action === 'message') return json(await message(env, d, ctx));
-    if (action === 'speakers') return json({ ok: true, speakers: await speakers(env.DB), announcements: await announcements(env.DB) });
+    if (action === 'speakers') return json({ ok: true, speakers: await speakers(env.DB), announcements: await announcements(env.DB), coming: await coming(env.DB) });
     return json({ ok: false, error: 'action' });
   } catch (err) {
     console.error(err);
@@ -271,6 +272,12 @@ async function speaker(env, d) {
 }
 
 /** The speakers from two weeks ago onward, as { '2026-12-26': 'Name' }. Members' pages ask for this to show "Speaker". */
+/** How many have registered for the Feast so far, for the Feast page: the numbers only, never names. */
+async function coming(db) {
+  const r = await db.prepare('SELECT COUNT(*) AS h, COALESCE(SUM(people), 0) AS p FROM registrations').first();
+  return { people: Number(r && r.p) || 0, households: Number(r && r.h) || 0 };
+}
+
 async function speakers(db) {
   const r = (await db.prepare('SELECT sabbath, speaker FROM speakers WHERE sabbath >= ?1 ORDER BY sabbath').bind(day(Date.now() - KEEP_DAYS * 86400000)).all()).results || [];
   const map = {};
