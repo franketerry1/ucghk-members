@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-22 06:46 Alaska time -->
+<!-- build 2026-12-22 06:53 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -233,6 +233,9 @@ legend{font-weight:600;font-size:19px;padding:0 8px}
 label.f{display:grid;gap:6px;font-weight:500;font-size:15px}
 label.f small{font-weight:400;color:var(--mute)}
 input[type=text],input[type=email],input[type=tel],input[type=date],input[type=number],input[type=password],select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+/* what members type: near-black and semi-bold in every fill-in box. Set as a fixed colour, with Safari's own text colour setting too, so no browser or dark mode can make it faint */
+:is(input[type=text],input[type=email],input[type=tel],input[type=date],input[type=number],input[type=password],select,textarea){color:#0E1726;-webkit-text-fill-color:#0E1726;caret-color:#16305C;font-weight:600;opacity:1}
+:is(input,textarea)::placeholder{color:#5F6671;-webkit-text-fill-color:#5F6671;font-weight:400;opacity:1}
 textarea{min-height:96px;resize:vertical}
 .people{display:grid;gap:10px}
 .person{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.2fr) auto;gap:10px;align-items:end;padding-bottom:10px;border-bottom:1px dashed var(--line)}
@@ -283,6 +286,8 @@ textarea{min-height:96px;resize:vertical}
 .feast-cta .btn{min-height:56px;padding:0 34px;font-size:18px;font-weight:700}
 @media(max-width:560px){.feast-cta .btn{width:100%}}
 /* the questions card beside the schedule */
+.fi-card p.fi-book{margin-top:14px}
+.fi-book .btn{width:100%;min-height:52px;font-size:17px;font-weight:700}
 .fi-ask-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .fi-ask-b .btn{flex:1 1 150px}
 .fi-ask-b .btn{font-size:17px;font-weight:700;min-height:52px}
@@ -301,7 +306,7 @@ textarea{min-height:96px;resize:vertical}
 .sum-send{width:100%;margin-top:18px;min-height:52px;font-size:17px;font-weight:700}
 @media(max-width:900px){.sum-send{display:none}}
 /* the calendar box on the thank-you screen */
-.done-box .fi-addcal{margin:24px 0 0;border-radius:16px}
+:is(.done-box,.reg-have) .fi-addcal{margin:24px 0 0;border-radius:16px}
 /* the registration form, made easy to see for members with limited sight: a heading over the form, each part under a navy band like the Feast cards,
    white fields with dark borders, larger labels and tick boxes, and a large send button */
 .reg-head{grid-column:1/-1;margin-bottom:-10px}
@@ -309,7 +314,7 @@ textarea{min-height:96px;resize:vertical}
 #reg legend{float:left;margin:0 -22px;padding:13px 22px 12px;background:var(--navy);color:#fff;font-size:20px;font-weight:700;line-height:1.25}
 #reg label.f{align-content:start;font-size:16.5px;font-weight:600;color:var(--ink)}
 #reg label.f small{font-size:15px;font-weight:400;color:var(--ink2)}
-#reg :is(input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea){min-height:52px;border:2px solid #6B7A93;background:#fff;color:var(--ink);font-size:17px}
+#reg :is(input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea){min-height:52px;border:2px solid #6B7A93;background:#fff;color:#0E1726;-webkit-text-fill-color:#0E1726;font-size:18px;font-weight:600}
 #reg :is(input,select,textarea):focus-visible{border-color:var(--navy);outline:3px solid var(--gold);outline-offset:2px;border-radius:10px}
 #reg .opts label{border:2px solid #7F8DA5;font-size:16px;font-weight:500;color:var(--ink);min-height:48px}
 #reg .opts input{width:22px;height:22px}
@@ -325,20 +330,20 @@ section.feast-info{padding-bottom:0}
 /* the Day of Atonement, above Feast information, in the same card and rows as the daily schedule */
 .fi-atone{margin:0 0 36px}
 @media(max-width:560px){.fi-atone{margin-bottom:28px}}
-.fi-addcal{display:grid;gap:12px;margin:16px -22px -20px;padding:18px 22px 20px;background:var(--navy);border-top:1px solid var(--navy)}   /* add the Feast schedule to a phone, at the foot of the Daily schedule */
-:is(.fi-card,.done-box) .fi-addcal .fi-addcal-h{color:#fff;font-size:17px;font-weight:700}
-:is(.fi-card,.done-box) .fi-addcal p{color:#D4DDEB}
+.fi-addcal{display:grid;gap:12px;margin:16px -22px -20px;padding:18px 22px 20px;background:var(--navy);border-top:1px solid var(--navy)}   /* add the Feast schedule to a phone: offered only once someone has registered (the thank-you screen and "You are registered") */
+:is(.fi-card,.done-box,.reg-have) .fi-addcal .fi-addcal-h{color:#fff;font-size:17px;font-weight:700}
+:is(.fi-card,.done-box,.reg-have) .fi-addcal p{color:#D4DDEB}
 .fi-addcal-b .btn.navy{background:#EEF2F8;color:var(--navy)}
 .fi-addcal-b .btn.navy:hover{background:#fff}
 .fi-addcal-b{display:flex;gap:10px;flex-wrap:wrap}
 .fi-addcal-b .btn{min-width:170px}
 .fi-addcal-steps{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:14px 18px;color:#D4DDEB}
-:is(.fi-card,.done-box) .fi-addcal-steps .h{color:#fff;font-weight:600;font-size:17px}
+:is(.fi-card,.done-box,.reg-have) .fi-addcal-steps .h{color:#fff;font-weight:600;font-size:17px}
 .fi-addcal-steps b{color:#fff}
 .fi-addcal-steps ol{margin:6px 0 0;padding-left:22px}
 .fi-addcal-steps li{margin:4px 0}
-:is(.fi-card,.done-box) .fi-addcal-steps .n{font-size:14.5px;margin-top:8px}
-:is(.fi-card,.done-box) .fi-addcal-pc button{background:none;border:0;padding:4px 0;color:#D4DDEB;font-size:14.5px;font-weight:600;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+:is(.fi-card,.done-box,.reg-have) .fi-addcal-steps .n{font-size:14.5px;margin-top:8px}
+:is(.fi-card,.done-box,.reg-have) .fi-addcal-pc button{background:none;border:0;padding:4px 0;color:#D4DDEB;font-size:14.5px;font-weight:600;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
 @media(max-width:520px){.fi-addcal-b .btn{flex:1 1 100%}}
 .fi-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;margin-bottom:18px}
 .fi-head h2{margin:0}
@@ -607,7 +612,7 @@ html.locked .gate{display:grid;place-items:center;min-height:calc(100vh / var(--
 .gate-card h1{margin:0 0 10px;font-size:30px;line-height:1.1;letter-spacing:-.015em;color:var(--ink)}
 .gate-card p{margin:0 0 18px;color:var(--ink2);font-size:16.5px;line-height:1.5}
 .gate-card label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
-.gate-card input{display:block;width:100%;min-height:54px;padding:0 16px;font:inherit;font-size:19px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px}
+.gate-card input{display:block;width:100%;min-height:54px;padding:0 16px;font:inherit;font-size:19px;font-weight:600;color:#0E1726;-webkit-text-fill-color:#0E1726;background:var(--bg);border:1.5px solid var(--line);border-radius:12px}
 .gate-card input:focus{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--navy)}
 .gate-card .gate-err{margin:10px 0 0;color:var(--seal);font-weight:600;font-size:15.5px}
 .gate-card .btn{width:100%;margin:18px 0 20px;background:var(--navy);color:#fff;font-size:17px;min-height:54px}
@@ -898,13 +903,7 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
     </div>
     <div class="fi-head"><h2>Feast information</h2><button type="button" class="linkbtn" id="fi-jump">Go to the registration form</button></div>
     <div class="fi-grid">
-      <div class="fi-card"><h3>Daily schedule</h3><ol id="fi-days"></ol><p class="tba" id="fi-days-note" hidden></p>
-        <div class="fi-addcal">
-          <div><p class="fi-addcal-h">Add this schedule to your phone</p><p>Every service, dinner and sunset time above goes into your phone's calendar. Choose your phone.</p></div>
-          <div class="fi-addcal-b"><button class="btn navy" type="button" id="fcal-ios">iPhone or iPad</button><button class="btn navy" type="button" id="fcal-android">Android</button></div>
-          <div class="fi-addcal-steps" id="fcal-steps" role="status" hidden></div>
-          <p class="fi-addcal-pc"><button type="button" id="fcal-pc">On a computer? Save the calendar file</button></p>
-        </div></div>
+      <div class="fi-card"><h3>Daily schedule</h3><ol id="fi-days"></ol><p class="tba" id="fi-days-note" hidden></p></div>
       <div class="fi-side">
         <div class="fi-card"><h3>Where we meet</h3><div id="fi-hall"></div></div>
         <div class="fi-card"><h3>Hotel</h3><div id="fi-hotel"></div></div>
@@ -921,6 +920,12 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
       <p id="reg-have-p"></p>
       <p id="reg-have-n"></p>
       <div class="acts"><a class="btn navy" href="#contact">Contact the pastor</a><button type="button" class="linkbtn" id="reg-another">Register another household</button><button type="button" class="linkbtn" id="reg-clear" hidden>Clear this note</button></div>
+      <div class="fi-addcal">
+        <div><p class="fi-addcal-h">Add the Feast schedule to your phone</p><p>Every service, dinner and sunset time of the Feast goes into your phone's calendar. Choose your phone.</p></div>
+        <div class="fi-addcal-b"><button class="btn navy" type="button" id="hcal-ios">iPhone or iPad</button><button class="btn navy" type="button" id="hcal-android">Android</button></div>
+        <div class="fi-addcal-steps" id="hcal-steps" role="status" hidden></div>
+        <p class="fi-addcal-pc"><button type="button" id="hcal-pc">On a computer? Save the calendar file</button></p>
+      </div>
     </div>
     <form id="reg" novalidate>
       <p class="draft-note" id="draft-note" role="status" hidden>We kept what you typed last time, on this phone or computer. <button type="button" class="linkbtn" id="draft-clear">Start over with an empty form</button></p>
@@ -1161,7 +1166,7 @@ const FEAST={year:2027,
   hallAddress:'',             // the hall's street address with its city. Filled in: a "Get directions" link is shown under the hall's name
   hotel:'Best Western Plus',  // the Feast hotel
   hotelBooking:'',            // how to book: the group rate, the booking code, the date to book by
-  hotelLink:'',               // the hotel's booking page (https://…)
+  hotelLink:'https://www.bestwesternplushotelhongkong.com/en/index.html',   // the hotel's booking page (https://…). Filled in: a "Book now" button is shown
   openingService:'7:00 pm',   // shown under Opening night in the daily schedule: "Opening night services begin at …"
   dayNotes:{                  // extra lines under a day in the daily schedule, by date
     '2027-10-16':['Morning service begins at 10:00 am','Afternoon service begins at 2:00 pm'],
@@ -1534,7 +1539,7 @@ function drawFeast(){
   el('fi-days-note').hidden=!missing;
   const tba=t=>`<p class="tba">${t}</p>`,link=u=>/^https?:\/\//i.test(u)?esc(u):'';
   el('fi-hall').innerHTML=FEAST.hall?`<p><b>${esc(FEAST.hall)}</b></p>`+(FEAST.hallAddress?`<p>${esc(FEAST.hallAddress)}</p><p><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(FEAST.hallAddress)}" target="_blank" rel="noopener">Get directions</a></p>`:''):tba('The hall for the Feast is to be announced.');
-  el('fi-hotel').innerHTML=(FEAST.hotel?`<p><b>${esc(FEAST.hotel)}</b></p>`:'')+(FEAST.hotelBooking?`<p>${esc(FEAST.hotelBooking)}</p>`:tba(FEAST.hotel?'Booking details are to be announced.':'The Feast hotel is to be announced.'))+(link(FEAST.hotelLink)?`<p><a href="${link(FEAST.hotelLink)}" target="_blank" rel="noopener">Book a room</a></p>`:'');
+  el('fi-hotel').innerHTML=(FEAST.hotel?`<p><b>${esc(FEAST.hotel)}</b></p>`:'')+(FEAST.hotelBooking?`<p>${esc(FEAST.hotelBooking)}</p>`:link(FEAST.hotelLink)?'':tba(FEAST.hotel?'Booking details are to be announced.':'The Feast hotel is to be announced.'))+(link(FEAST.hotelLink)?`<p class="fi-book"><a class="btn navy" href="${link(FEAST.hotelLink)}" target="_blank" rel="noopener">Book now</a></p>`:'');
 }
 {const go=()=>(el('reg-have').hidden?el('reg-head'):el('reg-have')).scrollIntoView({behavior:'smooth',block:'start'});el('fi-jump').addEventListener('click',go);el('hero-reg').addEventListener('click',go)}
 // A registration made from this phone or computer is remembered here: how many people, the site, the dates and the reference. Names, email and phone are not kept.
@@ -1722,7 +1727,7 @@ async function saveIcs(text=icsText(),file=CAL_FILE){   // hands a calendar file
   el('ics-cal').addEventListener('click',async()=>{const r=await saveIcs();if(r!=='ok')return failed(r);steps('The calendar file is saved.',[],'Open <b>holy-days.ics</b> to add the dates to your calendar.')});
 }
 
-// the Feast schedule's calendar buttons: under the Daily schedule (fcal) and on the thank-you screen (dcal)
+// the Feast schedule's calendar buttons, offered only after registering: on the thank-you screen (dcal) and in "You are registered" (hcal)
 function feastCalButtons(k){
   const box=el(k+'-steps'),steps=calSteps(box),file=()=>`feast-schedule-${FEAST.year}.ics`;
   const save=async()=>{const r=await saveIcs(feastIcs(),file());if(r==='ok')return true;
@@ -1731,7 +1736,7 @@ function feastCalButtons(k){
   el(k+'-android').addEventListener('click',async()=>{if(await save())steps('On your Android phone',[`When the download finishes, tap <b>Open</b>. You can also find <b>${file()}</b> in your Files or Downloads app.`,'Choose <b>Calendar</b> if your phone asks which app to use.','Confirm when Calendar asks to add the events.'],'If the file will not open, update the Google Calendar app and try again.')});
   el(k+'-pc').addEventListener('click',async()=>{if(await save())steps('The calendar file is saved.',[],`Open <b>${file()}</b> to add the Feast times to your calendar.`)});
 }
-feastCalButtons('fcal');feastCalButtons('dcal');
+feastCalButtons('dcal');feastCalButtons('hcal');
 
 /* ---------- sermons ---------- */
 const PLAY='<span class="play"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg></span>';
