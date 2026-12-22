@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-22 09:23 Alaska time -->
+<!-- build 2026-12-22 09:37 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -472,12 +472,12 @@ section.feast-info{padding-bottom:0}
 .day .d{text-align:center;border-radius:12px;background:var(--navy-soft);padding:8px 0}
 .day .d b{display:block;font-size:30px;line-height:1}.day .d span{font-size:16px;color:var(--ink2);font-weight:600}
 .day h3{margin:0 0 2px}.day p{margin:0;color:var(--ink2);font-size:16px}
-.day .t{text-align:right;font-size:16px;color:var(--ink2)}.day .t b{color:var(--ink);font-size:16px}
+.day .t{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:flex-end;font-size:16px;color:var(--ink2)}.day .t b{color:var(--ink);font-size:16px}.day .t .tt{display:block}   /* when the day begins and when it ends, side by side on a computer and one under the other on a phone */
 .day.next{border:2px solid var(--gold)}.day.next .d{background:var(--gold);color:#1B1606}.day.next .d span{color:#1B1606}
 .day.past{opacity:.55}
-.day p.sv{margin-top:7px;color:var(--ink);font-size:16px}.day p.sv b{color:var(--navy);font-weight:700;margin-right:6px}.day p.sv.tba{color:var(--mute);font-size:16px}
+.day p.sv{margin-top:7px;color:var(--ink);font-size:16px}.day p.sv b{color:var(--navy);font-weight:700;margin-right:6px}
 .day.feast .d{background:var(--navy);color:#fff}.day.feast .d span{color:#D4DDEB}
-@media(max-width:640px){.day{grid-template-columns:72px minmax(0,1fr);gap:14px}.day .t{grid-column:2;text-align:left}.day .d b{font-size:24px}}
+@media(max-width:640px){.day{grid-template-columns:72px minmax(0,1fr);gap:14px}.day .t{grid-column:2;justify-content:flex-start}.day .d b{font-size:24px}}
 .tag{display:inline-block;font-size:16px;font-weight:600;background:var(--gold);color:#1B1606;border-radius:99px;padding:2px 9px;margin-left:8px;vertical-align:middle}
 .feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--navy-soft);border-radius:22px;padding:30px}
 @media(max-width:860px){.feature{grid-template-columns:1fr}}
@@ -1869,18 +1869,17 @@ document.getElementById('again').addEventListener('click',()=>{clearForm();el('r
 
 /* ---------- calendar ---------- */
 // A Holy Day's service: a Service row for that date in the weekly updates sheet gives its time (Time column) and place (Details column; the usual hall when left empty).
-// Until a row is there, the day says the details are to be announced.
-const hdService=(date,past)=>{const v=SVC[date];
-  if(v&&(v.time||v.place))return `<p class="sv"><b>Service</b> ${esc([v.time,v.place||SERVICE.place].filter(Boolean).join(' · '))}</p>`;
-  return past?'':'<p class="sv tba">Service time and place to be announced</p>'};
+// Until a row is there, the day shows no service line.
+const hdService=date=>{const v=SVC[date];
+  return v&&(v.time||v.place)?`<p class="sv"><b>Service</b> ${esc([v.time,v.place||SERVICE.place].filter(Boolean).join(' · '))}</p>`:''};
 let yr=today.getUTCFullYear()>=2028?2028:2027;
 function drawCal(){
   document.getElementById('years').innerHTML=Object.keys(HD).map(y=>`<button class="chip" type="button" data-y="${y}" aria-pressed="${+y===yr}" style="background:${+y===yr?'var(--gold)':'transparent'};color:${+y===yr?'#1B1606':'#fff'};border-color:rgba(255,255,255,.4)">${y}</button>`).join('');
   const next=[...HD[2027],...HD[2028]].find(h=>D(h[0])>=today);
-  document.getElementById('cal').innerHTML=HD[yr].map(h=>{const d=D(h[0]),eve=add(d,-1),isNext=next&&next[0]===h[0],past=d<today;
+  document.getElementById('cal').innerHTML=HD[yr].map(h=>{const d=D(h[0]),eve=add(d,-1),end=add(d,h[1]==='Feast of Tabernacles'?6:0),isNext=next&&next[0]===h[0],past=d<today;   // a day ends at sunset on its date; the Feast runs seven days, so it ends on the seventh
     return `<div class="day${isNext?' next':''}${past?' past':''}${h[5]?' feast':''}"><div class="d"><b>${d.getUTCDate()}</b><span>${fmt(d,{month:'short'})}</span></div>
-    <div><h3>${T(h[1],h[2])}${isNext?`<span class="tag">${T('Next','下一個')}</span>`:''}</h3><p>${T(h[3],h[4])} · ${fmt(d,{weekday:'long'})}</p>${hdService(h[0],past)}</div>
-    <div class="t">${T('Begins at sunset','日落開始')}<br><b>${fmt(eve,{weekday:'short',day:'numeric',month:'short'})} · ${hm(sunset(eve))}</b></div></div>`}).join('');
+    <div><h3>${T(h[1],h[2])}${isNext?`<span class="tag">${T('Next','下一個')}</span>`:''}</h3><p>${T(h[3],h[4])} · ${fmt(d,{weekday:'long'})}</p>${hdService(h[0])}</div>
+    <div class="t"><span class="tt">${T('Begins at sunset','日落開始')}<br><b>${fmt(eve,{weekday:'short',day:'numeric',month:'short'})} · ${hm(sunset(eve))}</b></span><span class="tt">${T('Ends at sunset','日落結束')}<br><b>${fmt(end,{weekday:'short',day:'numeric',month:'short'})} · ${hm(sunset(end))}</b></span></div></div>`}).join('');
 }
 document.getElementById('years').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b){yr=+b.dataset.y;drawCal()}});
 document.getElementById('copy-cal').addEventListener('click',async()=>{
