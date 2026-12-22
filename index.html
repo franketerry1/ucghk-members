@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-22 06:59 Alaska time -->
+<!-- build 2026-12-22 07:00 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -232,8 +232,9 @@ legend{font-weight:600;font-size:19px;padding:0 8px}
 @media(max-width:620px){.row{grid-template-columns:1fr}}
 label.f{display:grid;gap:6px;font-weight:500;font-size:15px}
 label.f small{font-weight:400;color:var(--mute)}
-input[type=text],input[type=email],input[type=tel],input[type=date],input[type=number],input[type=password],select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
-/* what members type: near-black and semi-bold in every fill-in box. Set as a fixed colour, with Safari's own text colour setting too, so no browser or dark mode can make it faint */
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=number],input[type=password],select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid #8C99B0;border-radius:10px;background:#fff}
+/* what members type: near-black and semi-bold on a white box in every fill-in box. Both are fixed colours (not the light-or-dark page colours), with Safari's own text colour setting too,
+   because Safari on a Mac in dark mode gave the boxes their dark-mode colours: dark box behind dark text, or light text on a white box */
 :is(input[type=text],input[type=email],input[type=tel],input[type=date],input[type=number],input[type=password],select,textarea){color:#0E1726;-webkit-text-fill-color:#0E1726;caret-color:#16305C;font-weight:600;opacity:1}
 :is(input,textarea)::placeholder{color:#5F6671;-webkit-text-fill-color:#5F6671;font-weight:400;opacity:1}
 textarea{min-height:96px;resize:vertical}
@@ -612,7 +613,7 @@ html.locked .gate{display:grid;place-items:center;min-height:calc(100vh / var(--
 .gate-card h1{margin:0 0 10px;font-size:30px;line-height:1.1;letter-spacing:-.015em;color:var(--ink)}
 .gate-card p{margin:0 0 18px;color:var(--ink2);font-size:16.5px;line-height:1.5}
 .gate-card label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
-.gate-card input{display:block;width:100%;min-height:54px;padding:0 16px;font:inherit;font-size:19px;font-weight:600;color:#0E1726;-webkit-text-fill-color:#0E1726;background:var(--bg);border:1.5px solid var(--line);border-radius:12px}
+.gate-card input{display:block;width:100%;min-height:54px;padding:0 16px;font:inherit;font-size:19px;font-weight:600;color:#0E1726;-webkit-text-fill-color:#0E1726;background:#fff;border:2px solid #6B7A93;border-radius:12px}
 .gate-card input:focus{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--navy)}
 .gate-card .gate-err{margin:10px 0 0;color:var(--seal);font-weight:600;font-size:15.5px}
 .gate-card .btn{width:100%;margin:18px 0 20px;background:var(--navy);color:#fff;font-size:17px;min-height:54px}
