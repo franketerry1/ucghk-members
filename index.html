@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-22 05:45 Alaska time -->
+<!-- build 2026-12-22 05:47 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -870,7 +870,7 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
           <b class="opt-h" id="meals-h">Meals</b>
           <div class="opts" id="meals">
             <label><input type="checkbox" id="m-meal" checked><span class="en">Join Last Great Day Dinner</span></label>
-            <label><input type="checkbox" id="m-senior" checked><span class="en">Join Senior Dinner (All are encouraged to attend)</span></label>
+            <label><input type="checkbox" id="m-senior" checked><span class="en">Join Dinner to Honor Seniors (All are encouraged to attend)</span></label>
           </div>
           <p class="opt-note" id="meals-note">All meals are free of charge.</p>
         </div>
@@ -1479,14 +1479,14 @@ Household: ${v('r-family')}
 Email: ${v('r-email')}   Phone: ${v('r-phone')||'—'}   Language: ${v('r-lang')}
 People (${ps.length}):
 ${ps.map(p=>`  - ${p.name}${p.age?`, ${p.age}`:''}${p.bap==='yes'?', baptized':''}`).join('\n')}
-Meals and needs: ${chk([['m-meal','Last Great Day dinner'],['m-senior','Senior dinner'],['m-veg','vegetarian'],['m-allergy','food allergy'],['m-trans','limited mobility'],['m-sight','limited sight'],['m-hear','hard of hearing']])}
+Meals and needs: ${chk([['m-meal','Last Great Day dinner'],['m-senior','dinner to honor seniors'],['m-veg','vegetarian'],['m-allergy','food allergy'],['m-trans','limited mobility'],['m-sight','limited sight'],['m-hear','hard of hearing']])}
 Serving: ${chk([['h-music','special music'],['h-usher','ushering'],['h-kids',"children's activities"],['h-sermon','sermons'],['h-sermonette','sermonettes'],['h-song','song leading'],['h-audio','sound system']])}
 Notes: ${v('r-notes')||'—'}`;
   let sent=false,regId='';
   if(REG_ENDPOINT){
     const btn=document.getElementById('reg-send'),label=btn.innerHTML;btn.disabled=true;btn.textContent='Sending…';
     const data={household:v('r-family'),email:v('r-email'),phone:v('r-phone'),language:v('r-lang'),people:ps,
-      meals:chk([['m-meal','Last Great Day dinner'],['m-senior','Senior dinner'],['m-veg','vegetarian'],['m-allergy','food allergy'],['m-trans','limited mobility'],['m-sight','limited sight'],['m-hear','hard of hearing']]),
+      meals:chk([['m-meal','Last Great Day dinner'],['m-senior','dinner to honor seniors'],['m-veg','vegetarian'],['m-allergy','food allergy'],['m-trans','limited mobility'],['m-sight','limited sight'],['m-hear','hard of hearing']]),
       serving:chk([['h-music','special music'],['h-usher','ushering'],['h-kids',"children's activities"],['h-sermon','sermons'],['h-sermonette','sermonettes'],['h-song','song leading'],['h-audio','sound system']]),notes:v('r-notes'),summary:txt};
     try{const j=await sendStore(Object.assign({action:'register'},data));if(!j.ok)throw j;sent=true;regId=j.id||''}
     catch(x){err.textContent=x&&x.error==='word'?'This site and its storage do not agree on the members\u2019 word, so nothing was saved. Please tell the pastor.':'Your registration could not be saved. Please check your connection and try again.';err.hidden=false;return}
@@ -1795,9 +1795,9 @@ let pastorWord=null;
 function pastorSample(){   // design preview only
   return{ok:true,sample:true,asOf:'',households:3,people:6,adults:5,children:1,
     head:['Received (Hong Kong time)','Reference','Household','Email','Phone','Language','People','Adults','Children','Who is coming','Feast site','Arriving','Leaving','Nights','Accommodation','Meals and needs','Offering to serve','Notes'],
-    rows:[['2027-08-02 20:14','R0802-201455-31','Chan','chan@example.org','+852 5550 0101','English','3','2','1','','','','','','','Last Great Day dinner, Senior dinner, vegetarian','special music, ushering','Arriving late on opening night.'],
+    rows:[['2027-08-02 20:14','R0802-201455-31','Chan','chan@example.org','+852 5550 0101','English','3','2','1','','','','','','','Last Great Day dinner, dinner to honor seniors, vegetarian','special music, ushering','Arriving late on opening night.'],
       ['2027-08-05 09:02','R0805-090233-58','Wong','wong@example.org','+852 5550 0102','English','1','1','0','','','','','','','Last Great Day dinner','sound system',''],
-      ['2027-08-09 18:40','R0809-184007-12','Lee','lee@example.org','+852 5550 0103','English','2','2','0','','','','','','','Last Great Day dinner, Senior dinner, limited mobility','song leading','']],
+      ['2027-08-09 18:40','R0809-184007-12','Lee','lee@example.org','+852 5550 0103','English','2','2','0','','','','','','','Last Great Day dinner, dinner to honor seniors, limited mobility','song leading','']],
     peopleHead:['Reference','Household','Name','Age','Baptized','Feast site','Arriving','Leaving'],
     peopleRows:[['R0802-201455-31','Chan','Peter Chan','45','Yes'],['R0802-201455-31','Chan','Mary Chan','43','Yes'],['R0802-201455-31','Chan','Ruth Chan','9','No'],
       ['R0805-090233-58','Wong','Amy Wong','','Yes'],['R0809-184007-12','Lee','David Lee','71','Yes'],['R0809-184007-12','Lee','Grace Lee','68','Yes']]}}
