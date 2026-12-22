@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-22 09:42 Alaska time -->
+<!-- build 2026-12-22 09:50 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -311,12 +311,21 @@ textarea{min-height:96px;resize:vertical}
 .done-box pre{white-space:pre-wrap;background:var(--navy-soft);border-radius:12px;padding:14px;font:16px/1.5 ui-monospace,Menlo,monospace;overflow-x:auto}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
 /* the weekly quiz: a navy card under In Black and White, one question at a time, big answer buttons, and the verse that gives each answer */
-.quiz-sec{padding:48px 0 52px}
-.quiz{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-radius:22px;padding:clamp(22px,3.6vw,36px) clamp(20px,3.6vw,40px) clamp(24px,3.6vw,36px) clamp(26px,4vw,46px);box-shadow:0 14px 34px rgba(15,35,71,.22)}
-.quiz::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--gold)}
-.quiz-head h2{color:#fff;margin:0 0 6px}
-.quiz-head p{margin:0 0 18px;color:#D4DDEB;font-size:17px;max-width:40em}
-.quiz-body{display:grid;gap:16px;max-width:760px}
+/* the weekly quiz lives in the banner: a gold line at the top (the week's study and Start), and the questions open in a navy panel under it */
+.now .quiz{grid-column:1/-1;padding:0;border:0;border-radius:14px;background:none;overflow:visible}
+.now .quiz-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;min-height:60px;padding:10px 18px;border:0;border-radius:14px;background:var(--gold);color:#1B2A44;font-size:17px;line-height:1.3}
+.now .quiz.open .quiz-top{border-radius:14px 14px 0 0}
+.now .quiz-top .k{font-weight:700}
+.now .quiz-top b{display:block;flex:1 1 220px;min-width:0;margin:0;font-size:17px;font-weight:500;line-height:1.3}
+.now .quiz-top .go{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border:0;border-radius:999px;background:var(--navy);color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.now .quiz-top .go:hover{background:#0E1F3F}
+.now .quiz-body{display:grid;gap:16px;padding:18px 18px 20px;border:1px solid rgba(255,255,255,.16);border-top:0;border-radius:0 0 14px 14px;background:var(--navy);color:#fff}
+.now .quiz-body[hidden]{display:none}
+.now .quiz-body>*{max-width:760px}
+.now .quiz-body div{background:none;border:0;border-radius:0;padding:0}   /* the banner's box look is not for the pieces inside the quiz */
+.now .quiz-body .qz-fb{background:#fff;padding:18px 20px;border-radius:16px}
+.now .qz-badges b{display:inline;margin-top:0}
+.now .quiz-body .linkbtn{color:#fff;font-size:17px;min-height:44px}
 .quiz-body:focus{outline:none}
 .qz-k{margin:0;font-size:17px;font-weight:700;color:var(--gold)}
 .qz-bar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
@@ -727,12 +736,7 @@ a.way:hover{border-color:var(--navy);border-left-color:var(--gold)}
 /* the Festival Registration and Holy Day calendar tiles sit in the banner right under the service, across its full width, with no box of their own around them */
 .now .tiles{grid-column:1/-1;background:none;border:0;border-radius:0;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none}
 .now .tile{min-height:0;padding:22px 24px 20px 30px;border-color:rgba(255,255,255,.22)}
-/* this week's quiz, in one gold line under the two tiles, and the member's own counts */
-.now .quiz-tease{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;min-height:60px;padding:10px 18px;border:0;border-radius:14px;background:var(--gold);color:#1B2A44;font:inherit;font-size:17px;line-height:1.3;text-align:left;cursor:pointer}
-.now .quiz-tease:hover{background:#F6D285}
-.now .quiz-tease .k{font-weight:700}
-.now .quiz-tease b{font-weight:500;flex:1 1 220px;min-width:0}
-.now .quiz-tease .go{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;background:var(--navy);color:#fff;font-weight:700}
+/* the member's own counts, under the quiz */
 .now .prog{grid-column:1/-1}
 .now .prog .prog-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px;padding:0;border:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .prog-g a,.prog-g button{display:grid;align-content:start;gap:2px;padding:10px 14px 11px;border-radius:12px;border:2px solid var(--gold);background:rgba(240,195,103,.12);color:#fff;text-decoration:none;font:inherit;text-align:left;cursor:pointer}
@@ -841,7 +845,9 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
       <a class="tile" href="#calendar"><h3><span class="en">Holy Day calendar</span></h3>
         <p><span class="en">God's festivals with their dates and Hong Kong sunset times.</span></p><span class="go"><span class="en">See all the dates</span></span></a>
     </div>
-        <button type="button" class="quiz-tease" id="quiz-tease"><span class="k">This week's quiz</span><b id="quiz-tease-t"></b><span class="go" id="quiz-tease-go">Start</span></button>
+        <div class="quiz" id="quiz" role="region" aria-labelledby="quiz-h">
+          <div class="quiz-top"><span class="k" id="quiz-h">This week's quiz</span><b id="quiz-tease-t"></b><button type="button" class="go" id="qz-start">Start</button></div>
+          <div class="quiz-body" id="quiz-body" hidden></div></div>
         <div class="prog" id="prog" role="group" aria-labelledby="prog-h"><span class="en" id="prog-h">My progress</span>
           <div class="prog-g"><a href="#studies"><b id="pg-st">0</b><span id="pg-st-t">of 40 studies done</span></a><a href="#course"><b id="pg-ls">0</b><span id="pg-ls-t">of 24 lessons done</span></a><a href="#booklets"><b id="pg-bk">0</b><span id="pg-bk-t">of 53 booklets read</span></a><button type="button" id="pg-qz"><b id="pg-qz-n">0</b><span id="pg-qz-t">weeks of the quiz in a row</span></button></div>
           <small>Counted on this phone or computer.</small></div>
@@ -881,13 +887,6 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
     </div>
     <div class="roll" id="roll" tabindex="0" role="group" aria-label="This week's In Black and White studies, one from each subject"></div>
     <p class="roll-foot"><a href="#studies" id="roll-all">See all the studies →</a></p>
-  </div></section>
-
-  <section class="s quiz-sec" id="quiz-sec" aria-labelledby="quiz-h"><div class="w">
-    <div class="quiz" id="quiz">
-      <div class="quiz-head"><h2 id="quiz-h">Weekly quiz</h2><p id="quiz-lede"></p></div>
-      <div class="quiz-body" id="quiz-body"></div>
-    </div>
   </div></section>
 
   <section class="s" id="course-sec"><div class="w">
@@ -1605,21 +1604,19 @@ function quizRec(){const r=store.get('m-quiz');if(r&&r.v===QUIZ_V)return r;if(r)
 function quizStreak(r,wk){return r&&(r.lastWk===wk||r.lastWk===wk-1)?r.streak||1:0}
 function quizBadges(r,wk){const st=quizStreak(r,wk),be=r&&r.bestEver;if(!st&&!be)return'';
   return `<p class="qz-badges">${st>1?`<span><b>${st}</b> weeks in a row</span>`:st===1?`<span><b>1</b> week so far</span>`:''}${be?`<span>Best score <b>${be.score} of ${be.of}</b></span>`:''}</p>`}
-// the one-line teaser on the home page, under the two tiles
-function quizTease(st,mine,n){const t=el('quiz-tease-t'),g=el('quiz-tease-go');if(!t)return;
+// the gold line at the top of the quiz: the week's study and how many questions, or the score once the quiz is done this week
+function quizTease(st,mine,n){const t=el('quiz-tease-t'),g=el('qz-start');if(!t)return;
   t.textContent=mine?`You scored ${mine.score} of ${mine.of} on ${st[2]}.`:`${n} questions on ${st[2]}.`;g.textContent=mine?'Take it again':'Start'}
-function quizIntro(){const {wk,st,g,L}=quizWeek(),b=el('quiz-body'),r=quizRec();qz=null;
-  el('quiz-lede').innerHTML=`${['No','One','Two','Three','Four','Five','Six','Seven'][L.length]||L.length} questions on one In Black and White study. Each answer comes with the verse that shows it. A new study every Sunday.`;
-  const mine=r&&r.wk===wk?r:null;
-  b.innerHTML=`<p class="qz-from">This week's study: <a href="${MAIN}${st[1]}" data-p="${st[1]}" data-g="${esc(g)}">${esc(st[2])}</a> <span>(${esc(g)})</span></p>`
-    +(mine?`<p class="qz-score">${mine.score} of ${mine.of}</p><p class="qz-msg">Your score this week${mine.best>mine.score?`. Your best is ${mine.best} of ${mine.of}`:''}.</p>`:'')
-    +quizBadges(r,wk)
-    +`<div class="qz-acts"><button type="button" class="btn" id="qz-start">${mine?'Take it again':'Start the quiz'}</button></div>`;
-  el('qz-start').addEventListener('click',()=>{qz={wk,st,L,i:0,score:0};quizAsk(true)});
-  quizTease(st,mine,L.length)}
-function quizAsk(focus){const {L,i,wk}=qz,{st,q}=L[i],b=el('quiz-body'),rot=(i+wk)%3,order=[0,1,2].map(k=>(k+rot)%3);
+// the quiz closed: only the gold line shows
+function quizIntro(){const {wk,st,L}=quizWeek(),r=quizRec();qz=null;
+  el('quiz-body').hidden=true;el('quiz-body').innerHTML='';el('quiz').classList.remove('open');
+  quizTease(st,r&&r.wk===wk?r:null,L.length)}
+// Start, or Take it again: the questions open under the gold line
+function quizStart(){const {wk,st,g,L}=quizWeek();qz={wk,st,g,L,i:0,score:0};el('quiz').classList.add('open');el('quiz-body').hidden=false;quizAsk(true)}
+function quizClose(){quizIntro();el('qz-start').focus({preventScroll:true})}
+function quizAsk(focus){const {L,i,wk,g}=qz,{st,q}=L[i],b=el('quiz-body'),rot=(i+wk)%3,order=[0,1,2].map(k=>(k+rot)%3);
   b.innerHTML=`<p class="qz-k">Question ${i+1} of ${L.length}</p><div class="qz-bar" aria-hidden="true">${L.map((x,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>
-    <p class="qz-from">From the study: ${esc(st[2])}</p><h3 class="qz-q" id="qz-q" tabindex="-1">${esc(q[0])}</h3>
+    <p class="qz-from">From the study: <a href="${MAIN}${st[1]}" data-p="${st[1]}" data-g="${esc(g)}">${esc(st[2])}</a></p><h3 class="qz-q" id="qz-q" tabindex="-1">${esc(q[0])}</h3>
     <div class="qz-opts" role="group" aria-labelledby="qz-q">${order.map(k=>`<button type="button" data-k="${k}">${esc(q[1][k])}</button>`).join('')}</div>
     <div id="qz-after" aria-live="polite"></div>`;
   b.querySelectorAll('.qz-opts button').forEach(x=>x.addEventListener('click',()=>quizAnswer(+x.dataset.k)));
@@ -1643,9 +1640,9 @@ function quizEnd(){const {wk,st,L,score}=qz,of=L.length,old=quizRec()||{};
   const msg=score===of?'Excellent! Every answer right.':score>=of-1?'Well done!':score>=2?'Good effort. The verses are worth a second look.':'The study is there to read. Try again after reading it.';
   el('quiz-body').innerHTML=`<p class="qz-k">Your score</p><p class="qz-score" id="qz-score" tabindex="-1">${score} of ${of}</p><p class="qz-msg">${msg}</p>${quizBadges(rec,wk)}
     <p class="qz-note">A new study comes on Sunday.</p>
-    <div class="qz-acts"><button type="button" class="btn" id="qz-again">Take it again</button><a class="btn ghost" href="${MAIN}${st[1]}" data-p="${st[1]}">Read the study</a><a class="btn ghost" href="#studies">See all the studies</a></div>`;
+    <div class="qz-acts"><button type="button" class="btn" id="qz-again">Take it again</button><a class="btn ghost" href="${MAIN}${st[1]}" data-p="${st[1]}">Read the study</a><a class="btn ghost" href="#studies">See all the studies</a><button type="button" class="linkbtn" id="qz-close">Close the quiz</button></div>`;
   qz=null;el('quiz').scrollIntoView({block:'start'});el('qz-score').focus({preventScroll:true});quizTease(st,{score,of},of);drawProg();
-  el('qz-again').addEventListener('click',()=>{qz={wk,st,L,i:0,score:0};quizAsk(true)})}
+  el('qz-again').addEventListener('click',quizStart);el('qz-close').addEventListener('click',quizClose)}
 // "My progress" on the home page: the counts kept on this phone or computer
 function drawProg(){if(!el('prog'))return;
   const all=SUBJ.reduce((a,g)=>a.concat(g.s.map(x=>x[1])),[]),SD=sdoneAll(),ns=all.filter(p=>SD[p]).length;
@@ -2353,7 +2350,8 @@ function pastorOff(){pastorWord=null;for(const id of['plist-dlg','spk-dlg','msg-
 
 addPerson();restoreDraft();drawSerm();drawStudies();drawCourse();drawBooklets();drawCal();drawFeast();drawReg();route();sum();
 drawDay();drawRoll();quizIntro();refreshHeard();drawProg();
-for(const id of['quiz-tease','pg-qz'])el(id).addEventListener('click',()=>{el('quiz').scrollIntoView({block:'start'});const b=el('qz-start');if(b)b.focus({preventScroll:true})});
+el('qz-start').addEventListener('click',quizStart);   // the gold line's Start (or Take it again)
+el('pg-qz').addEventListener('click',()=>{if(qz)el('quiz').scrollIntoView({block:'start'});else quizStart()});   // the quiz tile in My progress opens the quiz
 if(REG_ENDPOINT)sendStore({action:'speakers'}).then(j=>{if(j&&j.ok){SPK=j.speakers||{};annTake(j.announcements);if(j.coming)COMING=j.coming;drawDay();drawAnn();drawComing()}}).catch(()=>{});   // the speakers and the announcements kept by the storage
 setInterval(drawDay,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)drawDay()});
 const gotSheet=UPDATES?fetch(UPDATES,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const R=csv(t);if(R.length>1)applyUpdates(R)}).catch(()=>{}):Promise.resolve();
