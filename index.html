@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-22 09:11 Alaska time -->
+<!-- build 2026-12-22 09:23 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -724,9 +724,10 @@ a.way:hover{border-color:var(--navy);border-left-color:var(--gold)}
 @media(max-width:760px){.home-contact{grid-template-columns:1fr;gap:36px}}
 /* contact the pastor, in the banner just below "This week's Sabbath service" */
 .now .nh,.now .hc{grid-column:1/-1}   /* the next Holy Day, then Contact the pastor, each across the full width under the service */
-/* "Go straight to": large white buttons for every part of the site, right under the service, so no one has to scroll or open the menu to find them */
-.now .quick{grid-column:1/-1}
-/* this week's quiz, in one gold line under "Go straight to", and the member's own counts */
+/* the Festival Registration and Holy Day calendar tiles sit in the banner right under the service, across its full width, with no box of their own around them */
+.now .tiles{grid-column:1/-1;background:none;border:0;border-radius:0;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.now .tile{min-height:0;padding:22px 24px 20px 30px;border-color:rgba(255,255,255,.22)}
+/* this week's quiz, in one gold line under the two tiles, and the member's own counts */
 .now .quiz-tease{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;min-height:60px;padding:10px 18px;border:0;border-radius:14px;background:var(--gold);color:#1B2A44;font:inherit;font-size:17px;line-height:1.3;text-align:left;cursor:pointer}
 .now .quiz-tease:hover{background:#F6D285}
 .now .quiz-tease .k{font-weight:700}
@@ -740,19 +741,12 @@ a.way:hover{border-color:var(--navy);border-left-color:var(--gold)}
 .prog-g span{display:block;font-size:16px;font-weight:600;color:#fff}
 .now .prog>small{margin-top:10px;color:#BBC7DC}
 @media(max-width:700px){.now .prog .prog-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:420px){html.bigger .quick-b{grid-template-columns:1fr}}   /* at the largest text size on a small phone, one button to a line so "Correspondence" is not cut */
-.quick-b a{overflow-wrap:anywhere}
-.quick-b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 2px}
-.quick-b a{display:flex;align-items:center;justify-content:center;min-height:60px;padding:8px 12px;border-radius:14px;background:#fff;color:var(--navy);border:2px solid #fff;font-weight:700;font-size:17px;line-height:1.25;text-align:center;text-decoration:none}
-.quick-b a:hover{border-color:var(--gold);background:#FFF8E8}
-@media(min-width:600px){.quick-b{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* On a computer the three boxes sit side by side across the banner, in the same order: the service, the next Holy Day, Contact the pastor.
    They are over the photo's city lights there, so they get a dark glass backing to keep the text readable. */
 @media(min-width:861px){.hero .w{gap:36px 40px;min-height:0;padding-bottom:56px}.now-wrap{grid-column:1/-1}.now{margin-top:0;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
   .now>div{background:rgba(9,16,30,.72);border-color:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-  .now .svc{grid-column:1;grid-row:1/span 2}.now .nh,.now .hc{grid-column:2}.now .nh{grid-row:1}.now .hc{grid-row:2}.now .quick{grid-row:3}.now .feast-count{grid-column:1/-1}}
-@media(min-width:1040px){.now{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1.1fr)}.now .svc{grid-row:1}.now .nh{grid-column:2;grid-row:1}.now .hc{grid-column:3;grid-row:1}.now .quick{grid-row:2}
-  .quick-b{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .now .svc{grid-column:1;grid-row:1/span 2}.now .nh,.now .hc{grid-column:2}.now .nh{grid-row:1}.now .hc{grid-row:2}.now .tiles{grid-row:3}.now .feast-count{grid-column:1/-1}}
+@media(min-width:1040px){.now{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1.1fr)}.now .svc{grid-row:1}.now .nh{grid-column:2;grid-row:1}.now .hc{grid-column:3;grid-row:1}.now .tiles{grid-row:2}
   /* when the service box grows tall (announcements, or the Join button), the two smaller boxes keep their own height */
   .now:has(#svc-ann:not([hidden]),#svc-join:not([hidden])) :is(.nh,.hc){align-self:start}}
 .now .hc small{font-size:16px;color:#D4DDEB}
@@ -840,8 +834,13 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
           <p class="svc-links"><a id="svc-map" href="#">Get directions</a><a id="svc-online" href="#">Watch a service online</a></p>
           <section class="svc-ann" id="svc-ann" hidden><h2>Announcements</h2><ul id="ann"></ul></section>
           <p class="svc-enter"><button type="button" id="spk-open" hidden>Enter the speaker</button><button type="button" id="ann-open">Enter announcements</button></p></div>
-        <div class="quick" role="navigation" aria-label="Go straight to"><span class="en">Go straight to</span>
-          <p class="quick-b"><a href="#sermons">Sermons</a><a href="#studies">In Black and White</a><a href="#course">Bible Correspondence Course</a><a href="#booklets">Booklets</a><a href="#feast">Festival Registration</a><a href="#calendar">Holy Day calendar</a></p></div>
+        <div class="tiles">
+      <a class="tile" href="#feast"><h3><span class="en">Festival Registration</span></h3>
+        <p id="t-feast-p"><span class="en">Register your household for the Feast and tell us how you can help.</span></p>
+        <span class="tile-reg" id="t-reg" hidden><span class="k">You are registered</span><b id="t-reg-b"></b><small id="t-reg-s"></small></span><span class="go" id="t-feast"></span></a>
+      <a class="tile" href="#calendar"><h3><span class="en">Holy Day calendar</span></h3>
+        <p><span class="en">God's festivals with their dates and Hong Kong sunset times.</span></p><span class="go"><span class="en">See all the dates</span></span></a>
+    </div>
         <button type="button" class="quiz-tease" id="quiz-tease"><span class="k">This week's quiz</span><b id="quiz-tease-t"></b><span class="go" id="quiz-tease-go">Start</span></button>
         <div class="prog" id="prog" role="group" aria-labelledby="prog-h"><span class="en" id="prog-h">My progress</span>
           <div class="prog-g"><a href="#studies"><b id="pg-st">0</b><span id="pg-st-t">of 40 studies done</span></a><a href="#course"><b id="pg-ls">0</b><span id="pg-ls-t">of 24 lessons done</span></a><a href="#booklets"><b id="pg-bk">0</b><span id="pg-bk-t">of 53 booklets read</span></a><button type="button" id="pg-qz"><b id="pg-qz-n">0</b><span id="pg-qz-t">weeks of the quiz in a row</span></button></div>
@@ -871,15 +870,6 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
     <a class="btn" href="#calendar">See all the Holy Days</a>
   </div></div></section>
 
-  <section class="s"><div class="w">
-    <div class="tiles">
-      <a class="tile" href="#feast"><h3><span class="en">Festival Registration</span></h3>
-        <p id="t-feast-p"><span class="en">Register your household for the Feast and tell us how you can help.</span></p>
-        <span class="tile-reg" id="t-reg" hidden><span class="k">You are registered</span><b id="t-reg-b"></b><small id="t-reg-s"></small></span><span class="go" id="t-feast"></span></a>
-      <a class="tile" href="#calendar"><h3><span class="en">Holy Day calendar</span></h3>
-        <p><span class="en">God's festivals with their dates and Hong Kong sunset times.</span></p><span class="go"><span class="en">See all the dates</span></span></a>
-    </div>
-  </div></section>
 
   <section class="s" id="roll-sec"><div class="w">
     <div class="roll-head">
@@ -1612,7 +1602,7 @@ function quizWeek(){const wk=Math.floor((hk().today.getTime()/864e5+4)/7);
 function quizStreak(r,wk){return r&&(r.lastWk===wk||r.lastWk===wk-1)?r.streak||1:0}
 function quizBadges(r,wk){const st=quizStreak(r,wk),be=r&&r.bestEver;if(!st&&!be)return'';
   return `<p class="qz-badges">${st>1?`<span><b>${st}</b> weeks in a row</span>`:st===1?`<span><b>1</b> week so far</span>`:''}${be?`<span>Best score <b>${be.score} of ${be.of}</b></span>`:''}</p>`}
-// the one-line teaser on the home page, under "Go straight to"
+// the one-line teaser on the home page, under the two tiles
 function quizTease(st,mine,n){const t=el('quiz-tease-t'),g=el('quiz-tease-go');if(!t)return;
   t.textContent=mine?`You scored ${mine.score} of ${mine.of} on ${st[2]}.`:`${n} questions on ${st[2]}.`;g.textContent=mine?'Take it again':'Start'}
 function quizIntro(){const {wk,st,g,L}=quizWeek(),b=el('quiz-body'),r=store.get('m-quiz');qz=null;
