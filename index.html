@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-22 06:03 Alaska time -->
+<!-- build 2026-12-22 06:41 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -278,8 +278,68 @@ textarea{min-height:96px;resize:vertical}
 .done-box.on{display:block}
 .done-box pre{white-space:pre-wrap;background:var(--navy-soft);border-radius:12px;padding:14px;font:14px/1.5 ui-monospace,Menlo,monospace;overflow-x:auto}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+/* the banner's Register now button */
+.feast-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:24px}
+.feast-cta .btn{min-height:56px;padding:0 34px;font-size:18px;font-weight:700}
+@media(max-width:560px){.feast-cta .btn{width:100%}}
+/* the questions card beside the schedule */
+.fi-ask-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.fi-ask-b .btn{flex:1 1 150px}
+.fi-ask-b .btn.ghost{color:var(--navy);border-width:2px}
+/* the form keeps what was typed until it is sent */
+.draft-note{margin:0;padding:14px 18px;border-radius:14px;background:#FFF7E3;border:1px solid var(--gold);color:var(--ink);font-size:16px;font-weight:500}
+.draft-note .linkbtn{margin-left:4px;font-size:16px}
+.draft-keep{margin:0;color:var(--ink2);font-size:15px}
+/* a box that still needs filling in */
+#reg .bad{border-color:var(--seal)!important;box-shadow:0 0 0 3px rgba(184,55,43,.2)}
+.ferr{color:var(--seal);font-weight:700;font-size:15.5px}
+/* the summary as a full review of the registration */
+.sum-more{display:grid;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.22)}
+.sum-more h4{margin:0 0 2px;color:#BBC7DC;font-size:14.5px;font-weight:600}
+.sum-more p{margin:0;color:#fff;font-size:15.5px;line-height:1.45}
+.sum-more p.none{color:#BBC7DC;font-style:italic}
+.sum-send{width:100%;margin-top:18px;min-height:52px;font-size:17px;font-weight:700}
+@media(max-width:900px){.sum-send{display:none}}
+/* the calendar box on the thank-you screen */
+.done-box .fi-addcal{margin:24px 0 0;border-radius:16px}
+/* the registration form, made easy to see for members with limited sight: a heading over the form, each part under a navy band like the Feast cards,
+   white fields with dark borders, larger labels and tick boxes, and a large send button */
+.reg-head{grid-column:1/-1;margin-bottom:-10px}
+#reg fieldset{border:1px solid #BBC7DC;padding:0 22px 22px;overflow:hidden;gap:18px}
+#reg legend{float:left;margin:0 -22px;padding:13px 22px 12px;background:var(--navy);color:#fff;font-size:20px;font-weight:700;line-height:1.25}
+#reg label.f{align-content:start;font-size:16.5px;font-weight:600;color:var(--ink)}
+#reg label.f small{font-size:15px;font-weight:400;color:var(--ink2)}
+#reg :is(input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea){min-height:52px;border:2px solid #6B7A93;background:#fff;color:var(--ink);font-size:17px}
+#reg :is(input,select,textarea):focus-visible{border-color:var(--navy);outline:3px solid var(--gold);outline-offset:2px;border-radius:10px}
+#reg .opts label{border:2px solid #7F8DA5;font-size:16px;font-weight:500;color:var(--ink);min-height:48px}
+#reg .opts input{width:22px;height:22px}
+#reg .opts label:has(input:checked){border-color:var(--navy);background:var(--navy-soft);font-weight:600}
+#reg .opt-h{display:block;padding:10px 16px 9px;border-radius:10px;background:var(--gold);color:var(--navy);font-size:22px;font-weight:800;line-height:1.2;letter-spacing:.01em}   /* Meals and Needs: each on its own solid gold bar, so neither can be missed */
+#reg .opt-note{font-size:16px}
+#reg .person{border-bottom:2px dashed #BBC7DC}
+#reg .note{font-size:15.5px;color:var(--ink2)}
+#reg-send{min-height:56px;padding:0 32px;font-size:18px;font-weight:700}
+@media(max-width:560px){#reg fieldset{padding:0 16px 18px}#reg legend{margin:0 -16px;padding:12px 16px 11px;font-size:19px}#reg-send{width:100%}}
 /* Feast information, above the registration form: the daily schedule, the hall and the hotel */
 section.feast-info{padding-bottom:0}
+/* the Day of Atonement, above Feast information, in the same card and rows as the daily schedule */
+.fi-atone{margin:0 0 36px}
+@media(max-width:560px){.fi-atone{margin-bottom:28px}}
+.fi-addcal{display:grid;gap:12px;margin:16px -22px -20px;padding:18px 22px 20px;background:var(--navy);border-top:1px solid var(--navy)}   /* add the Feast schedule to a phone, at the foot of the Daily schedule */
+:is(.fi-card,.done-box) .fi-addcal .fi-addcal-h{color:#fff;font-size:17px;font-weight:700}
+:is(.fi-card,.done-box) .fi-addcal p{color:#D4DDEB}
+.fi-addcal-b .btn.navy{background:#EEF2F8;color:var(--navy)}
+.fi-addcal-b .btn.navy:hover{background:#fff}
+.fi-addcal-b{display:flex;gap:10px;flex-wrap:wrap}
+.fi-addcal-b .btn{min-width:170px}
+.fi-addcal-steps{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:14px 18px;color:#D4DDEB}
+:is(.fi-card,.done-box) .fi-addcal-steps .h{color:#fff;font-weight:600;font-size:17px}
+.fi-addcal-steps b{color:#fff}
+.fi-addcal-steps ol{margin:6px 0 0;padding-left:22px}
+.fi-addcal-steps li{margin:4px 0}
+:is(.fi-card,.done-box) .fi-addcal-steps .n{font-size:14.5px;margin-top:8px}
+:is(.fi-card,.done-box) .fi-addcal-pc button{background:none;border:0;padding:4px 0;color:#D4DDEB;font-size:14.5px;font-weight:600;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+@media(max-width:520px){.fi-addcal-b .btn{flex:1 1 100%}}
 .fi-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;margin-bottom:18px}
 .fi-head h2{margin:0}
 .fi-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
@@ -292,17 +352,17 @@ section.feast-info{padding-bottom:0}
 .fi-card p b{color:var(--ink);font-weight:600}
 .fi-card p.tba{color:var(--ink2)}
 .fi-card a{color:var(--link);font-weight:600}
-#fi-days{list-style:none;margin:0;padding:0}
-#fi-days li{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line)}
-#fi-days li:first-child{border-top:0;padding-top:2px}
-#fi-days .d{justify-self:start;padding:3px 10px;border-radius:8px;background:var(--navy);color:var(--gold);font-weight:700;font-size:14.5px;white-space:nowrap}   /* the date in gold; the navy behind it keeps the gold readable on the white card */
-#fi-days .n b{font-weight:600;color:var(--ink)}
-#fi-days .n small{display:block;color:var(--ink2);font-size:14px}
-#fi-days .t{font-weight:600;font-size:15px;text-align:right;color:var(--ink)}
-#fi-days li.holy .n b::after{content:"Holy Day";display:inline-block;white-space:nowrap;margin-left:9px;padding:2px 9px;border-radius:999px;background:var(--gold);color:#1B1606;font-size:12px;font-weight:700;letter-spacing:.02em;vertical-align:2px}
+:is(#fi-days,#atone-days){list-style:none;margin:0;padding:0}
+:is(#fi-days,#atone-days) li{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line)}
+:is(#fi-days,#atone-days) li:first-child{border-top:0;padding-top:2px}
+:is(#fi-days,#atone-days) .d{justify-self:start;padding:3px 10px;border-radius:8px;background:var(--navy);color:var(--gold);font-weight:700;font-size:14.5px;white-space:nowrap}   /* the date in gold; the navy behind it keeps the gold readable on the white card */
+:is(#fi-days,#atone-days) .n b{font-weight:600;color:var(--ink)}
+:is(#fi-days,#atone-days) .n small{display:block;color:var(--ink2);font-size:14px}
+:is(#fi-days,#atone-days) .t{font-weight:600;font-size:15px;text-align:right;color:var(--ink)}
+:is(#fi-days,#atone-days) li.holy .n b::after{content:"Holy Day";display:inline-block;white-space:nowrap;margin-left:9px;padding:2px 9px;border-radius:999px;background:var(--gold);color:#1B1606;font-size:12px;font-weight:700;letter-spacing:.02em;vertical-align:2px}
 #fi-days-note{margin-top:10px}
-@media(max-width:520px){#fi-days li{grid-template-columns:104px minmax(0,1fr)}#fi-days .t{grid-column:2;text-align:left}#fi-days .t:empty{display:none}}
-@media(max-width:400px){html.big #fi-days li{grid-template-columns:minmax(0,1fr);gap:6px}html.big #fi-days .t{grid-column:1}}   /* small phone with larger text: the date sits above its day */
+@media(max-width:520px){:is(#fi-days,#atone-days) li{grid-template-columns:104px minmax(0,1fr)}:is(#fi-days,#atone-days) .t{grid-column:2;text-align:left}:is(#fi-days,#atone-days) .t:empty{display:none}}
+@media(max-width:400px){html.big :is(#fi-days,#atone-days) li{grid-template-columns:minmax(0,1fr);gap:6px}html.big :is(#fi-days,#atone-days) .t{grid-column:1}}   /* small phone with larger text: the date sits above its day */
 /* a member who has registered from this phone or computer */
 .reg-have{background:var(--card);border:2px solid var(--navy);border-radius:18px;padding:24px 26px}
 .reg-have h2{margin:0 0 8px;color:var(--navy)}
@@ -611,7 +671,7 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
     <input id="gate-word" name="passphrase" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" aria-describedby="gate-err">
     <p class="gate-err" id="gate-err" role="alert" hidden></p>
     <button class="btn" type="submit" id="gate-go">Open the site</button>
-    <p class="gate-help">Don't have the word? Ask the pastor or an elder at services.</p>
+    <p class="gate-help">Don't have the word? Ask the pastor or another member at services.</p>
     <p class="gate-help">Looking for the public website? <a href="https://plaintruth-ucghk.org/">Go to plaintruth-ucghk.org</a></p>
   </form>
 </div>
@@ -823,24 +883,38 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
 <div class="view" id="v-feast">
   <div class="band head"><div class="w">
     <div><h1><span class="en">Festival Registration</span></h1>
-    <p><span class="en">Feast of Tabernacles 2027. “You shall rejoice in your feast.” Register your whole household once, here.</span></p>
+    <p><span class="en">Feast of Tabernacles 2027. “You shall rejoice in your feast.” Deuteronomy 16:14 (NKJV). Register your whole household once, here.</span></p>
     <div class="feast-dates">
       <div><span class="en">Opening night</span><b id="fd1"></b></div>
       <div><span class="en">Feast of Tabernacles</span><b id="fd2"></b></div>
       <div><span class="en">Last Great Day</span><b id="fd3"></b></div>
-    </div></div>
+    </div>
+    <div class="feast-cta"><button class="btn" type="button" id="hero-reg">Register now</button></div></div>
   </div></div>
   <section class="s feast-info"><div class="w">
+    <div class="fi-atone">
+      <div class="fi-head"><h2>Day of Atonement</h2></div>
+      <div class="fi-card"><h3 id="atone-h">If you are in town</h3><ol id="atone-days" aria-labelledby="atone-h"></ol></div>
+    </div>
     <div class="fi-head"><h2>Feast information</h2><button type="button" class="linkbtn" id="fi-jump">Go to the registration form</button></div>
     <div class="fi-grid">
-      <div class="fi-card"><h3>Daily schedule</h3><ol id="fi-days"></ol><p class="tba" id="fi-days-note" hidden></p></div>
+      <div class="fi-card"><h3>Daily schedule</h3><ol id="fi-days"></ol><p class="tba" id="fi-days-note" hidden></p>
+        <div class="fi-addcal">
+          <div><p class="fi-addcal-h">Add this schedule to your phone</p><p>Every service, dinner and sunset time above goes into your phone's calendar. Choose your phone.</p></div>
+          <div class="fi-addcal-b"><button class="btn navy" type="button" id="fcal-ios">iPhone or iPad</button><button class="btn navy" type="button" id="fcal-android">Android</button></div>
+          <div class="fi-addcal-steps" id="fcal-steps" role="status" hidden></div>
+          <p class="fi-addcal-pc"><button type="button" id="fcal-pc">On a computer? Save the calendar file</button></p>
+        </div></div>
       <div class="fi-side">
         <div class="fi-card"><h3>Where we meet</h3><div id="fi-hall"></div></div>
         <div class="fi-card"><h3>Hotel</h3><div id="fi-hotel"></div></div>
+        <div class="fi-card fi-ask"><h3>Questions about the Feast?</h3><p>Ask the pastor about anything to do with the Feast.</p>
+          <div class="fi-ask-b"><a class="btn wa" id="fi-ask-wa" href="#contact">WhatsApp</a><a class="btn ghost" href="#contact">Send a message</a></div></div>
       </div>
     </div>
   </div></section>
   <section class="s"><div class="w fgrid" id="fgrid">
+    <div class="fi-head reg-head" id="reg-head"><h2>Register for the Feast</h2></div>
     <div>
     <div class="reg-have" id="reg-have" hidden>
       <h2>You are registered</h2>
@@ -849,6 +923,8 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
       <div class="acts"><a class="btn navy" href="#contact">Contact the pastor</a><button type="button" class="linkbtn" id="reg-another">Register another household</button><button type="button" class="linkbtn" id="reg-clear" hidden>Clear this note</button></div>
     </div>
     <form id="reg" novalidate>
+      <p class="draft-note" id="draft-note" role="status" hidden>We kept what you typed last time, on this phone or computer. <button type="button" class="linkbtn" id="draft-clear">Start over with an empty form</button></p>
+      <p class="draft-keep">What you type is kept on this phone or computer until you press Register.</p>
       <fieldset><legend><span class="en">Your household</span></legend>
         <div class="row">
           <label class="f"><span><span class="en">Family name</span></span><input type="text" id="r-family" required autocomplete="family-name"></label>
@@ -910,6 +986,12 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
       <pre id="done-txt"></pre>
       <button class="btn navy" type="button" id="copy"><span class="en">Copy summary</span></button>
       <button class="btn ghost" type="button" id="again" style="margin-left:8px"><span class="en">Start a new registration</span></button>
+      <div class="fi-addcal">
+        <div><p class="fi-addcal-h">Add the Feast schedule to your phone</p><p>Every service, dinner and sunset time of the Feast goes into your phone's calendar. Choose your phone.</p></div>
+        <div class="fi-addcal-b"><button class="btn navy" type="button" id="dcal-ios">iPhone or iPad</button><button class="btn navy" type="button" id="dcal-android">Android</button></div>
+        <div class="fi-addcal-steps" id="dcal-steps" role="status" hidden></div>
+        <p class="fi-addcal-pc"><button type="button" id="dcal-pc">On a computer? Save the calendar file</button></p>
+      </div>
     </div>
     </div>
     <aside class="aside">
@@ -917,6 +999,8 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
         <dl><dt><span class="en">People</span></dt><dd id="s-n">1</dd>
         <dt><span class="en">Adults</span></dt><dd id="s-a">1</dd>
         <dt><span class="en">Children</span></dt><dd id="s-c">0</dd></dl>
+        <div class="sum-more" id="sum-more"></div>
+        <button class="btn sum-send" type="submit" form="reg" id="sum-send">Register for the Feast</button>
       </div>
       <section class="plist" id="plist" aria-labelledby="plist-h" hidden>
         <div><h3 id="plist-h">Everyone who has registered</h3><p class="plist-sum" id="plist-sum"></p></div>
@@ -1083,11 +1167,13 @@ const FEAST={year:2027,
     '2027-10-16':['Morning service begins at 10:00 am','Afternoon service begins at 2:00 pm'],
     '2027-10-17':['Morning service begins at 10:00 am'],
     '2027-10-18':['Morning service begins at 10:00 am','Dinner to honor the Seniors begins at 6:00 pm'],
-    '2027-10-19':['Morning service begins at 10:00 am'],
+    '2027-10-19':['Family Day','Morning service begins at 10:00 am'],
     '2027-10-20':['Morning service begins at 10:00 am'],
     '2027-10-21':['Morning service begins at 10:00 am'],
     '2027-10-22':['Morning service begins at 10:00 am','Last Great Day dinner begins at 6:00 pm'],
     '2027-10-23':['Morning service begins at 10:00 am','Afternoon service begins at 2:00 pm']},
+  atonementService:'11:00 am',   // shown under Day of Atonement: "Service begins at …"
+  atonementNote:'Location: Best Western Plus convention room',   // under the Day of Atonement, above Feast information
   services:{}                 // service times by date, such as {'2027-10-15':'7:30 pm','2027-10-16':'10:30 am and 2:30 pm'}
 };
 const PREVIEW_TOOLS=false;  // true shows the "Preview a day" button for reviewing the design. It is off for members.
@@ -1431,13 +1517,18 @@ for(const ev of['click','auxclick'])el('bk-list').addEventListener(ev,e=>{const 
 
 /* ---------- feast ---------- */
 // Feast information: the days from opening night to the Last Great Day, with each service time once it is known
+let FDAYS=[];   // the Feast days as drawn, for the calendar file
+const hmText=m=>{const h=Math.floor(m/60);return `${h%12||12}:${String(m%60).padStart(2,'0')} ${h<12?'am':'pm'}`};   // 5:59 pm, as plain text
 function drawFeast(){
-  const d1=D(HD[FEAST.year].find(h=>h[1]==='Feast of Tabernacles')[0]),eve=add(d1,-1),rows=[[eve,'Opening night',`The Feast begins at sunset, ${hm(sunset(eve))}`+(FEAST.openingService?`<br>Opening night services begin at ${esc(FEAST.openingService)}`:''),0]];
-  for(let i=0;i<7;i++)rows.push([add(d1,i),i?`Day ${i+1}`:'First day','',!i]);
-  rows.push([add(d1,7),'Last Great Day','',1]);
-  let missing=0;
-  el('fi-days').innerHTML=rows.map(([d,n,sm,holy])=>{const k=iso(d),t=(SVC[k]&&SVC[k].time)||FEAST.services[k]||'';if(!t&&!(FEAST.dayNotes||{})[k]&&!(k===iso(eve)&&FEAST.openingService))missing++;   // a day whose lines give its times counts as known
-    sm=[sm,...((FEAST.dayNotes||{})[k]||[]).map(esc)].filter(Boolean).join('<br>');
+  const d1=D(HD[FEAST.year].find(h=>h[1]==='Feast of Tabernacles')[0]),eve=add(d1,-1),rows=[[eve,'Opening night',[`The Feast begins at sunset, ${hmText(sunset(eve))}`,FEAST.openingService&&`Opening night services begin at ${FEAST.openingService}`],0]];
+  for(let i=0;i<7;i++)rows.push([add(d1,i),i?`Day ${i+1}`:'First day',[],!i]);
+  rows.push([add(d1,7),'Last Great Day',[],1,[`The Last Great Day ends at sunset, ${hmText(sunset(add(d1,7)))}`]]);   // the sunset line comes after the service lines
+  {const at=HD[FEAST.year].find(h=>h[1]==='Day of Atonement');
+    el('atone-days').innerHTML=at?`<li class="holy"><span class="d">${fmt(D(at[0]),{weekday:'short',day:'numeric',month:'short'})}</span><span class="n"><b>Day of Atonement</b><small>Begins at sunset on ${add(D(at[0]),-1).toLocaleDateString('en-GB',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short'})}, ${hmText(sunset(add(D(at[0]),-1)))}</small>${FEAST.atonementService?`<small>Service begins at ${esc(FEAST.atonementService)}</small>`:''}${FEAST.atonementNote?`<small class="atone-note">${esc(FEAST.atonementNote)}</small>`:''}<small>Ends at sunset, ${hmText(sunset(D(at[0])))}</small></span><span class="t"></span></li>`:'';
+    el('atone-days').closest('.fi-atone').hidden=!at}
+  let missing=0;FDAYS=[];
+  el('fi-days').innerHTML=rows.map(([d,n,pre,holy,after])=>{const k=iso(d),t=(SVC[k]&&SVC[k].time)||FEAST.services[k]||'';if(!t&&!(FEAST.dayNotes||{})[k]&&!(k===iso(eve)&&FEAST.openingService))missing++;   // a day whose lines give its times counts as known
+    const lines=[...pre,...((FEAST.dayNotes||{})[k]||[]),...(after||[])].filter(Boolean),sm=lines.map(esc).join('<br>');FDAYS.push({d,n,holy,lines,t});
     return `<li class="${holy?'holy':''}"><span class="d">${fmt(d,{weekday:'short',day:'numeric',month:'short'})}</span><span class="n"><b>${n}</b>${sm?`<small>${sm}</small>`:''}</span><span class="t">${esc(t)}</span></li>`}).join('');
   el('fi-days-note').textContent=missing===rows.length?'Service times will be posted here when they are confirmed.':'The other service times will be posted here when they are confirmed.';
   el('fi-days-note').hidden=!missing;
@@ -1445,7 +1536,7 @@ function drawFeast(){
   el('fi-hall').innerHTML=FEAST.hall?`<p><b>${esc(FEAST.hall)}</b></p>`+(FEAST.hallAddress?`<p>${esc(FEAST.hallAddress)}</p><p><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(FEAST.hallAddress)}" target="_blank" rel="noopener">Get directions</a></p>`:''):tba('The hall for the Feast is to be announced.');
   el('fi-hotel').innerHTML=(FEAST.hotel?`<p><b>${esc(FEAST.hotel)}</b></p>`:'')+(FEAST.hotelBooking?`<p>${esc(FEAST.hotelBooking)}</p>`:tba(FEAST.hotel?'Booking details are to be announced.':'The Feast hotel is to be announced.'))+(link(FEAST.hotelLink)?`<p><a href="${link(FEAST.hotelLink)}" target="_blank" rel="noopener">Book a room</a></p>`:'');
 }
-el('fi-jump').addEventListener('click',()=>(el('reg-have').hidden?el('reg'):el('reg-have')).scrollIntoView({behavior:'smooth',block:'start'}));
+{const go=()=>(el('reg-have').hidden?el('reg-head'):el('reg-have')).scrollIntoView({behavior:'smooth',block:'start'});el('fi-jump').addEventListener('click',go);el('hero-reg').addEventListener('click',go)}
 // A registration made from this phone or computer is remembered here: how many people, the site, the dates and the reference. Names, email and phone are not kept.
 // It is shown until the Feast is over.
 function regMine(){const r=store.get('m-reg'),ft=HD[FEAST.year].find(h=>h[1]==='Feast of Tabernacles');return r&&r.y===FEAST.year&&ft&&hk().today<=add(D(ft[0]),7)?r:null}
@@ -1454,6 +1545,7 @@ function drawReg(){
   const r=regMine(),done=el('done').classList.contains('on'),show=!!r&&!regAgain&&!done,form=el('reg');
   el('reg-have').hidden=!show;if(show)form.style.display='none';else if(!done)form.style.display='';
   el('sum-box').hidden=show;
+  el('hero-reg').textContent=show?'See your registration':'Register now';
   if(!show)return;
   const n=r.n===1?'1 person':r.n+' people';
   el('reg-have-p').innerHTML=`<b>${n}.</b> Registered from this phone or computer on ${new Date(r.at+8*36e5).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'})}.`+(r.id?` Your reference is <b>${esc(r.id)}</b>.`:'')+(r.more?` You also registered ${r.more===1?'1 other household':r.more+' other households'} from here.`:'');
@@ -1473,18 +1565,50 @@ function addPerson(){pid++;const d=document.createElement('div');d.className='pe
   <button type="button" class="x" aria-label="Remove this person">Remove</button>`;
   document.getElementById('people').append(d);sum();}
 document.getElementById('add-p').addEventListener('click',addPerson);
-document.getElementById('people').addEventListener('click',e=>{if(e.target.closest('.x')&&document.querySelectorAll('.person').length>1){e.target.closest('.person').remove();sum()}});
+document.getElementById('people').addEventListener('click',e=>{if(e.target.closest('.x')&&document.querySelectorAll('.person').length>1){e.target.closest('.person').remove();sum()}});   // sum() also keeps the draft
 // On a phone or tablet, where the form is one column, the "Your registration" summary sits just above the privacy note and the Register button.
 {const mq=matchMedia('(max-width:900px)'),box=el('sum-box'),side=document.querySelector('#fgrid .aside'),place=()=>{if(mq.matches)el('reg-privacy').before(box);else side.prepend(box)};
   place();mq.addEventListener('change',place)}
 function people(){return[...document.querySelectorAll('.person')].map(p=>({name:p.querySelector('.p-name').value.trim(),age:p.querySelector('.p-age').value,bap:p.querySelector('.p-bap').value}))}
+const MEALS=[['m-meal','Last Great Day dinner'],['m-senior','Dinner to honor seniors'],['m-veg','Vegetarian'],['m-allergy','Food allergy']],NEEDS=[['m-trans','Limited mobility'],['m-sight','Limited sight'],['m-hear','Hard of hearing']],
+  SERVE=[['h-music','Special music'],['h-usher','Ushering and greeting'],['h-kids',"Children's activities"],['h-sermon','Sermons'],['h-sermonette','Sermonettes'],['h-song','Song leading'],['h-audio','Sound system']];
 function sum(){const ps=people(),kids=ps.filter(p=>p.age!==''&&+p.age<18).length;
-  document.getElementById('s-n').textContent=ps.length;document.getElementById('s-c').textContent=kids;document.getElementById('s-a').textContent=ps.length-kids}
-document.getElementById('reg').addEventListener('input',sum);
+  document.getElementById('s-n').textContent=ps.length;document.getElementById('s-c').textContent=kids;document.getElementById('s-a').textContent=ps.length-kids;
+  // the rest of the registration, so it can be checked before it is sent
+  const v=id=>el(id).value.trim(),on=L=>L.filter(([id])=>el(id).checked).map(([,t])=>t),row=(h,x,none)=>`<div><h4>${h}</h4>${x?`<p>${x}</p>`:`<p class="none">${none}</p>`}</div>`,names=ps.filter(p=>p.name);
+  el('sum-more').innerHTML=row('Household',esc(v('r-family')),'Not filled in yet')+row('Email',esc(v('r-email')),'Not filled in yet')
+    +row('Names',names.map(p=>esc(p.name)+(p.age!==''?', '+esc(p.age):'')).join('<br>'),'Not filled in yet')
+    +row('Meals',on(MEALS).join(', '),'None chosen')+row('Needs',on(NEEDS).join(', '),'None')+row('Serving',on(SERVE).join(', '),'None chosen');
+  saveDraft()}
+// What is typed is kept on this phone or computer until Register is pressed, so a half-finished form is not lost.
+let draftReady=false;
+function draftNow(){const c={};document.querySelectorAll('#reg input[type=checkbox]').forEach(x=>c[x.id]=x.checked);
+  return {f:el('r-family').value,e:el('r-email').value,ph:el('r-phone').value,l:el('r-lang').value,n:el('r-notes').value,p:people(),c}}
+function draftEmpty(d){const dflt={'m-meal':true,'m-senior':true};
+  return !(d.f.trim()||d.e.trim()||d.ph.trim()||d.n.trim()||d.l!=='English'||d.p.length>1||d.p.some(p=>p.name||p.age!==''||p.bap!=='yes')||Object.keys(d.c).some(k=>!!d.c[k]!==!!dflt[k]))}
+function saveDraft(){if(!draftReady)return;const d=draftNow();if(draftEmpty(d))store.del('m-reg-draft');else store.set('m-reg-draft',d)}
+function restoreDraft(){const d=store.get('m-reg-draft');
+  if(d&&d.p&&!draftEmpty(d)){el('r-family').value=d.f||'';el('r-email').value=d.e||'';el('r-phone').value=d.ph||'';el('r-lang').value=d.l||'English';el('r-notes').value=d.n||'';
+    el('people').innerHTML='';d.p.forEach(x=>{addPerson();const r=el('people').lastElementChild;r.querySelector('.p-name').value=x.name||'';r.querySelector('.p-age').value=x.age||'';r.querySelector('.p-bap').value=x.bap||'yes'});
+    if(!d.p.length)addPerson();
+    for(const k in d.c){const x=el(k);if(x)x.checked=!!d.c[k]}
+    el('draft-note').hidden=false}
+  draftReady=true;sum()}
+function clearForm(){const f=el('reg');f.reset();el('people').innerHTML='';addPerson();f.querySelectorAll('.bad').forEach(clearBad);el('err').hidden=true;el('draft-note').hidden=true;store.del('m-reg-draft');sum()}
+el('draft-clear').addEventListener('click',()=>{clearForm();el('r-family').focus()});
+// a box that still needs filling in is outlined, with a note under it
+function markBad(x,msg){x.classList.add('bad');x.setAttribute('aria-invalid','true');let m=el(x.id+'-err');if(!m){m=document.createElement('span');m.className='ferr';m.id=x.id+'-err';x.after(m);x.setAttribute('aria-describedby',m.id)}m.textContent=msg}
+function clearBad(x){x.classList.remove('bad');x.removeAttribute('aria-invalid');const m=el(x.id+'-err');if(m){m.remove();x.removeAttribute('aria-describedby')}}
+document.getElementById('reg').addEventListener('input',e=>{if(e.target.classList.contains('bad')){clearBad(e.target);if(!el('reg').querySelector('.bad'))el('err').hidden=true}sum()});
 document.getElementById('reg').addEventListener('submit',async e=>{e.preventDefault();
   const v=id=>document.getElementById(id).value.trim(),ps=people().filter(p=>p.name),err=document.getElementById('err');
   const miss=[!v('r-family')&&T('family name','姓氏'),!/^\S+@\S+\.\S+$/.test(v('r-email'))&&T('a valid email','有效電郵'),!ps.length&&T('at least one person','至少一位出席者')].filter(Boolean);
-  if(miss.length){err.innerHTML=T('Please add: ','請補充：')+miss.join(', ');err.hidden=false;err.scrollIntoView({block:'center'});return}
+  el('reg').querySelectorAll('.bad').forEach(clearBad);
+  if(miss.length){err.innerHTML=T('Please add: ','請補充：')+miss.join(', ');err.hidden=false;
+    if(!v('r-family'))markBad(el('r-family'),'Please add your family name.');
+    if(!v('r-email'))markBad(el('r-email'),'Please add your email.');else if(!/^\S+@\S+\.\S+$/.test(v('r-email')))markBad(el('r-email'),'Please check your email. It should look like name@example.com.');
+    if(!ps.length)markBad(document.querySelector('.person .p-name'),'Please add at least one name.');
+    const first=el('reg').querySelector('.bad');first.focus({preventScroll:true});first.scrollIntoView({block:'center'});return}
   err.hidden=true;
   const chk=ids=>ids.filter(([id])=>document.getElementById(id).checked).map(([,t])=>t).join(', ')||'—';
   const txt=`Feast of Tabernacles 2027 registration
@@ -1510,10 +1634,11 @@ Notes: ${v('r-notes')||'—'}`;
   {const was=regMine();if(was&&regAgain)store.set('m-reg',Object.assign(was,{more:(was.more||0)+1}));
     else store.set('m-reg',{y:FEAST.year,at:Date.now(),n:ps.length,id:regId,sent});
     regAgain=false;drawDay()}
+  store.del('m-reg-draft');el('draft-note').hidden=true;
   document.getElementById('reg').style.display='none';const d=document.getElementById('done');d.classList.add('on');d.scrollIntoView({block:'start'});
 });
 document.getElementById('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(document.getElementById('done-txt').textContent);e.currentTarget.innerHTML=T('Copied','已複製')}catch(x){}});
-document.getElementById('again').addEventListener('click',()=>{const f=document.getElementById('reg');f.reset();document.getElementById('people').innerHTML='';addPerson();f.style.display='';document.getElementById('done').classList.remove('on');regAgain=true;drawReg();sum()});
+document.getElementById('again').addEventListener('click',()=>{clearForm();el('reg').style.display='';document.getElementById('done').classList.remove('on');regAgain=true;drawReg()});
 
 /* ---------- calendar ---------- */
 // A Holy Day's service: a Service row for that date in the weekly updates sheet gives its time (Time column) and place (Details column; the usual hall when left empty).
@@ -1536,9 +1661,12 @@ document.getElementById('copy-cal').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(`Holy Days ${yr}, Hong Kong\n`+t);document.getElementById('copied').textContent=lang==='zh'?'已複製':'Copied'}catch(x){}});
 
 const dlP=window.claude?.use?window.claude.use('downloads').catch(()=>null):null;
+const icsX=t=>String(t).replace(/([\\;,])/g,'\\$1').replace(/\n/g,'\\n');
+const icsFold=l=>{const o=[];while(l.length>70){o.push(l.slice(0,70));l=' '+l.slice(70)}o.push(l);return o.join('\r\n')};   // long lines are folded, as calendar apps expect
+const icsAt=(d,m)=>new Date(d.getTime()+(m-480)*6e4).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';   // a Hong Kong time in world time (Hong Kong is 8 hours ahead all year)
+function calSteps(box){return(h,L,note)=>{box.innerHTML=`<p class="h">${h}</p>${L.length?`<ol>${L.map(t=>`<li>${t}</li>`).join('')}</ol>`:''}${note?`<p class="n">${note}</p>`:''}`;box.hidden=false}}   // shows the steps for adding a calendar file
 function icsText(){
-  const x=t=>String(t).replace(/([\\;,])/g,'\\$1'),n=d=>iso(d).replace(/-/g,''),ys=Object.keys(HD);
-  const fold=l=>{const o=[];while(l.length>70){o.push(l.slice(0,70));l=' '+l.slice(70)}o.push(l);return o.join('\r\n')};   // long lines are folded, as calendar apps expect
+  const x=icsX,n=d=>iso(d).replace(/-/g,''),ys=Object.keys(HD),fold=icsFold;
   const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//UCG Hong Kong//Members//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Holy Days','NAME:Holy Days',
     'X-WR-CALDESC:'+x(`God's Holy Days for ${ys.join(' and ')}, from the United Church of God, Hong Kong members' site.`),'REFRESH-INTERVAL;VALUE=DURATION:P1W','X-PUBLISHED-TTL:P1W'];
   for(const y of ys)for(const h of HD[y]){const d=D(h[0]),e=add(d,-1),m=sunset(e),feast=h[1]==='Feast of Tabernacles';
@@ -1552,19 +1680,34 @@ function icsText(){
       'SUMMARY:Sabbath service','LOCATION:'+x(SERVICE.place+', Hong Kong'),'DESCRIPTION:'+x('United Church of God, Hong Kong. To watch online: '+SERVICE.online),'END:VEVENT')}
   L.push('END:VCALENDAR');return L.map(fold).join('\r\n')+'\r\n';
 }
+// the Feast schedule as a calendar file: one event for each line of the Daily schedule that gives a time
+function feastIcs(){
+  const n=d=>iso(d).replace(/-/g,''),where=[FEAST.hall,FEAST.hallAddress,'Hong Kong'].filter(Boolean).join(', ');
+  const label=r=>r.n==='Opening night'?'Feast opening night':r.n==='First day'?'First day of the Feast':r.n==='Last Great Day'?'Last Great Day':'Feast '+r.n.toLowerCase();
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//UCG Hong Kong//Members//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:'+icsX('Feast of Tabernacles '+FEAST.year),'NAME:'+icsX('Feast of Tabernacles '+FEAST.year)];
+  let c=0;const ev=(r,start,end,summary)=>L.push('BEGIN:VEVENT','UID:feast-'+iso(r.d)+'-'+(++c)+'@ucghk-members','DTSTAMP:'+n(today)+'T000000Z',...start,...end,'SUMMARY:'+icsX(summary),'LOCATION:'+icsX(where),
+    'DESCRIPTION:'+icsX(`${r.n==='Opening night'?'Opening night of the Feast of Tabernacles':r.n==='Last Great Day'?'The Last Great Day':label(r)}${r.holy?', a Holy Day':''}.`+(r.lines.length?'\n'+r.lines.join('\n'):'')+'\nTimes are Hong Kong time.'),'END:VEVENT');
+  for(const r of FDAYS){let timed=0;
+    for(const line of r.lines){const m=toMin(line);if(m==null)continue;timed++;
+      const what=line.replace(/\s+begins? at\s+\d.*$/i,'').replace(/,?\s*(at\s+)?\d{1,2}:\d\d\s*[ap]\.?m\.?$/i,'').trim(),sun=/sunset/i.test(what);
+      ev(r,['DTSTART:'+icsAt(r.d,m)],['DTEND:'+icsAt(r.d,m+(sun?0:(SERVICE.minutes||120)))],sun||/opening night|last great day/i.test(what)?what:`${what}, ${label(r)}`)}
+    const tm=toMin(r.t);
+    if(!timed&&tm!=null){ev(r,['DTSTART:'+icsAt(r.d,tm)],['DTEND:'+icsAt(r.d,tm+(SERVICE.minutes||120))],'Service, '+label(r));timed++}
+    if(!timed)ev(r,['DTSTART;VALUE=DATE:'+n(r.d)],['DTEND;VALUE=DATE:'+n(add(r.d,1))],label(r))}   // a day with no times yet goes in as a whole day
+  L.push('END:VCALENDAR');return L.map(icsFold).join('\r\n')+'\r\n';
+}
 const CAL_FILE='holy-days.ics';
-async function saveIcs(){   // hands the calendar file to the phone or computer
-  const text=icsText();
-  if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/calendar'}));a.download=CAL_FILE;document.body.append(a);a.click();a.remove();return'ok'}
+async function saveIcs(text=icsText(),file=CAL_FILE){   // hands a calendar file to the phone or computer
+  if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/calendar'}));a.download=file;document.body.append(a);a.click();a.remove();return'ok'}
   const d=await Promise.race([dlP,new Promise(r=>setTimeout(()=>r(null),4000))]);
   if(!d)return'none';
-  try{await d.save({filename:CAL_FILE,data:text});return'ok'}catch(x){return x&&x.code==='declined'?'declined':'fail'}
+  try{await d.save({filename:file,data:text});return'ok'}catch(x){return x&&x.code==='declined'?'declined':'fail'}
 }
 {
   const box=el('cal-steps'),ys=Object.keys(HD);
   el('addcal-p').textContent=`Put every Holy Day of ${ys.join(' and ')} into your phone's calendar. Choose your phone.`;
   el('cal-sab-t').textContent=`Also add the weekly Sabbath service, Saturdays at ${SERVICE.time}`;
-  const steps=(h,L,note)=>{box.innerHTML=`<p class="h">${h}</p>${L.length?`<ol>${L.map(t=>`<li>${t}</li>`).join('')}</ol>`:''}${note?`<p class="n">${note}</p>`:''}`;box.hidden=false};
+  const steps=calSteps(box);
   const failed=r=>{if(r==='declined'){box.hidden=true;return}
     steps(r==='none'?'The calendar file can’t be saved in this view.':'The calendar file could not be saved.',[],'Use “Copy these dates” under the list instead.')};
   const webcal=CAL_URL.replace(/^https?:/i,'webcal:');
@@ -1578,6 +1721,17 @@ async function saveIcs(){   // hands the calendar file to the phone or computer
       'If the file will not open, update the Google Calendar app and try again.'+(CAL_URL?` Or <a href="https://www.google.com/calendar/render?cid=${esc(webcal)}" target="_blank" rel="noopener">add it through Google Calendar on the web</a>.`:''))});
   el('ics-cal').addEventListener('click',async()=>{const r=await saveIcs();if(r!=='ok')return failed(r);steps('The calendar file is saved.',[],'Open <b>holy-days.ics</b> to add the dates to your calendar.')});
 }
+
+// the Feast schedule's calendar buttons: under the Daily schedule (fcal) and on the thank-you screen (dcal)
+function feastCalButtons(k){
+  const box=el(k+'-steps'),steps=calSteps(box),file=()=>`feast-schedule-${FEAST.year}.ics`;
+  const save=async()=>{const r=await saveIcs(feastIcs(),file());if(r==='ok')return true;
+    if(r==='declined')box.hidden=true;else steps(r==='none'?'The calendar file can’t be saved in this view.':'The calendar file could not be saved.',[],'Open this page in your phone’s web browser and try again.');return false};
+  el(k+'-ios').addEventListener('click',async()=>{if(await save())steps('On your iPhone or iPad',['Tap <b>Download</b> if Safari asks.',`Tap the download arrow in Safari, then tap <b>${file()}</b>.`,'Tap <b>Add All</b>, then <b>Done</b>.'],'Use Safari. A page opened inside WhatsApp or another app often cannot pass the file to Calendar.')});
+  el(k+'-android').addEventListener('click',async()=>{if(await save())steps('On your Android phone',[`When the download finishes, tap <b>Open</b>. You can also find <b>${file()}</b> in your Files or Downloads app.`,'Choose <b>Calendar</b> if your phone asks which app to use.','Confirm when Calendar asks to add the events.'],'If the file will not open, update the Google Calendar app and try again.')});
+  el(k+'-pc').addEventListener('click',async()=>{if(await save())steps('The calendar file is saved.',[],`Open <b>${file()}</b> to add the Feast times to your calendar.`)});
+}
+feastCalButtons('fcal');feastCalButtons('dcal');
 
 /* ---------- sermons ---------- */
 const PLAY='<span class="play"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg></span>';
@@ -1764,6 +1918,7 @@ async function sendStore(payload){
   if(!r.ok)throw new Error('http '+r.status);return r.json()}
 
 /* ---------- contact the pastor ---------- */
+{const wa=String(PASTOR.whatsapp||'').replace(/\D/g,''),a=el('fi-ask-wa');if(wa){a.href=`https://wa.me/${wa}?text=${encodeURIComponent('Hello, I have a question about the Feast. This is ')}`;a.target='_blank';a.rel='noopener'}else if(!PREVIEW_TOOLS)a.remove()}   // the Feast page's questions card
 {
   const P=PASTOR,num=x=>String(x||'').replace(/\D/g,''),wa=num(P.whatsapp),tel=num(P.phone),who=P.name||'the pastor';
   const waHref=wa?`https://wa.me/${wa}?text=${encodeURIComponent('Hello, this is ')}`:'';
@@ -1957,7 +2112,7 @@ function pastorOff(){pastorWord=null;for(const id of['plist-dlg','spk-dlg','msg-
     say(j.error==='locked'?'Too many wrong words were tried just now. Please wait 15 minutes and try again.':j.error==='net'?'The word could not be checked. Please check your connection and try again.':'That is not the word. Please check it and try again.');inp.select()});
   inp.addEventListener('input',()=>{err.hidden=true})}
 
-addPerson();drawSerm();drawStudies();drawCourse();drawBooklets();drawCal();drawFeast();drawReg();route();sum();
+addPerson();restoreDraft();drawSerm();drawStudies();drawCourse();drawBooklets();drawCal();drawFeast();drawReg();route();sum();
 drawDay();drawRoll();refreshHeard();
 if(REG_ENDPOINT)sendStore({action:'speakers'}).then(j=>{if(j&&j.ok){SPK=j.speakers||{};annTake(j.announcements);drawDay();drawAnn()}}).catch(()=>{});   // the speakers and the announcements kept by the storage
 setInterval(drawDay,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)drawDay()});
