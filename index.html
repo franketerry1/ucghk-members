@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-22 07:20 Alaska time -->
+<!-- build 2026-12-22 08:12 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -24,9 +24,10 @@
 @font-face{font-family:"Literata";font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/literata-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 /* the site keeps its light look, whatever the device is set to */
 :root{color-scheme:light;color-scheme:only light;
---bg:light-dark(#FBF8F1,#0B101A);--card:light-dark(#FFFFFF,#121926);--ink:light-dark(#0E1726,#E9EDF3);--ink2:light-dark(#3C434F,#B6BFCF);--mute:light-dark(#5F6671,#909AAC);
+--bg:light-dark(#FBF8F1,#0B101A);--card:light-dark(#FFFFFF,#121926);--ink:light-dark(#0E1726,#E9EDF3);--ink2:light-dark(#3C434F,#B6BFCF);--mute:light-dark(#4A515C,#909AAC);
 --line:light-dark(#E3DDCF,#222A39);--navy:#16305C;--navy2:#0F2347;--navy-soft:light-dark(#E4EAF4,#172132);--gold:#F0C367;--gold-ink:light-dark(#8A5F0E,#F0C367);--link:light-dark(#1D4B8F,#84A7E3);--seal:#B8372B;
 --sans:"Hanken Grotesk","Noto Sans TC","PingFang HK","Microsoft JhengHei",system-ui,sans-serif;--serif:"Literata","Noto Serif TC","Songti TC",Georgia,serif}
+/* for older eyes: no text on the site is smaller than 16 pixels, and labels are in ordinary letters rather than all capitals */
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 html{scroll-padding-top:80px}
@@ -34,6 +35,10 @@ html{scroll-padding-top:80px}
 html{--z:1}
 html.big{--z:1.15}
 html.big body{zoom:1.15}
+html.bigger{--z:1.3}
+html.bigger body{zoom:1.3}
+/* the header bar keeps its own size at every text size (its words are already large), so on a phone it stays one slim bar and leaves the screen to the page */
+html.big .top{zoom:.8696}html.bigger .top{zoom:.7693}
 html[data-lang=en] .zh,html[data-lang=zh] .en{display:none!important}
 html[data-lang=zh] body{line-height:1.8}
 a{color:var(--link);text-underline-offset:.2em}
@@ -47,23 +52,35 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .top{position:sticky;top:0;z-index:20;background:light-dark(rgba(255,255,255,.92),rgba(11,16,26,.92));backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 .top .w{display:flex;align-items:center;gap:16px;min-height:62px}
 .brand{display:flex;flex-direction:column;line-height:1.15;color:var(--ink);text-decoration:none;margin-right:auto;padding:8px 0}
-.brand b{font-weight:600;font-size:17px;letter-spacing:-.01em}.brand small{font-size:13px;color:var(--mute)}
+.brand b{font-weight:600;font-size:17px;letter-spacing:-.01em}
+.brand .short{display:none}@media(max-width:380px){.brand b .en{display:none}.brand .short{display:inline}}   /* very small phones: the short name, so the header stays one line */.brand small{font-size:16px;color:var(--mute)}
 .menu{position:relative}
-.big-btn{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap}
+.big-btn{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:16px;cursor:pointer;white-space:nowrap}
 .big-btn:hover{border-color:var(--navy)}
 .big-btn[aria-pressed=true]{background:var(--navy-soft);border-color:var(--navy);color:var(--navy)}
-nav .nav-big{display:none;margin-top:4px;padding:12px 14px;border:0;border-top:1px solid var(--line);border-radius:0 0 10px 10px;background:none;text-align:left;font-weight:600;font-size:15.5px;color:var(--link);cursor:pointer}
-@media(max-width:700px){.top .big-btn{display:none}nav .nav-big{display:block}}
+/* Text size: one button in the header on every screen, with three sizes to choose from. The phone remembers the choice. */
+.size{position:relative;flex:none}
+.size-pan{position:absolute;right:0;top:calc(100% + 8px);z-index:21;width:250px;display:grid;gap:6px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(10,21,40,.18)}
+.size-pan p{margin:0 4px 4px;font-weight:600;color:var(--ink)}
+.size-pan button{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer;text-align:left}
+.size-pan button[data-size="1"]{font-size:18.5px}.size-pan button[data-size="2"]{font-size:21px}
+.size-pan button:hover{border-color:var(--navy)}
+.size-pan button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.size-pan button[aria-pressed=true]::after{content:"Chosen";font-size:16px;font-weight:600;color:var(--gold)}
+nav .nav-big{display:none;margin-top:4px;padding:12px 14px;border:0;border-top:1px solid var(--line);border-radius:0 0 10px 10px;background:none;text-align:left;font-weight:600;font-size:16px;color:var(--link);cursor:pointer}
+@media(max-width:560px){.top .big-btn{padding:0 12px}.size-pan{position:fixed;left:12px;right:12px;top:66px;width:auto}}
 .top .menu{flex:none}   /* the Menu button keeps its width; the church's name wraps instead */
-.menu-btn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--navy);color:#fff;font-weight:500;font-size:15px;cursor:pointer}
+.menu-btn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--navy);color:#fff;font-weight:500;font-size:16px;cursor:pointer}
 .menu-btn svg{transition:transform .15s}.menu-btn[aria-expanded=true] svg{transform:rotate(180deg)}
-nav{position:absolute;right:0;top:calc(100% + 8px);min-width:240px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(10,21,40,.16);padding:6px;display:grid;gap:2px}
-nav a{color:var(--ink2);text-decoration:none;padding:11px 14px;border-radius:10px;font-weight:500;font-size:15.5px}
+nav{position:absolute;right:0;top:calc(100% + 8px);min-width:300px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(10,21,40,.16);padding:6px;display:grid;gap:2px}
+/* the menu: large, bold, near-black words, each with the same name as its page */
+nav a{color:var(--ink);text-decoration:none;padding:12px 16px;border-radius:10px;font-weight:600;font-size:18px;line-height:1.3}
 nav a:hover{background:var(--navy-soft);color:var(--ink)}nav a[aria-current]{background:var(--navy);color:#fff}
 .lang{display:flex;background:light-dark(#F1EEE6,#172030);border-radius:999px;padding:3px;flex:none}
-.lang button{border:0;background:none;color:var(--mute);padding:5px 12px;border-radius:999px;cursor:pointer;min-height:36px;font-weight:500;font-size:14px}
+.lang button{border:0;background:none;color:var(--mute);padding:5px 12px;border-radius:999px;cursor:pointer;min-height:36px;font-weight:500;font-size:16px}
 .lang button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(14,23,38,.12)}
-@media(max-width:560px){.brand b{font-size:15px}.brand small{display:none}.top .w{gap:8px}.menu-btn{padding:0 14px;white-space:nowrap}.menu-btn .cur{display:none}.lang button{padding:5px 9px}nav{position:fixed;left:12px;right:12px;top:66px;min-width:0}}
+nav{max-height:calc(100dvh - 84px);overflow:auto}
+@media(max-width:560px){.brand b{font-size:16px}.brand small{display:none}.top .w{gap:8px}.menu-btn{padding:0 14px;white-space:nowrap}.menu-btn .cur{display:none}.lang button{padding:5px 9px}nav{position:fixed;left:12px;right:12px;top:66px;min-width:0}}
 /* views */
 [hidden]{display:none!important}
 .view{display:none}.view.on{display:block}
@@ -78,7 +95,7 @@ nav a:hover{background:var(--navy-soft);color:var(--ink)}nav a[aria-current]{bac
 .hero-top h1{margin:0 0 20px}
 .sky-verse{margin:0;max-width:23em;font:500 clamp(21px,2.7vw,34px)/1.28 var(--serif);letter-spacing:-.005em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.7)}
 .hero h1{font-size:clamp(44px,7.2vw,92px);line-height:1.02;letter-spacing:-.025em;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.65)}
-.sky-verse cite{display:block;font:600 clamp(15px,1.4vw,18px) var(--sans);font-style:normal;letter-spacing:0;color:var(--gold);margin-top:12px;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.sky-verse cite{display:block;font:600 clamp(16px,1.4vw,18px) var(--sans);font-style:normal;letter-spacing:0;color:var(--gold);margin-top:12px;text-shadow:0 1px 10px rgba(0,0,0,.7)}
 /* under the first scripture: the calling, then Paul's words, both smaller so the welcome and the first scripture stay the largest */
 .sky-call{margin:26px 0 0;max-width:31em;font:600 clamp(17.5px,1.55vw,21px)/1.45 var(--sans);color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.75)}
 .sky-more{margin-top:20px;max-width:33em;font-size:clamp(17px,1.45vw,19.5px);line-height:1.52;letter-spacing:0}
@@ -98,22 +115,22 @@ nav a:hover{background:var(--navy-soft);color:var(--ink)}nav a[aria-current]{bac
 @media(max-width:560px){.hero{--pt:26px}.hero .w{gap:14px}.hero-top{padding-bottom:60px}.hero .today-box{margin-bottom:18px}.hero-top h1{margin-bottom:14px}.sky-call{margin-top:20px}.sky-more{margin-top:16px}.hero .now{margin-top:6px}}
 .now{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
 .now div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px 18px}
-.now>div>span{display:block;color:#BBC7DC;font-size:14px}
+.now>div>span{display:block;color:#BBC7DC;font-size:16px}
 .now b{display:block;font-size:22px;font-weight:600;line-height:1.25;margin-top:4px}
 .now b em{font-style:normal;color:var(--gold);white-space:nowrap}
-.now small{display:block;color:#BBC7DC;font-size:14px;margin-top:4px}
+.now small{display:block;color:#BBC7DC;font-size:16px;margin-top:4px}
 @media(max-width:520px){.now{grid-template-columns:1fr}}
 section.s{padding:56px 0}
 /* a tip for phones: add the site to the Home Screen. It goes away when the member says so. */
 .hs-tip{padding:22px 0 0}
 .hs-tip-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:center;padding:16px 20px;border-radius:16px;background:var(--navy-soft);border:1px solid #C1CDE1}
 .hs-tip-t b{display:block;font-size:17.5px;color:var(--navy)}
-.hs-tip-t span{display:block;color:var(--ink2);font-size:15.5px;line-height:1.45}
+.hs-tip-t span{display:block;color:var(--ink2);font-size:16px;line-height:1.45}
 .hs-tip-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
-.hs-tip-acts .btn{min-height:44px;font-size:15.5px}
+.hs-tip-acts .btn{min-height:44px;font-size:16px}
 .hs-tip-steps{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;padding-top:14px;border-top:1px solid #C1CDE1}
 .hs-tip-steps>div>b{display:block;color:var(--ink)}
-.hs-tip-steps ol{margin:6px 0 0;padding-left:22px;color:var(--ink2);font-size:15.5px}
+.hs-tip-steps ol{margin:6px 0 0;padding-left:22px;color:var(--ink2);font-size:16px}
 .hs-tip-steps li{margin:3px 0}
 .hs-tip-steps p{grid-column:1/-1;margin:0}
 @media(max-width:640px){.hs-tip-card{grid-template-columns:1fr}.hs-tip-steps{grid-template-columns:1fr}}
@@ -131,14 +148,14 @@ section.s{padding:56px 0}
 .public-link{max-width:36em}
 /* the day: banner line, countdowns, Sabbath look, Holy Day card */
 .today-box{display:inline-grid;gap:3px;max-width:100%;margin:0 0 24px;padding:14px 22px 16px;border-radius:16px;background:var(--gold);color:#1B1606;box-shadow:0 12px 32px rgba(0,0,0,.4)}
-.today-box .k{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A3F08}
+.today-box .k{font-size:16px;font-weight:700;text-transform:none;letter-spacing:0;color:#5A3F08}
 .today-box b{font-size:clamp(21px,2.5vw,30px);line-height:1.2;font-weight:700;letter-spacing:-.01em}
-.today-box small{font-size:15.5px;line-height:1.4;color:#3A2A06}
+.today-box small{font-size:16px;line-height:1.4;color:#3A2A06}
 /* the Sabbath countdown: a dark navy strip inside the gold box, the only dark-on-gold on the page */
 .sab-strip{display:flex;flex-wrap:wrap;align-items:center;gap:3px 18px;margin-top:10px;padding:10px 16px 11px;border-radius:11px;background:var(--navy2);color:#fff}
-.sab-k{flex:0 0 100%;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.sab-k{flex:0 0 100%;font-size:16px;font-weight:700;text-transform:none;letter-spacing:0;color:var(--gold)}
 .sab-big{font-size:clamp(19px,2vw,24px);line-height:1.2;font-weight:700;letter-spacing:-.01em;color:#fff;white-space:nowrap}
-.sab-more{display:grid;gap:1px;font-size:14.5px;line-height:1.35;color:#CCD6E6}
+.sab-more{display:grid;gap:1px;font-size:16px;line-height:1.35;color:#CCD6E6}
 .sab-more>span{display:block}
 .sab-more>span:first-child{font-weight:600;color:#fff}
 .today-box button{background:none;border:0;padding:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
@@ -147,8 +164,8 @@ section.s{padding:56px 0}
 .feast-count{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;border:1px solid rgba(240,195,103,.55);background:rgba(240,195,103,.1);border-radius:16px;padding:14px 18px;color:#fff;text-decoration:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .feast-count:hover{background:rgba(240,195,103,.18)}
 .now .feast-count b{display:inline;margin:0;font-size:22px;color:var(--gold)}
-.feast-count span{color:#D4DDEB;font-size:15px}
-.feast-count i{font-style:normal;margin-left:auto;color:var(--gold);font-weight:600;font-size:15px}
+.feast-count span{color:#D4DDEB;font-size:16px}
+.feast-count i{font-style:normal;margin-left:auto;color:var(--gold);font-weight:600;font-size:16px}
 body.sabbath{--bg:light-dark(#F5F0E4,#080C13)}
 body.sabbath .hero::before{background:linear-gradient(90deg,rgba(4,7,13,.93) 0%,rgba(4,7,13,.74) 45%,rgba(4,7,13,.3) 100%),linear-gradient(0deg,rgba(4,7,13,.6),transparent 40%)}
 @media(max-width:860px){body.sabbath .hero::before{background:linear-gradient(180deg,rgba(4,7,13,.9) 0%,rgba(4,7,13,.72) 60%,rgba(4,7,13,.4) 100%)}}
@@ -157,31 +174,32 @@ section.hd-today{padding-bottom:0}
 .hd-card{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-radius:22px;padding:clamp(24px,4vw,40px) clamp(24px,4vw,40px) clamp(24px,4vw,40px) clamp(28px,4.4vw,46px);box-shadow:0 10px 28px rgba(15,35,71,.18)}
 .hd-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--gold)}
 .hd-card p.refs span{white-space:nowrap}
-.hd-card .eyebrow{display:block;color:var(--gold);font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.hd-card .eyebrow{display:block;color:var(--gold);font-weight:600;font-size:16px;text-transform:none;letter-spacing:0;margin-bottom:10px}
 .hd-card h2{color:#fff;margin-bottom:14px}
 .hd-card p{font:400 clamp(18px,2vw,21px)/1.5 var(--serif);color:#E9EDF3;max-width:36em}
-.hd-card p.refs{font:500 15px/1.7 var(--sans);color:#BBC7DC;margin-bottom:20px}
+.hd-card p.refs{font:500 16px/1.7 var(--sans);color:#BBC7DC;margin-bottom:20px}
 .hd-card p.refs b{color:var(--gold);font-weight:600}
-.textbtn{background:none;border:0;padding:8px 4px;color:var(--link);font-weight:600;font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
+.textbtn{background:none;border:0;padding:8px 4px;color:var(--link);font-weight:600;font-size:16px;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
 /* design preview: see another day (removed at launch) */
 .pv{position:fixed;left:16px;bottom:16px;z-index:25}
 body.has-player .pv{bottom:120px}
-.pv-btn{display:inline-flex;align-items:center;gap:9px;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(14,23,38,.9);color:#fff;font-weight:600;font-size:14.5px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pv-btn{display:inline-flex;align-items:center;gap:9px;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(14,23,38,.9);color:#fff;font-weight:600;font-size:16px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .pv-btn::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
 
 .pv-panel{position:absolute;left:0;bottom:52px;width:min(340px,calc(100vw - 32px));max-height:min(72vh,600px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 18px 44px rgba(0,0,0,.3)}
-.pv-panel p{margin:0 0 12px;font-size:13.5px;line-height:1.45;color:var(--ink2)}
+.pv-panel p{margin:0 0 12px;font-size:16px;line-height:1.45;color:var(--ink2)}
 .pv-list{display:grid;gap:6px}
-.pv-list button{display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-align:left;border:1px solid var(--line);background:transparent;border-radius:10px;padding:9px 12px;font-size:14.5px;color:var(--ink);cursor:pointer}
+.pv-list button{display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-align:left;border:1px solid var(--line);background:transparent;border-radius:10px;padding:9px 12px;font-size:16px;color:var(--ink);cursor:pointer}
 .pv-list button:hover{border-color:var(--navy)}
-.pv-list button small{color:var(--mute);font-size:12.5px;white-space:nowrap}
+.pv-list button small{color:var(--mute);font-size:16px;white-space:nowrap}
 .pv-list button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .pv-list button[aria-pressed=true] small{color:#CCD6E6}
-.pv-check{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--navy-soft);font-size:14.5px;line-height:1.4;cursor:pointer}
+.pv-check{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--navy-soft);font-size:16px;line-height:1.4;cursor:pointer}
 .pv-check input{width:18px;height:18px;margin:2px 0 0;flex:none}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
 @media(max-width:860px){.split{grid-template-columns:1fr}}
-.head{padding:44px 0 36px}.head p{color:#D4DDEB;max-width:40em;font-size:18px;margin:0}
+.head{padding:44px 0 36px}
+.head h1{overflow-wrap:break-word}@media(max-width:380px){.head h1{font-size:30px}}   /* a long word such as "Correspondence" still fits a small phone at the largest text size */.head p{color:#D4DDEB;max-width:40em;font-size:18px;margin:0}
 .head .w{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap}
 /* studies */
 .tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
@@ -189,7 +207,7 @@ body.has-player .pv{bottom:120px}
 .search{flex:1 1 280px;max-width:460px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-height:48px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 @media(max-width:620px){#chips{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px}#chips .chip{flex:none}}
-.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px;font-size:15px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px;font-size:16px}
 .chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .subj{margin:0 0 34px}.subj h3{font-size:22px;margin-bottom:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
@@ -198,9 +216,9 @@ body.has-player .pv{bottom:120px}
 .study{border:0;transition:transform .15s}
 .study.d1{background:light-dark(#DAE1ED,#172132)}.study.d2{background:light-dark(#BBC8DF,#1E2B42)}.study.d3{background:light-dark(#9FB2D3,#283956)}
 .study>span{color:var(--ink2)!important}
-.shades{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 0 26px;color:var(--ink2);font-size:15px}
-.shades i{width:17px;height:17px;border-radius:5px;flex:none}.shades i.d1{background:light-dark(#DAE1ED,#172132)}.shades i.d2{background:light-dark(#BBC8DF,#1E2B42)}.shades i.d3{background:light-dark(#9FB2D3,#283956);margin-right:8px}.study b{font-size:17.5px;font-weight:600;line-height:1.3}.study>span{color:var(--mute);font-size:14px;margin-top:auto}
-.study>.zh-t{color:var(--ink2);font-size:15px;margin-top:0}
+.shades{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 0 26px;color:var(--ink2);font-size:16px}
+.shades i{width:17px;height:17px;border-radius:5px;flex:none}.shades i.d1{background:light-dark(#DAE1ED,#172132)}.shades i.d2{background:light-dark(#BBC8DF,#1E2B42)}.shades i.d3{background:light-dark(#9FB2D3,#283956);margin-right:8px}.study b{font-size:17.5px;font-weight:600;line-height:1.3}.study>span{color:var(--mute);font-size:16px;margin-top:auto}
+.study>.zh-t{color:var(--ink2);font-size:16px;margin-top:0}
 .lib{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--navy-soft);border-radius:18px;padding:24px 26px;margin-top:8px}
 .lib p{margin:0;color:var(--ink2);max-width:44em}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--gold);color:#1B1606;font-weight:600;text-decoration:none;cursor:pointer;font-size:16px}
@@ -213,25 +231,32 @@ body.has-player .pv{bottom:120px}
 .prog b{font-size:28px}
 .lessons{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px}
 @media(max-width:760px){.lessons{grid-template-columns:1fr}}
-.lessons li{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:10px 0}
-.lessons .n{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--navy-soft);font-weight:600;font-size:15px}
+.lessons li{display:flex;align-items:flex-start;gap:14px;border-bottom:1px solid var(--line);padding:14px 0}
+.lessons .n{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--navy-soft);font-weight:600;font-size:16px}
 .lessons li.done .n{background:var(--navy);color:#fff}
 .lessons a{color:var(--ink);text-decoration:none;font-weight:500;flex:1}.lessons a:hover{color:var(--link);text-decoration:underline}
-.lessons a small{display:block;color:var(--mute);font-weight:400;font-size:14px}
-.tick{flex:none;display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);cursor:pointer;min-height:44px;padding:0 4px}
-.tick input{width:22px;height:22px;accent-color:var(--navy)}
-.soon{color:var(--mute);font-size:15px;margin-top:18px}
+.lessons a small{display:block;color:var(--mute);font-weight:400;font-size:16px}
+/* each lesson and booklet: its title, then a clear Open button and a large tick box, so it is plain what can be tapped */
+.row-b{flex:1;display:grid;gap:10px;min-width:0}
+.lessons a.row-t{font-weight:600;font-size:17px;line-height:1.35}
+.row-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0}
+.lessons a.open-b{flex:none;display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;font-size:16px;text-decoration:none}
+.lessons a.open-b:hover{background:var(--navy2);color:#fff;text-decoration:none}
+.tick{flex:none;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 12px;border:2px solid #7F8DA5;border-radius:999px;background:#fff;color:#0E1726;font-weight:600;font-size:16px;cursor:pointer}
+.tick input{width:26px;height:26px;margin:0;flex:none;accent-color:var(--navy)}
+.tick:has(input:checked){border-color:var(--navy);background:var(--navy-soft)}
+.soon{color:var(--mute);font-size:16px;margin-top:18px}
 /* feast */
 .feast-dates{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .feast-dates div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 16px}
-.feast-dates div>span{display:block;font-size:13.5px;color:#BBC7DC}.feast-dates b{font-size:18px;color:var(--gold)}
+.feast-dates div>span{display:block;font-size:16px;color:#BBC7DC}.feast-dates b{font-size:18px;color:var(--gold)}
 form{display:grid;gap:22px}
 fieldset{border:1px solid var(--line);border-radius:18px;padding:22px;margin:0;background:var(--card);display:grid;gap:16px}
 legend{font-weight:600;font-size:19px;padding:0 8px}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media(max-width:620px){.row{grid-template-columns:1fr}}
-label.f{display:grid;gap:6px;font-weight:500;font-size:15px}
-label.f small{font-weight:400;color:var(--mute)}
+label.f{display:grid;gap:6px;font-weight:500;font-size:16px}
+label.f small{font-weight:400;font-size:16px;color:var(--mute)}
 input[type=text],input[type=email],input[type=tel],input[type=date],input[type=number],input[type=password],select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid #8C99B0;border-radius:10px;background:#fff}
 /* what members type: near-black and semi-bold on a white box in every fill-in box. Both are fixed colours (not the light-or-dark page colours), with Safari's own text colour setting too,
    because Safari on a Mac in dark mode gave the boxes their dark-mode colours: dark box behind dark text, or light text on a white box */
@@ -241,48 +266,91 @@ textarea{min-height:96px;resize:vertical}
 .people{display:grid;gap:10px}
 .person{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.2fr) auto;gap:10px;align-items:end;padding-bottom:10px;border-bottom:1px dashed var(--line)}
 @media(max-width:620px){.person{grid-template-columns:1fr 1fr}.person label:first-child{grid-column:1/-1}}
-.x{min-height:48px;padding:0 6px;border:0;background:none;cursor:pointer;font-size:15px;font-weight:600;color:var(--link);text-decoration:underline;text-underline-offset:.2em}
+.x{min-height:48px;padding:0 6px;border:0;background:none;cursor:pointer;font-size:16px;font-weight:600;color:var(--link);text-decoration:underline;text-underline-offset:.2em}
 .person:only-child .x{display:none}
 @media(max-width:620px){.person .x{grid-column:1/-1;justify-self:end;min-height:44px;margin-top:-4px}}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:44px;font-size:15px}
+.opts label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:44px;font-size:16px}
 .opts input{width:18px;height:18px;accent-color:var(--navy)}
 .opts label:has(input:checked){border-color:var(--navy);background:var(--navy-soft)}
 /* Meals and Needs: two groups inside the one box, each under its own small heading, with a line between them */
 .optgrp{display:grid;gap:10px;min-width:0}.optgrp+.optgrp{border-top:1px solid var(--line);padding-top:16px}
 .opt-h{font-size:16.5px;font-weight:700;color:var(--ink)}
-.opt-note{margin:0;font-size:15px;font-weight:600;color:var(--ink)}
+.opt-note{margin:0;font-size:16px;font-weight:600;color:var(--ink)}
 .optgrp .opts label{min-width:0;line-height:1.3;border-radius:22px}.optgrp .opts input{flex:none}
 .aside{position:sticky;top:96px;display:grid;gap:16px}
 .sum{background:var(--navy);color:#fff;border-radius:18px;padding:22px}
-.sum h3{color:#fff}.sum dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}.sum dt{color:#BBC7DC}.sum dd{margin:0;text-align:right;font-weight:600}
-.note{font-size:14px;color:var(--mute);border-left:3px solid var(--gold);padding:4px 0 4px 12px}
+.sum h3{color:#fff}.sum dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:16px}.sum dt{color:#BBC7DC}.sum dd{margin:0;text-align:right;font-weight:600}
+.note{font-size:16px;color:var(--mute);border-left:3px solid var(--gold);padding:4px 0 4px 12px}
 /* the pastor's view: everyone who has registered. It shows only after the pastor's word has been typed on the entry screen. */
 .aside.pastor{position:static}
 .plist{display:grid;gap:12px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:18px;padding:18px 18px 16px}
 .plist h3{margin:0;color:var(--navy)}
-.plist-sum{margin:4px 0 0;font-size:15px;color:var(--ink2)}
+.plist-sum{margin:4px 0 0;font-size:16px;color:var(--ink2)}
 .plist-scroll{overflow:auto;max-height:min(64vh,540px);border:1px solid var(--line);border-radius:10px;background:#fff;overscroll-behavior:contain}
-.plist-t{border-collapse:separate;border-spacing:0;font-size:13.5px;line-height:1.35;white-space:nowrap;color:var(--ink)}
+.plist-t{border-collapse:separate;border-spacing:0;font-size:16px;line-height:1.35;white-space:nowrap;color:var(--ink)}
 .plist-t th,.plist-t td{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
-.plist-t thead th{position:sticky;top:0;z-index:2;background:#E4EAF4;color:var(--navy2);font-size:12.5px;font-weight:700}
+.plist-t thead th{position:sticky;top:0;z-index:2;background:#E4EAF4;color:var(--navy2);font-size:16px;font-weight:700}
 .plist-t th:first-child,.plist-t td:first-child{position:sticky;left:0;z-index:1;background:#fff;font-weight:600}
 .plist-t thead th:first-child{z-index:3;background:#E4EAF4}
 .plist-t tr.first td{border-top:2px solid var(--navy)}
 .plist-t tbody tr:first-child td{border-top:0}
 .plist-t td.wrap{white-space:normal;min-width:200px;max-width:320px}
-.plist-empty{margin:0;padding:18px 14px;color:var(--ink2);font-size:15px}
-.plist-msg{margin:0;font-size:14.5px;font-weight:600;color:var(--seal)}
+.plist-empty{margin:0;padding:18px 14px;color:var(--ink2);font-size:16px}
+.plist-msg{margin:0;font-size:16px;font-weight:600;color:var(--seal)}
 .plist .sample{margin:0}
-.plist-acts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0;font-size:14.5px}
+.plist-acts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0;font-size:16px}
 .dlg.wide{width:min(1500px,calc(100vw / var(--z) - 24px))}
 .dlg-body{display:grid;gap:14px;padding:22px 24px 24px}
 .dlg.wide .plist-scroll{max-height:calc(min(90vh / var(--z),900px) - 170px)}
 .done-box{display:none;background:var(--card);border:2px solid var(--navy);border-radius:18px;padding:26px}
 .done-box.on{display:block}
 .done-box #again{margin-top:6px}
-.done-box pre{white-space:pre-wrap;background:var(--navy-soft);border-radius:12px;padding:14px;font:14px/1.5 ui-monospace,Menlo,monospace;overflow-x:auto}
+.done-box pre{white-space:pre-wrap;background:var(--navy-soft);border-radius:12px;padding:14px;font:16px/1.5 ui-monospace,Menlo,monospace;overflow-x:auto}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+/* the weekly quiz: a navy card under In Black and White, one question at a time, big answer buttons, and the verse that gives each answer */
+.quiz-sec{padding:48px 0 52px}
+.quiz{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-radius:22px;padding:clamp(22px,3.6vw,36px) clamp(20px,3.6vw,40px) clamp(24px,3.6vw,36px) clamp(26px,4vw,46px);box-shadow:0 14px 34px rgba(15,35,71,.22)}
+.quiz::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--gold)}
+.quiz-head h2{color:#fff;margin:0 0 6px}
+.quiz-head p{margin:0 0 18px;color:#D4DDEB;font-size:17px;max-width:40em}
+.quiz-body{display:grid;gap:16px;max-width:760px}
+.quiz-body:focus{outline:none}
+.qz-k{margin:0;font-size:17px;font-weight:700;color:var(--gold)}
+.qz-bar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.qz-bar i{height:8px;border-radius:99px;background:rgba(255,255,255,.22)}
+.qz-bar i.on{background:var(--gold)}
+.qz-from{margin:0;font-size:16px;color:#BBC7DC}
+.qz-q{margin:0;font-size:clamp(21px,2.4vw,25px);line-height:1.3;font-weight:700;color:#fff}
+.qz-q:focus{outline:none}
+.qz-opts{display:grid;gap:10px}
+.qz-opts button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:60px;padding:12px 18px;border-radius:14px;border:2px solid #fff;background:#fff;color:var(--navy);font-size:18px;font-weight:600;line-height:1.3;text-align:left;cursor:pointer}
+.qz-opts button:hover:not(:disabled){border-color:var(--gold);background:#FFF8E8}
+.qz-opts button:disabled{cursor:default;opacity:1}
+.qz-opts button.right{background:#DDF3E6;border-color:#1F8A4C;color:#0B3B1F}
+.qz-opts button.wrong{background:#FBE3E0;border-color:#B8372B;color:#5A140D}
+.qz-opts button.dim{background:#E6EBF3;border-color:#E6EBF3;color:#3C434F}
+.qz-opts button em{flex:none;font-style:normal;font-size:16px;font-weight:700}
+.qz-fb{display:grid;gap:10px;padding:18px 20px;border-radius:16px;background:#fff;color:var(--ink)}
+.qz-fb h3{margin:0;font-size:21px;color:var(--navy)}
+.qz-fb h3:focus{outline:none}
+.qz-fb p{margin:0;font-size:17px}
+.qz-fb blockquote{margin:0;padding:2px 0 2px 14px;border-left:4px solid var(--gold);font:500 18px/1.45 var(--serif);color:var(--ink)}
+.qz-fb cite{display:block;margin-top:4px;font:700 16px var(--sans);font-style:normal;color:#8A5F0E}
+.qz-fb a{font-weight:600}
+.qz-acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.qz-acts .btn{min-height:56px;padding:0 28px;font-size:18px;font-weight:700}
+.qz-acts .btn.ghost{color:#fff;border-width:2px}
+.qz-score{margin:0;font-size:clamp(44px,6vw,60px);line-height:1;font-weight:700;color:var(--gold)}
+.qz-msg{margin:0;font-size:19px;font-weight:600;color:#fff}
+.qz-note{margin:0;font-size:16px;color:#D4DDEB}
+/* the countdown to the Feast and how many are coming, in big gold numbers on the banner */
+.feast-buzz{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.feast-buzz:not(:has(>div:not([hidden]))){display:none}
+.feast-buzz>div{display:grid;gap:2px;min-width:170px;padding:14px 20px 15px;border-radius:16px;border:2px solid var(--gold);background:rgba(240,195,103,.12)}
+.feast-buzz b{font-size:clamp(34px,4.4vw,44px);line-height:1.05;font-weight:700;color:var(--gold);letter-spacing:-.02em}
+.feast-buzz span{font-size:17px;font-weight:600;color:#fff}
+@media(max-width:560px){.feast-buzz>div{flex:1 1 140px;min-width:0;padding:12px 16px 13px}}
 /* the banner's Register now button */
 .feast-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:24px}
 .feast-cta .btn{min-height:56px;padding:0 34px;font-size:18px;font-weight:700}
@@ -296,17 +364,25 @@ textarea{min-height:96px;resize:vertical}
 /* the form keeps what was typed until it is sent */
 .draft-note{margin:0;padding:14px 18px;border-radius:14px;background:#FFF7E3;border:1px solid var(--gold);color:var(--ink);font-size:16px;font-weight:500}
 .draft-note .linkbtn{margin-left:4px;font-size:16px}
-.draft-keep{margin:0;color:var(--ink2);font-size:15px}
+.draft-keep{margin:0;color:var(--ink2);font-size:16px}
 /* a box that still needs filling in */
 #reg .bad{border-color:var(--seal)!important;box-shadow:0 0 0 3px rgba(184,55,43,.2)}
-.ferr{color:var(--seal);font-weight:700;font-size:15.5px}
+.ferr{color:var(--seal);font-weight:700;font-size:16px}
 /* the summary as a full review of the registration */
 .sum-more{display:grid;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.22)}
-.sum-more h4{margin:0 0 2px;color:#BBC7DC;font-size:14.5px;font-weight:600}
-.sum-more p{margin:0;color:#fff;font-size:15.5px;line-height:1.45}
+.sum-more h4{margin:0 0 2px;color:#BBC7DC;font-size:16px;font-weight:600}
+.sum-more p{margin:0;color:#fff;font-size:16px;line-height:1.45}
 .sum-more p.none{color:#BBC7DC;font-style:italic}
-.sum-send{width:100%;margin-top:18px;min-height:52px;font-size:17px;font-weight:700}
-@media(max-width:900px){.sum-send{display:none}}
+/* the registration goes one step at a time: five steps, with a bar showing how far along it is, and Back and Next buttons */
+.step-top{display:grid;gap:10px}
+.step-k{margin:0;font-size:18px;font-weight:700;color:var(--navy)}
+.step-bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.step-bar i{height:10px;border-radius:99px;background:#D3DAE6}
+.step-bar i.on{background:var(--navy)}
+.step-check{margin:0;font-size:17px;font-weight:600;color:var(--ink)}
+.step-nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.step-nav .btn{min-height:56px;padding:0 28px;font-size:18px;font-weight:700}
+#step-back{color:var(--navy);border-width:2px}
 /* the calendar box on the thank-you screen */
 :is(.done-box,.reg-have) .fi-addcal{margin:24px 0 0;border-radius:16px}
 /* the registration form, made easy to see for members with limited sight: a heading over the form, each part under a navy band like the Feast cards,
@@ -315,7 +391,7 @@ textarea{min-height:96px;resize:vertical}
 #reg fieldset{border:1px solid #BBC7DC;padding:0 22px 22px;overflow:hidden;gap:18px}
 #reg legend{float:left;margin:0 -22px;padding:13px 22px 12px;background:var(--navy);color:#fff;font-size:20px;font-weight:700;line-height:1.25}
 #reg label.f{align-content:start;font-size:16.5px;font-weight:600;color:var(--ink)}
-#reg label.f small{font-size:15px;font-weight:400;color:var(--ink2)}
+#reg label.f small{font-size:16px;font-weight:400;color:var(--ink2)}
 #reg :is(input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea){min-height:52px;border:2px solid #6B7A93;background:#fff;color:#0E1726;-webkit-text-fill-color:#0E1726;font-size:18px;font-weight:600}
 #reg :is(input,select,textarea):focus-visible{border-color:var(--navy);outline:3px solid var(--gold);outline-offset:2px;border-radius:10px}
 #reg .opts label{border:2px solid #7F8DA5;font-size:16px;font-weight:500;color:var(--ink);min-height:48px}
@@ -324,9 +400,9 @@ textarea{min-height:96px;resize:vertical}
 #reg .opt-h{display:block;padding:10px 16px 9px;border-radius:10px;background:var(--gold);color:var(--navy);font-size:22px;font-weight:800;line-height:1.2;letter-spacing:.01em}   /* Meals and Needs: each on its own solid gold bar, so neither can be missed */
 #reg .opt-note{font-size:16px}
 #reg .person{border-bottom:2px dashed #BBC7DC}
-#reg .note{font-size:15.5px;color:var(--ink2)}
+#reg .note{font-size:16px;color:var(--ink2)}
 #reg-send{min-height:56px;padding:0 32px;font-size:18px;font-weight:700}
-@media(max-width:560px){#reg fieldset{padding:0 16px 18px}#reg legend{margin:0 -16px;padding:12px 16px 11px;font-size:19px}#reg-send{width:100%}}
+@media(max-width:560px){#reg fieldset{padding:0 16px 18px}#reg legend{margin:0 -16px;padding:12px 16px 11px;font-size:19px}#reg-send,#step-next{flex:1 1 auto}}
 /* Feast information, above the registration form: the daily schedule, the hall and the hotel */
 section.feast-info{padding-bottom:0}
 /* the Day of Atonement, above Feast information, in the same card and rows as the daily schedule */
@@ -345,8 +421,8 @@ section.feast-info{padding-bottom:0}
 :is(.fi-card,.done-box,.reg-have) .fi-addcal-steps :is(b,li,p){color:#fff}   /* white on the navy box, wherever the box sits */
 .fi-addcal-steps ol{margin:6px 0 0;padding-left:22px}
 .fi-addcal-steps li{margin:4px 0}
-:is(.fi-card,.done-box,.reg-have) .fi-addcal-steps .n{font-size:14.5px;margin-top:8px}
-:is(.fi-card,.done-box,.reg-have) .fi-addcal-pc button{background:none;border:0;padding:4px 0;color:#D4DDEB;font-size:14.5px;font-weight:600;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+:is(.fi-card,.done-box,.reg-have) .fi-addcal-steps .n{font-size:16px;margin-top:8px}
+:is(.fi-card,.done-box,.reg-have) .fi-addcal-pc button{background:none;border:0;padding:4px 0;color:#D4DDEB;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
 @media(max-width:520px){.fi-addcal-b .btn{flex:1 1 100%}}
 .fi-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;margin-bottom:18px}
 .fi-head h2{margin:0}
@@ -355,7 +431,7 @@ section.feast-info{padding-bottom:0}
 .fi-side{display:grid;gap:16px}
 .fi-card{background:var(--card);border:1px solid #BBC7DC;border-radius:18px;padding:0 22px 20px;overflow:hidden}
 .fi-card h3{margin:0 -22px 16px;padding:13px 22px 12px;background:var(--navy);color:#fff;font-size:20px;font-weight:700;line-height:1.25}   /* each card's title on a solid navy band, so it cannot be missed */
-.fi-card p{margin:0;color:var(--ink2);font-size:15.5px;line-height:1.5}
+.fi-card p{margin:0;color:var(--ink2);font-size:16px;line-height:1.5}
 .fi-card p+p{margin-top:6px}
 .fi-card p b{color:var(--ink);font-weight:600}
 .fi-card p.tba{color:var(--ink2)}
@@ -363,11 +439,11 @@ section.feast-info{padding-bottom:0}
 :is(#fi-days,#atone-days){list-style:none;margin:0;padding:0}
 :is(#fi-days,#atone-days) li{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line)}
 :is(#fi-days,#atone-days) li:first-child{border-top:0;padding-top:2px}
-:is(#fi-days,#atone-days) .d{justify-self:start;padding:3px 10px;border-radius:8px;background:var(--navy);color:var(--gold);font-weight:700;font-size:14.5px;white-space:nowrap}   /* the date in gold; the navy behind it keeps the gold readable on the white card */
+:is(#fi-days,#atone-days) .d{justify-self:start;padding:3px 10px;border-radius:8px;background:var(--navy);color:var(--gold);font-weight:700;font-size:16px;white-space:nowrap}   /* the date in gold; the navy behind it keeps the gold readable on the white card */
 :is(#fi-days,#atone-days) .n b{font-weight:600;color:var(--ink)}
-:is(#fi-days,#atone-days) .n small{display:block;color:var(--ink2);font-size:14px}
-:is(#fi-days,#atone-days) .t{font-weight:600;font-size:15px;text-align:right;color:var(--ink)}
-:is(#fi-days,#atone-days) li.holy .n b::after{content:"Holy Day";display:inline-block;white-space:nowrap;margin-left:9px;padding:2px 9px;border-radius:999px;background:var(--gold);color:#1B1606;font-size:12px;font-weight:700;letter-spacing:.02em;vertical-align:2px}
+:is(#fi-days,#atone-days) .n small{display:block;color:var(--ink2);font-size:16px}
+:is(#fi-days,#atone-days) .t{font-weight:600;font-size:16px;text-align:right;color:var(--ink)}
+:is(#fi-days,#atone-days) li.holy .n b::after{content:"Holy Day";display:inline-block;white-space:nowrap;margin-left:9px;padding:2px 9px;border-radius:999px;background:var(--gold);color:#1B1606;font-size:16px;font-weight:700;letter-spacing:.02em;vertical-align:2px}
 #fi-days-note{margin-top:10px}
 @media(max-width:520px){:is(#fi-days,#atone-days) li{grid-template-columns:104px minmax(0,1fr)}:is(#fi-days,#atone-days) .t{grid-column:2;text-align:left}:is(#fi-days,#atone-days) .t:empty{display:none}}
 @media(max-width:400px){html.big :is(#fi-days,#atone-days) li{grid-template-columns:minmax(0,1fr);gap:6px}html.big :is(#fi-days,#atone-days) .t{grid-column:1}}   /* small phone with larger text: the date sits above its day */
@@ -378,60 +454,59 @@ section.feast-info{padding-bottom:0}
 .reg-have p b{color:var(--ink)}
 .reg-have .acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:16px}
 .tile-reg{display:grid;gap:3px;padding:13px 16px 14px;border-radius:13px;background:var(--navy-soft);border:1px solid #C1CDE1}
-.tile-reg .k{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.tile-reg .k{font-size:16px;font-weight:700;text-transform:none;letter-spacing:0;color:var(--navy)}
 .tile-reg b{font-size:clamp(20px,2vw,23px);font-weight:700;line-height:1.25;color:var(--ink)}
-.tile-reg small{font-size:15.5px;line-height:1.45;color:var(--ink2)}
+.tile-reg small{font-size:16px;line-height:1.45;color:var(--ink2)}
 @media(max-width:900px){.fgrid{grid-template-columns:1fr}.aside{position:static}#reg .sum{margin-top:4px}}
 /* calendar */
 .years{display:flex;gap:6px}
 .cal{display:grid;gap:12px}
 .day{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,auto);gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
 .day .d{text-align:center;border-radius:12px;background:var(--navy-soft);padding:8px 0}
-.day .d b{display:block;font-size:30px;line-height:1}.day .d span{font-size:13.5px;color:var(--ink2);font-weight:600}
-.day h3{margin:0 0 2px}.day p{margin:0;color:var(--ink2);font-size:15px}
-.day .t{text-align:right;font-size:14.5px;color:var(--ink2)}.day .t b{color:var(--ink);font-size:16px}
+.day .d b{display:block;font-size:30px;line-height:1}.day .d span{font-size:16px;color:var(--ink2);font-weight:600}
+.day h3{margin:0 0 2px}.day p{margin:0;color:var(--ink2);font-size:16px}
+.day .t{text-align:right;font-size:16px;color:var(--ink2)}.day .t b{color:var(--ink);font-size:16px}
 .day.next{border:2px solid var(--gold)}.day.next .d{background:var(--gold);color:#1B1606}.day.next .d span{color:#1B1606}
 .day.past{opacity:.55}
-.day p.sv{margin-top:7px;color:var(--ink);font-size:15.5px}.day p.sv b{color:var(--navy);font-weight:700;margin-right:6px}.day p.sv.tba{color:var(--mute);font-size:14.5px}
+.day p.sv{margin-top:7px;color:var(--ink);font-size:16px}.day p.sv b{color:var(--navy);font-weight:700;margin-right:6px}.day p.sv.tba{color:var(--mute);font-size:16px}
 .day.feast .d{background:var(--navy);color:#fff}.day.feast .d span{color:#D4DDEB}
 @media(max-width:640px){.day{grid-template-columns:72px minmax(0,1fr);gap:14px}.day .t{grid-column:2;text-align:left}.day .d b{font-size:24px}}
-.tag{display:inline-block;font-size:12.5px;font-weight:600;background:var(--gold);color:#1B1606;border-radius:99px;padding:2px 9px;margin-left:8px;vertical-align:middle}
+.tag{display:inline-block;font-size:16px;font-weight:600;background:var(--gold);color:#1B1606;border-radius:99px;padding:2px 9px;margin-left:8px;vertical-align:middle}
 .feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--navy-soft);border-radius:22px;padding:30px}
 @media(max-width:860px){.feature{grid-template-columns:1fr}}
 .feature p{color:var(--ink2);margin:0}
-.kicker{display:block;color:var(--gold-ink);font-weight:600;font-size:15px;margin-bottom:6px}
+.kicker{display:block;color:var(--gold-ink);font-weight:600;font-size:16px;margin-bottom:6px}
 .rec{display:grid;gap:10px}
 .track{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink)}
 .track:hover{border-color:var(--navy)}
 .play{flex:none;width:48px;height:48px;border-radius:50%;background:var(--navy);display:grid;place-items:center}
 .play svg{fill:var(--gold)}
-.track b{display:block;font-weight:600;line-height:1.3}.track small{color:var(--mute);font-size:14px}
+.track b{display:block;font-weight:600;line-height:1.3}.track small{color:var(--mute);font-size:16px}
 .sermons{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px;margin-top:16px}
 .sermons .track{align-items:flex-start}
 .sermons .track small{display:block}
 /* what this phone remembers: marks on sermons, studies and lessons */
 .heard{display:block}
 .heard:empty{display:none}
-.heard i{display:block;font-style:normal;font-size:13.5px;font-weight:600;color:var(--link);margin-top:5px}
+.heard i{display:block;font-style:normal;font-size:16px;font-weight:600;color:var(--link);margin-top:5px}
 .heard .pb{display:block;height:5px;max-width:240px;border-radius:99px;background:var(--navy-soft);overflow:hidden;margin-top:8px}
 .heard .pb i{height:100%;margin:0;background:var(--navy)}
 .feature .heard i{color:var(--link)}
-.study .seen{margin-top:auto;padding-top:8px;font-style:normal;font-size:13.5px;font-weight:700;color:light-dark(#0F2347,#CADBF8)}
+.study .seen{margin-top:auto;padding-top:8px;font-style:normal;font-size:16px;font-weight:700;color:light-dark(#0F2347,#CADBF8)}
 .lessons a small em{font-style:normal;font-weight:600;color:var(--link)}
 /* booklets: the same rows as the course, with a tick for "Read" */
-.bk-rows .bk-t{flex:1}
-.bk-rows .bk-t>a{display:block;flex:none}
-.bk-rows .bk-t small{display:block;color:var(--mute);font-size:14px}
+.bk-rows .bk-t>a.row-t{display:block}
+.bk-rows .bk-t small{display:block;color:var(--mute);font-size:16px}
 .bk-rows .bk-t small em{font-style:normal;font-weight:600;color:var(--link)}
 .bk-rows .bk-t small a{display:inline;color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:.15em}
 .bk .bk-count{margin-top:10px;font-weight:600;color:var(--gold)}
-.memo{font-size:15px;color:var(--ink2);margin:0 0 22px}
+.memo{font-size:16px;color:var(--ink2);margin:0 0 22px}
 /* home: a rolling selection of In Black and White studies */
 .roll-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-bottom:18px}
 .roll-head h2{margin:0}
 .roll-head p{margin:6px 0 0;color:var(--ink2);font-size:16px}
 .roll-ctl{display:flex;gap:8px;align-items:center}
-.roll-ctl button{min-width:44px;height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:15px;cursor:pointer;display:inline-grid;place-items:center}
+.roll-ctl button{min-width:44px;height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:16px;cursor:pointer;display:inline-grid;place-items:center}
 .roll-ctl button:hover{border-color:var(--navy)}
 .roll-ctl svg{stroke:currentColor}
 .roll{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 0 8px;overscroll-behavior-x:contain}
@@ -439,7 +514,7 @@ section.feast-info{padding-bottom:0}
 .roll .study{scroll-snap-align:start;min-height:172px;padding:20px}
 .roll .study:hover{transform:none}
 .roll .study b{font-size:19px}
-.study .sub{font-style:normal;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:light-dark(#0F2347,#CADBF8);opacity:.85}
+.study .sub{font-style:normal;font-size:16px;font-weight:700;text-transform:none;letter-spacing:0;color:light-dark(#0F2347,#CADBF8);opacity:.85}
 .roll-foot{margin:14px 0 0}.roll-foot a{font-weight:600}
 /* home: the latest sermons, on a white band below the Bible Correspondence Course */
 #serm-sec{background:#fff;border-bottom:1px solid var(--line);padding:52px 0 56px}
@@ -476,10 +551,10 @@ section.feast-info{padding-bottom:0}
 .cs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .cs-card{display:flex;flex-direction:column;gap:6px;min-height:156px;padding:20px;border-radius:14px;background:#FFFDF8;border:1px solid rgba(138,95,14,.24);color:#0E1726;text-decoration:none}
 .cs-card:hover{border-color:#16305C}
-.cs-card .k{font-style:normal;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8A5F0E}
+.cs-card .k{font-style:normal;font-size:16px;font-weight:700;text-transform:none;letter-spacing:0;color:#8A5F0E}
 .cs-card b{font-size:19px;font-weight:600;line-height:1.3}
-.cs-card .st{margin-top:auto;padding-top:8px;font-size:13.5px;font-weight:700;color:#16305C}
-.cs-card .next{align-self:flex-start;margin-top:auto;padding:3px 12px;border-radius:999px;background:var(--gold);color:#1B1606;font-size:13px;font-weight:700}
+.cs-card .st{margin-top:auto;padding-top:8px;font-size:16px;font-weight:700;color:#16305C}
+.cs-card .next{align-self:flex-start;margin-top:auto;padding:3px 12px;border-radius:999px;background:var(--gold);color:#1B1606;font-size:16px;font-weight:700}
 .cs-card .next+.st{margin-top:0;padding-top:2px}
 .cs-foot{display:flex;gap:14px 24px;flex-wrap:wrap;align-items:center;margin:22px 0 0}
 .cs-foot a:not(.btn){font-weight:600;color:#16305C}
@@ -498,8 +573,8 @@ section.feast-info{padding-bottom:0}
 @media(max-width:520px){.roll{grid-auto-columns:80%}}
 .memo b{color:var(--ink)}
 .sermons .when{flex:none;width:64px;text-align:center;border-radius:12px;background:var(--navy-soft);padding:8px 0}
-.sermons .when b{font-size:24px;line-height:1}.sermons .when small{display:block;color:var(--ink2);font-weight:600;font-size:13px}
-.sermons .hd{display:inline-block;font-size:12.5px;font-weight:600;background:var(--gold);color:#1B1606;border-radius:99px;padding:1px 8px;margin-top:4px}
+.sermons .when b{font-size:24px;line-height:1}.sermons .when small{display:block;color:var(--ink2);font-weight:600;font-size:16px}
+.sermons .hd{display:inline-block;font-size:16px;font-weight:600;background:var(--gold);color:#1B1606;border-radius:99px;padding:1px 8px;margin-top:4px}
 .blank{display:inline-block;min-width:11em;border-bottom:2px dotted var(--mute);color:var(--mute);font-weight:400}
 .steps{counter-reset:s;list-style:none;padding:0;margin:0 0 18px;display:grid;gap:12px}
 .steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
@@ -511,28 +586,28 @@ section.feast-info{padding-bottom:0}
 .svc-join{margin:14px 0 4px}
 .svc-join .btn{display:flex;width:100%;min-height:56px;font-size:18px;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.3)}
 .now .svc-join small{margin-top:8px;text-align:center;color:#D4DDEB}
-.svc-links a{color:var(--gold);font-weight:600;font-size:15px}
+.svc-links a{color:var(--gold);font-weight:600;font-size:16px}
 /* highlighted: a gold title bar on a gold-edged panel */
 .svc-ann{margin-top:18px;padding:0 16px 2px;border-radius:14px;border:1.5px solid var(--gold);background:rgba(240,195,103,.14);overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.28)}
-.svc-ann h2{margin:0 -16px 2px;padding:9px 16px;font:inherit;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.3;color:#1B1606;background:var(--gold);text-shadow:none}
+.svc-ann h2{margin:0 -16px 2px;padding:9px 16px;font:inherit;font-size:16px;font-weight:700;text-transform:none;letter-spacing:0;line-height:1.3;color:#1B1606;background:var(--gold);text-shadow:none}
 .svc-ann ul{list-style:none;margin:0;padding:0}
 .svc-ann li+li{border-top:1px solid rgba(240,195,103,.3)}
 .svc-ann .an{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;color:#fff;text-decoration:none}
 .svc-ann strong{display:block;font-weight:700;font-size:18px;line-height:1.3}
-.svc-ann .what .det{display:block;color:#D4DDEB;font-size:15px;line-height:1.4;margin-top:2px}
-.svc-ann .go{color:var(--gold);font-weight:600;font-size:15px;white-space:nowrap}
+.svc-ann .what .det{display:block;color:#D4DDEB;font-size:16px;line-height:1.4;margin-top:2px}
+.svc-ann .go{color:var(--gold);font-weight:600;font-size:16px;white-space:nowrap}
 .svc-ann a.an:hover strong{text-decoration:underline}
 @media(max-width:560px){.svc-ann .an{grid-template-columns:1fr}}
 .svc-enter{margin:10px 0 0;text-align:right}
-.svc-enter button{background:none;border:0;padding:10px 0 4px;font-size:14.5px;font-weight:600;color:#D4DDEB;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.svc-enter button{background:none;border:0;padding:10px 0 4px;font-size:16px;font-weight:600;color:#D4DDEB;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
 .svc-enter button:hover{color:#fff}
 .svc-enter button+button{margin-left:20px}
 /* the pastor's view: a gold bar under the header, only after the pastor's word has been typed on the entry screen */
 .pastorbar{background:var(--gold);color:#1B1606;border-bottom:1px solid #D19A2E}
 .pastorbar .w{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding-top:10px;padding-bottom:10px}
-.pastorbar b{font-size:15.5px;letter-spacing:.01em}
+.pastorbar b{font-size:16px;letter-spacing:.01em}
 .pb-acts{display:flex;flex-wrap:wrap;gap:2px 24px;margin-left:auto}
-.pb-acts .linkbtn{color:#1B1606;font-size:15.5px;min-height:36px}
+.pb-acts .linkbtn{color:#1B1606;font-size:16px;min-height:36px}
 /* the pop-up for entering announcements */
 .dlg{width:min(580px,calc(100vw / var(--z) - 24px));max-height:min(90vh / var(--z),900px);padding:0;border:0;border-radius:20px;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:auto}
 .dlg::backdrop{background:rgba(6,12,22,.66)}
@@ -542,28 +617,28 @@ section.feast-info{padding-bottom:0}
 .dlg-head h2{margin:0;font-size:clamp(24px,3vw,28px)}
 .dlg-x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
 .dlg-x:hover{border-color:var(--navy)}
-.dlg-lede{color:var(--ink2);font-size:15.5px;line-height:1.5}
+.dlg-lede{color:var(--ink2);font-size:16px;line-height:1.5}
 .dlg-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.dlg-msg{font-size:15px;font-weight:600;color:var(--link)}
-.dlg-err{font-size:15px;font-weight:600;color:var(--seal)}
+.dlg-msg{font-size:16px;font-weight:600;color:var(--link)}
+.dlg-err{font-size:16px;font-weight:600;color:var(--seal)}
 .dlg h3{margin:10px 0 0;font-size:17px;letter-spacing:0;line-height:1.3}
 .an-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .an-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
-.an-list li.none{grid-template-columns:1fr;color:var(--mute);font-size:15px}
+.an-list li.none{grid-template-columns:1fr;color:var(--mute);font-size:16px}
 .an-list strong{display:block;font-weight:600;line-height:1.35}
-.an-list .det{display:block;color:var(--ink2);font-size:15px;line-height:1.45}
-.an-list .lk{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}
-.an-list button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px;font-weight:600;cursor:pointer}
+.an-list .det{display:block;color:var(--ink2);font-size:16px;line-height:1.45}
+.an-list .lk{display:block;color:var(--mute);font-size:16px;margin-top:2px}
+.an-list button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;font-weight:600;cursor:pointer}
 .an-list button:hover{border-color:var(--seal);color:var(--seal)}
-.an-list .tag{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.an-list .tag{font-size:16px;color:var(--mute);white-space:nowrap}
 .dlg .sample{margin:0}
 .msg-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .msg-list li{display:grid;gap:8px;justify-items:start;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
-.msg-list li.none{color:var(--mute);font-size:15px}
+.msg-list li.none{color:var(--mute);font-size:16px}
 .msg-list strong{display:block;font-weight:600;font-size:17px;line-height:1.35}
-.msg-list .det{display:block;color:var(--ink2);font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.msg-list .det{display:block;color:var(--ink2);font-size:16px;line-height:1.45;overflow-wrap:anywhere}
 .msg-list .m-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
-.msg-list button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px;font-weight:600;cursor:pointer}
+.msg-list button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;font-weight:600;cursor:pointer}
 .msg-list button:hover{border-color:var(--seal);color:var(--seal)}
 /* sermon player */
 button.track{font:inherit;text-align:left;cursor:pointer;width:100%}
@@ -575,13 +650,13 @@ body.has-player{padding-bottom:104px}
 .pl-btn svg{fill:currentColor}
 .pl-main{flex:1}
 .pl-top{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:baseline}
-.pl-top b{font-weight:600}.pl-top small{color:#BBC7DC;font-size:14px}
-.pl-row{display:flex;align-items:center;gap:10px;font-size:13.5px;color:#D4DDEB;font-variant-numeric:tabular-nums}
+.pl-top b{font-weight:600}.pl-top small{color:#BBC7DC;font-size:16px}
+.pl-row{display:flex;align-items:center;gap:10px;font-size:16px;color:#D4DDEB;font-variant-numeric:tabular-nums}
 .pl-row input{flex:1;min-height:28px;padding:0;accent-color:var(--gold);background:none;border:0}
-.pl-chip{flex:none;min-width:52px;min-height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+.pl-chip{flex:none;min-width:52px;min-height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font-size:16px;font-weight:600;cursor:pointer}
 .pl-x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:none;color:#BBC7DC;font-size:24px;cursor:pointer}
 .player button:disabled,.player input:disabled{opacity:.4;cursor:default}
-#pl-msg{margin:2px 0 0;font-size:14px;color:#F6D48C}#pl-msg a{color:#fff}
+#pl-msg{margin:2px 0 0;font-size:16px;color:#F6D48C}#pl-msg a{color:#fff}
 @media(max-width:560px){#pl-back{display:none}.pl-chip{min-width:46px}.player .w{gap:8px}}
 .cal-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
 /* add the Holy Days to a phone's calendar */
@@ -596,13 +671,13 @@ body.has-player{padding-bottom:104px}
 .addcal-steps .h{color:#fff;font-weight:600;font-size:17px}
 .addcal-steps ol{margin:6px 0 0;padding-left:22px}
 .addcal-steps li{margin:4px 0}
-.addcal-steps .n{font-size:14.5px;margin-top:8px}
+.addcal-steps .n{font-size:16px;margin-top:8px}
 .addcal-steps a{color:var(--gold);font-weight:600}
-.addcal-pc button{background:none;border:0;padding:6px 0;color:#D4DDEB;font-size:14.5px;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.addcal-pc button{background:none;border:0;padding:6px 0;color:#D4DDEB;font-size:16px;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
 .addcal-pc button:hover{color:#fff}
 @media(max-width:520px){.addcal{padding:20px 18px}.addcal-b .btn{flex:1 1 100%}}
-footer{background:var(--navy2);color:#CCD6E6;padding:40px 0;margin-top:40px;font-size:15px}
-.sample{font-size:13.5px;color:var(--mute);margin-top:14px}
+footer{background:var(--navy2);color:#CCD6E6;padding:40px 0;margin-top:40px;font-size:16px}
+.sample{font-size:16px;color:var(--mute);margin-top:14px}
 .band .sample{color:#BBC7DC}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* ---------- the members' word: asked every time the site is opened ---------- */
@@ -610,16 +685,16 @@ footer{background:var(--navy2);color:#CCD6E6;padding:40px 0;margin-top:40px;font
 html.locked body>*:not(.gate){display:none!important}
 html.locked .gate{display:grid;place-items:center;min-height:calc(100vh / var(--z));min-height:calc(100dvh / var(--z));padding:28px 20px;background:linear-gradient(180deg,rgba(6,12,22,.72),rgba(6,12,22,.5)),#070D17 url(img/night-sky-1200.jpg) center 70%/cover no-repeat}
 .gate-card{width:100%;max-width:440px;background:var(--card);color:var(--ink);border-radius:22px;padding:30px 28px 26px;box-shadow:0 24px 60px rgba(0,0,0,.45);border-top:6px solid var(--gold)}
-.gate-brand{margin:0 0 18px;font-weight:600;font-size:15px;line-height:1.3;color:var(--ink)}
-.gate-brand span{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.gate-brand{margin:0 0 18px;font-weight:600;font-size:16px;line-height:1.3;color:var(--ink)}
+.gate-brand span{display:block;font-weight:400;font-size:16px;color:var(--mute)}
 .gate-card h1{margin:0 0 10px;font-size:30px;line-height:1.1;letter-spacing:-.015em;color:var(--ink)}
 .gate-card p{margin:0 0 18px;color:var(--ink2);font-size:16.5px;line-height:1.5}
-.gate-card label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.gate-card label{display:block;font-weight:600;font-size:16px;margin-bottom:8px}
 .gate-card input{display:block;width:100%;min-height:54px;padding:0 16px;font:inherit;font-size:19px;font-weight:600;color:#0E1726;-webkit-text-fill-color:#0E1726;background:#fff;border:2px solid #6B7A93;border-radius:12px}
 .gate-card input:focus{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--navy)}
-.gate-card .gate-err{margin:10px 0 0;color:var(--seal);font-weight:600;font-size:15.5px}
+.gate-card .gate-err{margin:10px 0 0;color:var(--seal);font-weight:600;font-size:16px}
 .gate-card .btn{width:100%;margin:18px 0 20px;background:var(--navy);color:#fff;font-size:17px;min-height:54px}
-.gate-card .gate-help{margin:0 0 6px;font-size:14.5px;color:var(--mute)}
+.gate-card .gate-help{margin:0 0 6px;font-size:16px;color:var(--mute)}
 .gate-card .gate-help a{color:var(--link);font-weight:600}
 /* ---------- contact the pastor ---------- */
 .contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:start}
@@ -629,26 +704,33 @@ html.locked .gate{display:grid;place-items:center;min-height:calc(100vh / var(--
 .way{display:block;padding:16px 20px;border-radius:16px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);color:var(--ink);text-decoration:none}
 a.way:hover{border-color:var(--navy);border-left-color:var(--gold)}
 .way b{display:block;font-size:19px;font-weight:600;line-height:1.3}
-.way small{display:block;color:var(--mute);font-size:14.5px;margin-top:2px}
+.way small{display:block;color:var(--mute);font-size:16px;margin-top:2px}
 .way.wa{border-left-color:#1FAF5A}a.way.wa:hover{border-left-color:#1FAF5A}
 .way.wc{border-left-color:var(--navy)}.way.wc small b{display:inline;font-size:inherit;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
-.way.wc .linkbtn{margin-top:8px;padding:8px 0;font-size:15.5px;font-weight:600}.way.wc .wc-msg{color:var(--ink2)}
+.way.wc .linkbtn{margin-top:8px;padding:8px 0;font-size:16px;font-weight:600}.way.wc .wc-msg{color:var(--ink2)}
 .way.off{border-style:dashed;border-left-style:solid;color:var(--mute)}
 .home-contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
 @media(max-width:760px){.home-contact{grid-template-columns:1fr;gap:36px}}
 /* contact the pastor, in the banner just below "This week's Sabbath service" */
 .now .nh,.now .hc{grid-column:1/-1}   /* the next Holy Day, then Contact the pastor, each across the full width under the service */
+/* "Go straight to": large white buttons for every part of the site, right under the service, so no one has to scroll or open the menu to find them */
+.now .quick{grid-column:1/-1}
+.quick-b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 2px}
+.quick-b a{display:flex;align-items:center;justify-content:center;min-height:60px;padding:8px 12px;border-radius:14px;background:#fff;color:var(--navy);border:2px solid #fff;font-weight:700;font-size:17px;line-height:1.25;text-align:center;text-decoration:none}
+.quick-b a:hover{border-color:var(--gold);background:#FFF8E8}
+@media(min-width:600px){.quick-b{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* On a computer the three boxes sit side by side across the banner, in the same order: the service, the next Holy Day, Contact the pastor.
    They are over the photo's city lights there, so they get a dark glass backing to keep the text readable. */
 @media(min-width:861px){.hero .w{gap:36px 40px;min-height:0;padding-bottom:56px}.now-wrap{grid-column:1/-1}.now{margin-top:0;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
   .now>div{background:rgba(9,16,30,.72);border-color:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-  .now .svc{grid-column:1;grid-row:1/span 2}.now .nh,.now .hc{grid-column:2}.now .feast-count{grid-column:1/-1}}
-@media(min-width:1040px){.now{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1.1fr)}.now .svc{grid-row:auto}.now .nh{grid-column:2}.now .hc{grid-column:3}
+  .now .svc{grid-column:1;grid-row:1/span 2}.now .nh,.now .hc{grid-column:2}.now .nh{grid-row:1}.now .hc{grid-row:2}.now .quick{grid-row:3}.now .feast-count{grid-column:1/-1}}
+@media(min-width:1040px){.now{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1.1fr)}.now .svc{grid-row:1}.now .nh{grid-column:2;grid-row:1}.now .hc{grid-column:3;grid-row:1}.now .quick{grid-row:2}
+  .quick-b{grid-template-columns:repeat(6,minmax(0,1fr))}
   /* when the service box grows tall (announcements, or the Join button), the two smaller boxes keep their own height */
   .now:has(#svc-ann:not([hidden]),#svc-join:not([hidden])) :is(.nh,.hc){align-self:start}}
-.now .hc small{font-size:15.5px;color:#D4DDEB}
+.now .hc small{font-size:16px;color:#D4DDEB}
 .hc-btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 2px}
-.now .hc .btn{min-height:44px;padding:0 20px;font-size:15.5px}
+.now .hc .btn{min-height:44px;padding:0 20px;font-size:16px}
 .btn.wa{background:#1FAF5A;color:#04210F;font-weight:700}
 .linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--link);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
 </style>
@@ -665,7 +747,7 @@ try{if(localStorage.getItem('m-reset')!==RESET){['m-course','m-sermon','m-heard'
 // The word is asked every time the site is opened or reloaded. Nothing about it is remembered on the phone or computer.
 try{localStorage.removeItem('m-gate')}catch(e){}
 // "Larger text", when a member has chosen it on this phone or computer
-try{if(localStorage.getItem('m-big')==='1')document.documentElement.classList.add('big')}catch(e){}
+try{const z=localStorage.getItem('m-big');if(z==='1'||z==='2')document.documentElement.classList.add('big');if(z==='2')document.documentElement.classList.add('bigger')}catch(e){}
 if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scrollRestoration='manual'}catch(e){}}   // the entry screen always opens from its top
 </script>
 </head>
@@ -684,20 +766,27 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
   </form>
 </div>
 <header class="top"><div class="w">
-  <a class="brand" href="#home"><b><span class="en">United Church of God, Hong Kong</span></b><small><span class="en">Members</span></small></a>
-  <button type="button" class="big-btn" data-big aria-pressed="false">Larger text</button>
+  <a class="brand" href="#home"><b><span class="en">United Church of God, Hong Kong</span><span class="short">UCG Hong Kong</span></b><small><span class="en">Members</span></small></a>
+  <div class="size">
+    <button type="button" class="big-btn" id="size-btn" aria-expanded="false" aria-controls="size-pan">Text size</button>
+    <div class="size-pan" id="size-pan" role="group" aria-label="Text size" hidden>
+      <p>Choose the size of the writing</p>
+      <button type="button" data-size="0" aria-pressed="false">Normal</button>
+      <button type="button" data-size="1" aria-pressed="false">Larger</button>
+      <button type="button" data-size="2" aria-pressed="false">Largest</button>
+    </div>
+  </div>
   <div class="menu">
     <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav"><span id="menu-cur"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <nav id="nav" aria-label="Main" hidden>
       <a href="#home"><span class="en">Home</span></a>
       <a href="#sermons"><span class="en">Sermons</span></a>
       <a href="#studies"><span class="en">In Black and White</span></a>
-      <a href="#course"><span class="en">Bible Course</span></a>
+      <a href="#course"><span class="en">Bible Correspondence Course</span></a>
       <a href="#booklets"><span class="en">Booklets</span></a>
       <a href="#feast"><span class="en">Festival Registration</span></a>
-      <a href="#calendar"><span class="en">Holy Days</span></a>
+      <a href="#calendar"><span class="en">Holy Day calendar</span></a>
       <a href="#contact"><span class="en">Contact the pastor</span></a>
-      <button type="button" class="nav-big" data-big aria-pressed="false">Larger text</button>
     </nav>
   </div>
 </div></header>
@@ -724,6 +813,8 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
           <p class="svc-links"><a id="svc-map" href="#">Get directions</a><a id="svc-online" href="#">Watch a service online</a></p>
           <section class="svc-ann" id="svc-ann" hidden><h2>Announcements</h2><ul id="ann"></ul></section>
           <p class="svc-enter"><button type="button" id="spk-open" hidden>Enter the speaker</button><button type="button" id="ann-open">Enter announcements</button></p></div>
+        <div class="quick" role="navigation" aria-label="Go straight to"><span class="en">Go straight to</span>
+          <p class="quick-b"><a href="#sermons">Sermons</a><a href="#studies">In Black and White</a><a href="#course">Bible Correspondence Course</a><a href="#booklets">Booklets</a><a href="#feast">Festival Registration</a><a href="#calendar">Holy Day calendar</a></p></div>
         <div class="nh"><span class="en">Next Annual Holy Day</span><b id="next-hd">…</b><small id="next-hd-t"></small></div>
         <div class="hc"><span class="en">Contact the pastor</span><small id="hc-p"></small><p class="hc-btns" id="hc-btns"></p></div>
         <a class="feast-count" id="feast-count" href="#feast" hidden></a>
@@ -764,12 +855,18 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
       <div><h2>In Black and White</h2><p>One study from each subject. It changes every week.</p></div>
       <div class="roll-ctl">
         <button type="button" id="roll-prev" aria-label="Earlier studies"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <button type="button" id="roll-pause" aria-pressed="false">Pause</button>
         <button type="button" id="roll-next" aria-label="More studies"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
     </div>
-    <div class="roll" id="roll" tabindex="0" role="group" aria-label="A rolling selection of In Black and White studies"></div>
+    <div class="roll" id="roll" tabindex="0" role="group" aria-label="This week's In Black and White studies, one from each subject"></div>
     <p class="roll-foot"><a href="#studies" id="roll-all">See all the studies →</a></p>
+  </div></section>
+
+  <section class="s quiz-sec" id="quiz-sec" aria-labelledby="quiz-h"><div class="w">
+    <div class="quiz" id="quiz">
+      <div class="quiz-head"><h2 id="quiz-h">Weekly quiz</h2><p id="quiz-lede"></p></div>
+      <div class="quiz-body" id="quiz-body"></div>
+    </div>
   </div></section>
 
   <section class="s" id="course-sec"><div class="w">
@@ -897,6 +994,10 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
       <div><span class="en">Feast of Tabernacles</span><b id="fd2"></b></div>
       <div><span class="en">Last Great Day</span><b id="fd3"></b></div>
     </div>
+    <div class="feast-buzz" id="feast-buzz" aria-live="polite">
+      <div id="fb-count" hidden><b id="fb-days"></b><span id="fb-days-t"></span></div>
+      <div id="fb-coming" hidden><b id="fb-people"></b><span id="fb-people-t"></span></div>
+    </div>
     <div class="feast-cta"><button class="btn" type="button" id="hero-reg">Register now</button></div></div>
   </div></div>
   <section class="s feast-info"><div class="w">
@@ -933,7 +1034,8 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
     <form id="reg" novalidate>
       <p class="draft-note" id="draft-note" role="status" hidden>We kept what you typed last time, on this phone or computer. <button type="button" class="linkbtn" id="draft-clear">Start over with an empty form</button></p>
       <p class="draft-keep">What you type is kept on this phone or computer until you press Register.</p>
-      <fieldset><legend><span class="en">Your household</span></legend>
+      <div class="step-top" aria-live="polite"><p class="step-k" id="step-k" tabindex="-1">Step 1 of 5</p><div class="step-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+      <fieldset data-step="1"><legend><span class="en">Your household</span></legend>
         <div class="row">
           <label class="f"><span><span class="en">Family name</span></span><input type="text" id="r-family" required autocomplete="family-name"></label>
           <label class="f"><span><span class="en">Email</span><small> required. Your confirmation is sent here.</small></span><input type="email" id="r-email" required aria-required="true" autocomplete="email"></label>
@@ -944,12 +1046,12 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
         </div>
       </fieldset>
 
-      <fieldset><legend><span class="en">Who is coming</span></legend>
+      <fieldset data-step="2" hidden><legend><span class="en">Who is coming</span></legend>
         <div class="people" id="people"></div>
         <div><button type="button" class="btn ghost" id="add-p" style="color:var(--link)">+ <span class="en">Add a person</span></button></div>
       </fieldset>
 
-      <fieldset><legend><span class="en">Meals and needs</span></legend>
+      <fieldset data-step="3" hidden><legend><span class="en">Meals and needs</span></legend>
         <div class="optgrp" role="group" aria-labelledby="meals-h">
           <b class="opt-h" id="meals-h">Meals</b>
           <div class="opts" id="meals">
@@ -973,7 +1075,7 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
         <label class="f"><span><span class="en">Anything we should know</span><small class="en"> such as allergies or a hospital visit</small></span><textarea id="r-notes"></textarea></label>
       </fieldset>
 
-      <fieldset><legend><span class="en">How you can serve</span></legend>
+      <fieldset data-step="4" hidden><legend><span class="en">How you can serve</span></legend>
         <div class="opts">
           <label><input type="checkbox" id="h-music"><span class="en">Special music</span></label>
           <label><input type="checkbox" id="h-usher"><span class="en">Ushering and greeting</span></label>
@@ -984,9 +1086,12 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
           <label><input type="checkbox" id="h-audio"><span class="en">Sound system</span></label>
         </div>
       </fieldset>
-      <p class="note" id="reg-privacy"><b>How your details are used.</b> Only to plan the Feast: seating, meals and serving. They are stored privately for Feast planning purposes only and are deleted after the Feast.</p>
+      <fieldset data-step="5" hidden><legend><span class="en">Check and send</span></legend>
+        <p class="step-check">Please check that everything is right. To change anything, press Back. When all is well, press Register for the Feast.</p>
+        <p class="note" id="reg-privacy"><b>How your details are used.</b> Only to plan the Feast: seating, meals and serving. They are stored privately for Feast planning purposes only and are deleted after the Feast.</p>
+      </fieldset>
       <p id="err" class="note" hidden style="color:var(--seal)"></p>
-      <div><button class="btn" type="submit" id="reg-send"><span class="en">Register for the Feast</span></button></div>
+      <div class="step-nav"><button type="button" class="btn ghost" id="step-back" hidden>Back</button><button type="button" class="btn navy" id="step-next">Next: Who is coming</button><button class="btn" type="submit" id="reg-send" hidden><span class="en">Register for the Feast</span></button></div>
     </form>
     <div class="done-box" id="done">
       <h2 id="done-h">Thank you, you are registered</h2>
@@ -1006,7 +1111,6 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
         <dt><span class="en">Adults</span></dt><dd id="s-a">1</dd>
         <dt><span class="en">Children</span></dt><dd id="s-c">0</dd></dl>
         <div class="sum-more" id="sum-more"></div>
-        <button class="btn sum-send" type="submit" form="reg" id="sum-send">Register for the Feast</button>
       </div>
       <section class="plist" id="plist" aria-labelledby="plist-h" hidden>
         <div><h3 id="plist-h">Everyone who has registered</h3><p class="plist-sum" id="plist-sum"></p></div>
@@ -1275,6 +1379,13 @@ function holyNow(hday){
     if(a&&b&&hday>D(a[0])&&hday<D(b[0])){const n=Math.round((hday-D(a[0]))/864e5)+1;
       return{name:'The Days of Unleavened Bread',key:'Unleavened Bread',holy:false,line:`Day ${n} of the Days of Unleavened Bread`,kick:`Day ${n} of 7`}}}
   return null}
+/* How many people have registered for the Feast so far: a number only, never names. It comes from the storage with the speakers.
+   Until the site is connected to its storage, the design preview shows the same sample as the pastor's list (3 households, 6 people). */
+let COMING=REG_ENDPOINT?null:{people:6,households:3,sample:true},feastPast=false;
+function drawComing(over){if(over!==undefined)feastPast=over;const box=el('fb-coming'),n=COMING?+COMING.people||0:-1;
+  box.hidden=n<0||feastPast;if(box.hidden)return;
+  if(n===0){el('fb-people').textContent='Be the first';el('fb-people-t').textContent='to register for the Feast'}
+  else{el('fb-people').textContent=n;el('fb-people-t').textContent=n===1?'person is coming':'people are coming'}}
 function drawDay(){
   const {t,today,min}=hk(),nowMs=t.getTime(),after=min>=sunset(today);
   const hday=after?add(today,1):today;          // the day now in progress: it began at the last sunset
@@ -1329,6 +1440,11 @@ function drawDay(){
   if(!fc.hidden)fc.innerHTML=`<b>${dd} ${dd===1?'day':'days'}</b><span>until the Feast of Tabernacles. Opening night is ${add(D(ft[0]),-1).toLocaleDateString('en-GB',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'})}.</span><i>Register →</i>`;
   const rg=regMine();el('t-reg').hidden=!rg;el('t-feast-p').hidden=!!rg;
   if(rg){el('t-reg-b').textContent=rg.n===1?'1 person':rg.n+' people';el('t-reg-s').textContent='Registered '+new Date(rg.at+8*36e5).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'long'})+(rg.sent?'':' (design preview, not saved)')}
+  // the Feast page's banner: the days to go
+  el('fb-count').hidden=!(dd>=0&&ft);
+  if(ft&&dd>0){el('fb-days').textContent=dd;el('fb-days-t').textContent=dd===1?'day to go':'days to go'}
+  else if(ft&&dd===0){el('fb-days').textContent='Tonight';el('fb-days-t').textContent='the Feast begins at sunset'}
+  drawComing(!ft||dd<0);
   el('t-feast').textContent=dd>0?`${rg?'See your registration':'Register'} · ${dd} ${dd===1?'day':'days'} to go`:dd===0?'The Feast begins this evening':ft?'The Feast is here':'Register';
 }
 /* the announcements sit inside the "This week's Sabbath service" box: only those for the Sabbath it shows */
@@ -1438,8 +1554,53 @@ for(const id of['subjects','roll'])for(const ev of['click','auxclick'])el(id).ad
     drawAnn();list();msg.textContent='Removed.'});
 }
 
-/* ---------- home: a rolling selection of In Black and White studies ---------- */
+/* ---------- home: this week's In Black and White studies ---------- */
 // One study from each subject. The choice moves on every week (after the Sabbath), so in time every study comes round.
+
+/* ---------- the weekly quiz ----------
+   Six questions on this week's In Black and White studies (the ones shown above), with the verse that gives each answer.
+   Each question has three answers; the right one is listed first here, and the page mixes the order.
+   A new quiz comes each Sunday, with the new studies. The member's score is kept on this phone or computer. */
+const QUIZ=[["teachings/presentations/what-is-the-kingdom-of-god.html", "In Daniel 2, a stone strikes the great image and then fills the whole earth. What does the stone stand for?", ["The Kingdom of God, which will replace every kingdom of men", "The Church, growing over the centuries", "A good feeling in people’s hearts"], "The stone is not a feeling, and it is not a church. It strikes the kingdoms of men and takes their place.", "And in the days of these kings the God of heaven will set up a kingdom which shall never be destroyed… it shall break in pieces and consume all these kingdoms, and it shall stand forever.", "Daniel 2:44"], ["teachings/presentations/world-peace-how-it-will-come.html", "What was the gospel, the good news, that Jesus preached?", ["The news of the coming Kingdom of God", "How to go to heaven when you die", "A new set of religious holidays"], "The gospel Jesus preached was the news of a coming Kingdom: a government, and peace under it.", "…Jesus came to Galilee, preaching the gospel of the kingdom of God, and saying, ‘The time is fulfilled, and the kingdom of God is at hand. Repent, and believe in the gospel.’", "Mark 1:14-15"], ["teachings/presentations/the-wonderful-world-tomorrow.html", "In the world tomorrow, how far will the knowledge of the LORD reach?", ["Over the whole earth, as the waters cover the sea", "Only as far as Jerusalem", "Only to those already in the Church"], "One truth for everyone: no one will be deceived any longer (Revelation 20:3).", "…For the earth shall be full of the knowledge of the LORD As the waters cover the sea.", "Isaiah 11:9"], ["teachings/presentations/your-awesome-future.html", "Romans 8:29 calls Jesus Christ the firstborn among whom?", ["Among many brethren", "Among the angels", "Among the prophets"], "Firstborn means others follow: begotten now by God’s Spirit, and born at the resurrection, as Christ was.", "…that He might be the firstborn among many brethren.", "Romans 8:29"], ["teachings/studies/just-what-do-you-mean-kingdom-of-god.html", "Why does the study say the Church is not the Kingdom of God?", ["Because flesh and blood cannot inherit the Kingdom of God", "Because the Church is too small", "Because the Kingdom will only ever be in heaven"], "People of flesh and blood see and join churches every day. They cannot enter or inherit the Kingdom of God.", "…flesh and blood cannot inherit the kingdom of God…", "1 Corinthians 15:50"], ["teachings/studies/the-wonderful-world-tomorrow.html", "The study describes two ways of life. What are they?", ["Give, the way of love, and get, the way of self", "Work and rest", "Faith and reason"], "God’s way of life is give. Lucifer turned to the way of get.", "…It is more blessed to give than to receive.", "Acts 20:35"], ["teachings/mystery/mystery-of-the-kingdom-of-god.html", "In Jesus’ parable in Luke 19, why did the nobleman go into a far country?", ["To receive a kingdom, and then return", "To escape from his enemies", "To find new servants"], "Christ went to His Father’s throne, received the Kingdom, and will return with it.", "…A certain nobleman went into a far country to receive for himself a kingdom and to return.", "Luke 19:12"], ["teachings/presentations/is-god-a-trinity.html", "How many does John name in the first verse of his Gospel?", ["Two: God, and the Word who was with Him", "One", "Three"], "John opens his Gospel with two. The Word became flesh: Jesus Christ (John 1:14).", "In the beginning was the Word, and the Word was with God, and the Word was God.", "John 1:1"], ["teachings/studies/does-god-exist.html", "According to Romans 1:20, how can God’s invisible attributes be clearly seen?", ["By the things that are made", "Only in dreams and visions", "Only by trained scholars"], "The creation itself is the evidence for its Creator.", "…His invisible attributes are clearly seen, being understood by the things that are made…", "Romans 1:20"], ["teachings/studies/the-bible-superstition-or-authority.html", "What proof does the study say anyone can check, to show that the Bible speaks for God?", ["Prophecy: history written in advance, and fulfilled", "How old the Bible is", "How many copies have been sold"], "No other book dares to write out the future of nations.", "Surely the Lord GOD does nothing, Unless He reveals His secret to His servants the prophets.", "Amos 3:7"], ["teachings/studies/how-to-study-the-bible.html", "Why does Acts 17:11 call the Bereans more fair-minded?", ["They searched the Scriptures daily to find out whether these things were so", "They believed whatever they were told", "They tried to prove Paul wrong"], "They searched to find out, not to find fault. Study to prove what is true.", "These were more fair-minded… and searched the Scriptures daily to find out whether these things were so.", "Acts 17:11"], ["teachings/studies/mystery-of-the-ages.html", "In whose image and likeness was man made?", ["God’s", "The angels’", "The animals’"], "God has form and shape: the form He gave to man.", "…Let Us make man in Our image, according to Our likeness…", "Genesis 1:26"], ["teachings/mystery/mystery-of-who-and-what-is-god.html", "In His prayer in John 17, what glory did Jesus ask the Father for?", ["The glory He had with the Father before the world was", "Glory from the crowds", "The glory of King Solomon"], "God and the Word have always existed, before all else.", "…with the glory which I had with You before the world was.", "John 17:5"], ["teachings/presentations/did-god-create-a-devil.html", "When God laid the foundations of the earth, what did the angels do?", ["They shouted for joy", "They rebelled against God", "Nothing: they had not yet been created"], "The earth was made a perfect and glorious work. It became waste later, through the angels’ sin.", "…When the morning stars sang together, And all the sons of God shouted for joy?", "Job 38:7"], ["teachings/presentations/human-nature-did-god-create-it.html", "Did God create Lucifer evil?", ["No. He was perfect till iniquity was found in him", "Yes, he was evil from the start", "The Bible does not say"], "God did not create the devil’s nature. The devil acquired it, by his own choice.", "You were perfect in your ways from the day you were created, Till iniquity was found in you.", "Ezekiel 28:15"], ["teachings/presentations/why-humanity-cannot-solve-its-evils.html", "What does Job 32:8 say gives man understanding?", ["A spirit in man, and the breath of the Almighty", "A larger brain than the animals", "Instinct"], "A calf walks at once; a baby must learn. Mind, not instinct, directs man.", "But there is a spirit in man, And the breath of the Almighty gives him understanding.", "Job 32:8"], ["teachings/studies/a-world-held-captive.html", "According to 2 Corinthians 4:4, what has the god of this age done?", ["Blinded the minds of those who do not believe", "Brought peace to the nations", "Left the earth for good"], "The whole world is held captive, and it does not know it.", "…whose minds the god of this age has blinded, who do not believe…", "2 Corinthians 4:4"], ["teachings/mystery/mystery-of-angels-and-evil-spirits.html", "1 John 3:22 gives a reason we receive what we ask of God. What is it?", ["We keep His commandments", "We pray with many words", "We pray only in a church building"], "Two conditions for answered prayer: keep God’s commandments, and believe Him.", "And whatever we ask we receive from Him, because we keep His commandments and do those things that are pleasing in His sight.", "1 John 3:22"], ["teachings/mystery/mystery-of-civilization.html", "In a world filled with evil, who found grace in the eyes of the LORD?", ["Noah", "Cain", "Nimrod"], "Noah walked with God, against the whole world. Only he and his family were saved.", "But Noah found grace in the eyes of the LORD.", "Genesis 6:8"], ["teachings/presentations/why-were-you-born.html", "What does Ezekiel 18:4 say about the soul who sins?", ["It shall die", "It goes on living forever", "It goes straight to heaven"], "The words “immortal soul” appear nowhere in the Bible.", "…The soul who sins shall die.", "Ezekiel 18:4"], ["teachings/presentations/the-incredible-human-potential.html", "In the world to come, under whom does God put all things?", ["Under man", "Under the angels", "Under no one"], "The world to come is not put under angels. All things are put under man (Hebrews 2:8).", "For He has not put the world to come, of which we speak, in subjection to angels.", "Hebrews 2:5"], ["teachings/presentations/are-you-born-again.html", "Jesus told Nicodemus that what is born of the Spirit is what?", ["Spirit", "Flesh", "Water"], "The new birth is not a second human birth. It is a birth that makes a person spirit.", "That which is born of the flesh is flesh, and that which is born of the Spirit is spirit.", "John 3:6"], ["teachings/studies/the-incredible-human-potential.html", "According to Revelation 12:9, how much of the world does Satan deceive?", ["The whole world", "Only a few people", "Only those who never go to church"], "Not a few people, or a few nations: the whole world. And the Bible names the deceiver.", "…that serpent of old, called the Devil and Satan, who deceives the whole world…", "Revelation 12:9"], ["teachings/studies/just-what-do-you-mean-born-again.html", "When Satan tempted Jesus in the wilderness, how did Jesus answer him?", ["From the Scriptures: “Man shall not live by bread alone…”", "By keeping silent", "By calling down fire from heaven"], "Where Adam failed, Jesus overcame. He answered every temptation from Scripture.", "…Man shall not live by bread alone, but by every word that proceeds from the mouth of God.", "Matthew 4:4"], ["teachings/mystery/mystery-of-man.html", "What was the serpent’s first lie to Eve?", ["“You will not surely die”", "“God is not real”", "“The garden is yours to keep”"], "The first lie was that man is immortal. It is still taught in most of the world’s religions.", "…You will not surely die.", "Genesis 3:4"], ["teachings/presentations/all-about-water-baptism.html", "Why did John baptize at Aenon near Salim?", ["Because there was much water there", "Because it was near the temple", "Because the water there was holy"], "Sprinkling needs a cupful. Immersion needs much water. Every description in the Bible is of immersion.", "Now John also was baptizing in Aenon near Salim, because there was much water there…", "John 3:23"], ["teachings/studies/just-what-do-you-mean-conversion.html", "In the parable of the minas, what did the servant whose mina had earned ten receive?", ["Authority over ten cities", "Ten more minas", "A seat at the king’s table"], "Each is rewarded by how much he grew. Christians are being trained to rule.", "…because you were faithful in a very little, have authority over ten cities.", "Luke 19:17"], ["teachings/studies/where-is-the-true-church.html", "How long did Jesus promise to be with His people?", ["Always, even to the end of the age", "For forty years", "Until the temple fell"], "The true Church cannot be destroyed. It exists today, and the living Christ still heads it.", "…I am with you always, even to the end of the age.", "Matthew 28:20"], ["teachings/mystery/mystery-of-the-church.html", "What does the Greek word for church, ekklesia, mean?", ["The called-out ones", "A large building", "A government office"], "The Church is people, not a building: those God calls out of this world.", "…but I chose you out of the world…", "John 15:19"], ["teachings/presentations/which-day-is-the-christian-sabbath.html", "What reason does the Fourth Commandment give for keeping the seventh day holy?", ["In six days the LORD made heaven and earth, and rested the seventh day", "It was the day Israel left Egypt", "Church leaders chose it later"], "The Sabbath is a memorial of creation, and no later event can undo it.", "For in six days the LORD made the heavens and the earth, the sea, and all that is in them, and rested the seventh day. Therefore the LORD blessed the Sabbath day and hallowed it.", "Exodus 20:11"], ["teachings/presentations/three-days-and-three-nights.html", "Counting back three days and three nights from the resurrection, on which day was Jesus crucified and buried?", ["Wednesday", "Friday", "Sunday"], "He rose late on the Sabbath, three days and three nights after He was buried late on Wednesday afternoon.", "For as Jonah was three days and three nights in the belly of the great fish, so will the Son of Man be three days and three nights in the heart of the earth.", "Matthew 12:40"], ["teachings/presentations/is-this-the-end-time.html", "Jesus said that unless the end-time days were shortened, what would happen?", ["No flesh would be saved", "The sun would stop shining", "The oceans would dry up"], "For the first time in history, mankind can destroy all human life. That is the sign of the end-time generation.", "And unless those days were shortened, no flesh would be saved; but for the elect’s sake those days will be shortened.", "Matthew 24:22"], ["teachings/presentations/are-we-in-the-last-days.html", "Daniel 12:4 gives two marks of the time of the end. What are they?", ["Many shall run to and fro, and knowledge shall increase", "Wars shall end, and crops shall fail", "Cities shall empty, and seas shall rise"], "Both marks have appeared within one lifetime, for the first time in history.", "But you, Daniel, shut up the words, and seal the book until the time of the end; many shall run to and fro, and knowledge shall increase.", "Daniel 12:4"], ["teachings/presentations/the-united-states-and-britain-in-prophecy.html", "Which son of Jacob received the birthright?", ["Joseph", "Judah", "Levi"], "The sceptre went to Judah. The birthright went to Joseph.", "Yet Judah prevailed over his brothers, and from him came a ruler, although the birthright was Joseph’s", "1 Chronicles 5:2"], ["teachings/studies/how-to-understand-prophecy.html", "1 Corinthians 10:11 says these things were written for whose admonition?", ["Ours, upon whom the ends of the ages have come", "Ancient Israel’s only", "The prophets’ only"], "The prophecies were kept for those living at the end of the age.", "…and they were written for our admonition, upon whom the ends of the ages have come.", "1 Corinthians 10:11"], ["teachings/studies/the-middle-east-in-prophecy.html", "Daniel 11 foretold a mighty king whose kingdom would be divided toward the four winds. Who was he?", ["Alexander the Great", "Nebuchadnezzar", "Julius Caesar"], "Foretold about two centuries before it happened. His heirs were killed, and no son of his kept the throne.", "…his kingdom shall be broken up and divided toward the four winds of heaven, but not among his posterity…", "Daniel 11:4"], ["teachings/mystery/mystery-of-israel.html", "When God told Abram to leave his country and his family, what did Abram do?", ["He departed, as the LORD had told him", "He asked God for a sign first", "He stayed where he was"], "No argument and no delay. God’s nation began with a man who obeyed.", "So Abram departed as the LORD had spoken to him…", "Genesis 12:4"], ["teachings/presentations/the-seven-laws-of-success.html", "What is the first law of success?", ["Know what real success is", "Earn as much money as you can", "Make the right friends"], "Jesus measured success by what a man keeps, not by what he gains.", "For what profit is it to a man if he gains the whole world, and loses his own soul?", "Matthew 16:26"], ["teachings/presentations/how-to-have-a-happy-marriage.html", "Who does the study call your number one neighbour?", ["The one you married", "The person next door", "Your boss at work"], "Charity begins at home. Talk to your mate with interest and concern.", "And the second is like it: ‘You shall love your neighbor as yourself.’", "Matthew 22:39"], ["teachings/studies/the-missing-dimension-in-sex.html", "When God had made mankind male and female, how did He describe everything He had made?", ["Very good", "A necessary evil", "Unfinished"], "What God made is very good. Sin lies in what man thinks and does.", "Then God saw everything that He had made, and indeed it was very good…", "Genesis 1:31"]];   // study, question, answers (right one first), why, verse, reference
+const QZ_N=6;
+let qz=null;
+function quizWeek(){const wk=Math.floor((hk().today.getTime()/864e5+4)/7);
+  // this week's study from each subject; two subjects sit out each week, in turn, so the quiz is six questions
+  const skip=[wk%SUBJ.length,(wk+4)%SUBJ.length];
+  const L=SUBJ.map((g,i)=>skip.includes(i)?null:g.s[wk%g.s.length]).filter(Boolean).map(st=>{const q=QUIZ.find(x=>x[0]===st[1]);return q&&{st,q}}).filter(Boolean).slice(0,QZ_N);
+  return {wk,L}}
+function quizIntro(){const {wk,L}=quizWeek(),b=el('quiz-body'),r=store.get('m-quiz');qz=null;
+  el('quiz-lede').textContent=`${['No','One','Two','Three','Four','Five','Six','Seven'][L.length]||L.length} questions on this week's In Black and White studies. Each answer comes with the verse that shows it. A new quiz every Sunday.`;
+  const mine=r&&r.wk===wk?r:null;
+  b.innerHTML=(mine?`<p class="qz-score">${mine.score} of ${mine.of}</p><p class="qz-msg">Your score this week${mine.best>mine.score?`. Your best is ${mine.best} of ${mine.of}`:''}.</p>`:'')
+    +`<div class="qz-acts"><button type="button" class="btn" id="qz-start">${mine?'Take it again':'Start the quiz'}</button></div>`;
+  el('qz-start').addEventListener('click',()=>{qz={wk,L,i:0,score:0};quizAsk(true)})}
+function quizAsk(focus){const {L,i,wk}=qz,{st,q}=L[i],b=el('quiz-body'),rot=(i+wk)%3,order=[0,1,2].map(k=>(k+rot)%3);
+  b.innerHTML=`<p class="qz-k">Question ${i+1} of ${L.length}</p><div class="qz-bar" aria-hidden="true">${L.map((x,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>
+    <p class="qz-from">From the study: ${esc(st[2])}</p><h3 class="qz-q" id="qz-q" tabindex="-1">${esc(q[1])}</h3>
+    <div class="qz-opts" role="group" aria-labelledby="qz-q">${order.map(k=>`<button type="button" data-k="${k}">${esc(q[2][k])}</button>`).join('')}</div>
+    <div id="qz-after" aria-live="polite"></div>`;
+  b.querySelectorAll('.qz-opts button').forEach(x=>x.addEventListener('click',()=>quizAnswer(+x.dataset.k)));
+  if(focus){el('quiz').scrollIntoView({block:'start'});el('qz-q').focus({preventScroll:true})}}
+function quizAnswer(k){const {L,i}=qz,{st,q}=L[i],ok=k===0;if(ok)qz.score++;
+  el('quiz-body').querySelectorAll('.qz-opts button').forEach(x=>{const n=+x.dataset.k;x.disabled=true;
+    if(n===0){x.classList.add('right');x.insertAdjacentHTML('beforeend','<em>Right answer</em>')}
+    else if(n===k){x.classList.add('wrong');x.insertAdjacentHTML('beforeend','<em>Your answer</em>')}else x.classList.add('dim')});
+  const last=i===L.length-1;
+  el('qz-after').innerHTML=`<div class="qz-fb"><h3 id="qz-res" tabindex="-1">${ok?'Right!':'Not quite.'}</h3><p>${esc(q[3])}</p>
+    <blockquote>“${esc(q[4])}”<cite>${esc(q[5])} (NKJV)</cite></blockquote>
+    <p><a href="${MAIN}${st[1]}">Open the study: ${esc(st[2])}</a></p></div>
+    <div class="qz-acts" style="margin-top:16px"><button type="button" class="btn" id="qz-next">${last?'See your score':'Next question'}</button></div>`;
+  el('qz-res').focus({preventScroll:true});
+  el('qz-next').addEventListener('click',()=>{if(last)quizEnd();else{qz.i++;quizAsk(true)}})}
+function quizEnd(){const {wk,L,score}=qz,of=L.length,old=store.get('m-quiz');
+  const best=Math.max(score,old&&old.wk===wk?old.best||old.score:0);store.set('m-quiz',{wk,score,of,best,at:Date.now()});
+  const msg=score===of?'Excellent! Every answer right.':score>=of-2?'Well done!':score>=2?'Good effort. The verses are worth a second look.':'Every study is there to read. Try again after reading one.';
+  el('quiz-body').innerHTML=`<p class="qz-k">Your score</p><p class="qz-score" id="qz-score" tabindex="-1">${score} of ${of}</p><p class="qz-msg">${msg}</p>
+    <p class="qz-note">A new quiz comes on Sunday, with the new studies.</p>
+    <div class="qz-acts"><button type="button" class="btn" id="qz-again">Take it again</button><a class="btn ghost" href="#studies">See all the studies</a></div>`;
+  qz=null;el('quiz').scrollIntoView({block:'start'});el('qz-score').focus({preventScroll:true});
+  el('qz-again').addEventListener('click',()=>{qz={wk,L,i:0,score:0};quizAsk(true)})}
 function drawRoll(){
   const wk=Math.floor((hk().today.getTime()/864e5+4)/7),R=readAll();
   el('roll').innerHTML=SUBJ.map(g=>{const s=g.s[wk%g.s.length];
@@ -1447,21 +1608,12 @@ function drawRoll(){
   el('roll-all').textContent=`See all ${SUBJ.reduce((a,g)=>a+g.s.length,0)} studies →`;
 }
 {
-  const roll=el('roll'),pb=el('roll-pause');
-  let on=!matchMedia('(prefers-reduced-motion: reduce)').matches,hold=0,over=false;   // it does not roll by itself for visitors who ask for less motion
-  const paint=()=>{pb.textContent=on?'Pause':'Play';pb.setAttribute('aria-pressed',!on);pb.setAttribute('aria-label',on?'Pause the rolling studies':'Roll the studies again')};
+  // The cards stay still: they move only when a member swipes or taps an arrow, because moving text is hard for older eyes to follow.
+  const roll=el('roll');
   const step=dir=>{const c=roll.firstElementChild;if(!c)return;const w=c.getBoundingClientRect().width+16,max=roll.scrollWidth-roll.clientWidth;
     let x=roll.scrollLeft+dir*w;if(dir>0&&roll.scrollLeft>=max-4)x=0;else if(dir<0&&roll.scrollLeft<=4)x=max;
     roll.scrollTo({left:x,behavior:'smooth'})};
-  const wait=()=>{hold=Date.now()+8000};
-  roll.addEventListener('pointerenter',()=>{over=true});roll.addEventListener('pointerleave',()=>{over=false});
-  for(const ev of['pointerdown','touchstart','wheel','focusin','keydown'])roll.addEventListener(ev,wait,{passive:true});
-  el('roll-prev').addEventListener('click',()=>{wait();step(-1)});el('roll-next').addEventListener('click',()=>{wait();step(1)});
-  pb.addEventListener('click',()=>{on=!on;paint()});
-  setInterval(()=>{if(!on||over||Date.now()<hold||document.hidden||!el('v-home').classList.contains('on'))return;
-    const r=roll.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;   // only while the row is on the screen
-    step(1)},5000);
-  paint();
+  el('roll-prev').addEventListener('click',()=>step(-1));el('roll-next').addEventListener('click',()=>step(1));
 }
 
 /* ---------- course ---------- */
@@ -1469,7 +1621,7 @@ let done=store.get('m-course');if(!Array.isArray(done))done=[];
 function drawCourse(){
   const OL=openedLessons(),dn=demo?DEMO.done:done;
   const p=n=>String(n).padStart(2,'0');
-  document.getElementById('lessons').innerHTML=LESSONS.map((l,i)=>{const k=i+1,on=dn.includes(k);return `<li class="${on?'done':''}"><span class="n">${on?'✓':k}</span><a href="${MAIN}course/lesson-${p(k)}.html">${T(esc(l[0]),esc(l[1]))}<small>Lesson ${k}${!on&&OL[k]?` · <em>Opened ${dshort(OL[k])}</em>`:''}</small></a><label class="tick"><input type="checkbox" data-k="${k}" ${on?'checked':''} aria-label="Lesson ${k} finished">${T('Done','完成')}</label></li>`}).join('');
+  document.getElementById('lessons').innerHTML=LESSONS.map((l,i)=>{const k=i+1,on=dn.includes(k);return `<li class="${on?'done':''}"><span class="n">${on?'✓':k}</span><div class="row-b"><a class="row-t" href="${MAIN}course/lesson-${p(k)}.html">${T(esc(l[0]),esc(l[1]))}<small>Lesson ${k}${!on&&OL[k]?` · <em>Opened ${dshort(OL[k])}</em>`:''}</small></a><p class="row-acts"><a class="open-b" href="${MAIN}course/lesson-${p(k)}.html" aria-label="Open lesson ${k}">Open lesson</a><label class="tick"><input type="checkbox" data-k="${k}" ${on?'checked':''} aria-label="Lesson ${k} finished">${T('Done','完成')}</label></p></div></li>`}).join('');
   const c=dn.length;document.getElementById('pc').textContent=`${c} / ${LESSONS.length}`;document.getElementById('pbar').style.width=(c/LESSONS.length*100)+'%';
   const nx=LESSONS.findIndex((l,i)=>!dn.includes(i+1));const b=document.getElementById('cont');
   if(nx<0){b.innerHTML=T('All lessons finished','全部課程已完成');b.href=MAIN+'course/index.html'}else{b.innerHTML=c?T('Continue with lesson '+(nx+1),'繼續第 '+(nx+1)+' 課'):T('Begin lesson 1','開始第一課');b.href=`${MAIN}course/lesson-${p(nx+1)}.html`}
@@ -1512,7 +1664,7 @@ function drawBooklets(){
     if(!list.length)return'';
     return `<div class="subj"><h3>${esc(g[0])}</h3><ul class="lessons bk-rows">${list.map(([b,k])=>{const m=B[b[0]]||{},on=!!m.r;
       const notes=[on?`<em>Read ${dshort(m.r)}</em>`:m.o?`<em>Opened ${dshort(m.o)}</em>`:'',b[2]?`<a href="${MAIN}booklets/tc/${b[0]}/index.html" target="_blank" rel="noopener">Chinese edition</a>`:''].filter(Boolean).join(' · ');
-      return `<li class="${on?'done':''}"><span class="n">${on?'✓':k}</span><span class="bk-t"><a href="${BK_AT}${b[0]}" target="_blank" rel="noopener" data-b="${b[0]}">${esc(b[1])}</a>${notes?`<small>${notes}</small>`:''}</span><label class="tick"><input type="checkbox" data-b="${b[0]}" ${on?'checked':''} aria-label="${esc(b[1])}: read">Read</label></li>`}).join('')}</ul></div>`}).join('');
+      return `<li class="${on?'done':''}"><span class="n">${on?'✓':k}</span><div class="row-b bk-t"><a class="row-t" href="${BK_AT}${b[0]}" target="_blank" rel="noopener" data-b="${b[0]}">${esc(b[1])}</a>${notes?`<small>${notes}</small>`:''}<p class="row-acts"><a class="open-b" href="${BK_AT}${b[0]}" target="_blank" rel="noopener" data-b="${b[0]}" aria-label="Open the booklet ${esc(b[1])}">Open booklet</a><label class="tick"><input type="checkbox" data-b="${b[0]}" ${on?'checked':''} aria-label="${esc(b[1])}: read">Read</label></p></div></li>`}).join('')}</ul></div>`}).join('');
   el('bk-none').hidden=n>0;
 }
 el('bq').addEventListener('input',drawBooklets);
@@ -1558,7 +1710,7 @@ function drawReg(){
   el('reg-have-n').textContent=r.sent?'To change anything, contact the pastor.':'Design preview: this registration was not saved, because the site is not connected to its storage yet.';
   el('reg-clear').hidden=!!r.sent;
 }
-el('reg-another').addEventListener('click',()=>{regAgain=true;drawReg();el('reg').scrollIntoView({block:'start'})});
+el('reg-another').addEventListener('click',()=>{regAgain=true;drawReg();showStep(1);el('reg').scrollIntoView({block:'start'})});
 el('reg-clear').addEventListener('click',()=>{store.del('m-reg');regAgain=false;drawReg();drawDay()});
 document.getElementById('fd1').innerHTML=fmt(D('2027-10-15'),{weekday:'short',day:'numeric',month:'short'});
 document.getElementById('fd2').innerHTML=T('16 – 22 Oct','10月16至22日');
@@ -1600,21 +1752,38 @@ function restoreDraft(){const d=store.get('m-reg-draft');
     for(const k in d.c){const x=el(k);if(x)x.checked=!!d.c[k]}
     el('draft-note').hidden=false}
   draftReady=true;sum()}
-function clearForm(){const f=el('reg');f.reset();el('people').innerHTML='';addPerson();f.querySelectorAll('.bad').forEach(clearBad);el('err').hidden=true;el('draft-note').hidden=true;store.del('m-reg-draft');sum()}
+function clearForm(){const f=el('reg');f.reset();el('people').innerHTML='';addPerson();f.querySelectorAll('.bad').forEach(clearBad);el('err').hidden=true;el('draft-note').hidden=true;store.del('m-reg-draft');sum();if(typeof showStep==='function')showStep(1)}
 el('draft-clear').addEventListener('click',()=>{clearForm();el('r-family').focus()});
 // a box that still needs filling in is outlined, with a note under it
 function markBad(x,msg){x.classList.add('bad');x.setAttribute('aria-invalid','true');let m=el(x.id+'-err');if(!m){m=document.createElement('span');m.className='ferr';m.id=x.id+'-err';x.after(m);x.setAttribute('aria-describedby',m.id)}m.textContent=msg}
 function clearBad(x){x.classList.remove('bad');x.removeAttribute('aria-invalid');const m=el(x.id+'-err');if(m){m.remove();x.removeAttribute('aria-describedby')}}
+// One step at a time: Your household, Who is coming, Meals and needs, How you can serve, then Check and send.
+// Next checks the step's required boxes first; Back never loses anything.
+const STEPS=['Your household','Who is coming','Meals and needs','How you can serve','Check and send'];
+let step=1;
+function stepMiss(n){const v=id=>el(id).value.trim(),bad=[];
+  if(n===1){if(!v('r-family'))bad.push([el('r-family'),'Please add your family name.','family name']);
+    if(!v('r-email'))bad.push([el('r-email'),'Please add your email.','a valid email']);
+    else if(!/^\S+@\S+\.\S+$/.test(v('r-email')))bad.push([el('r-email'),'Please check your email. It should look like name@example.com.','a valid email'])}
+  if(n===2&&!people().some(p=>p.name))bad.push([document.querySelector('.person .p-name'),'Please add at least one name.','at least one person']);
+  return bad}
+function stepOk(n){const bad=stepMiss(n),err=el('err');el('reg').querySelectorAll(`[data-step="${n}"] .bad`).forEach(clearBad);
+  if(!bad.length){err.hidden=true;return true}
+  bad.forEach(([x,m])=>markBad(x,m));err.textContent='Please add: '+bad.map(b=>b[2]).join(', ');err.hidden=false;
+  bad[0][0].focus({preventScroll:true});bad[0][0].scrollIntoView({block:'center'});return false}
+function showStep(n,move){step=n;el('reg').querySelectorAll('[data-step]').forEach(x=>x.hidden=+x.dataset.step!==n);
+  el('step-k').textContent=`Step ${n} of 5`;document.querySelectorAll('.step-bar i').forEach((i,k)=>i.classList.toggle('on',k<n));
+  el('step-back').hidden=n===1;el('step-next').hidden=n===5;el('reg-send').hidden=n!==5;if(n<5)el('step-next').textContent='Next: '+STEPS[n];
+  el('err').hidden=true;
+  if(move){el('reg').scrollIntoView({block:'start'});el('step-k').focus({preventScroll:true})}}
+el('step-next').addEventListener('click',()=>{if(stepOk(step))showStep(step+1,true)});
+el('step-back').addEventListener('click',()=>showStep(step-1,true));
+showStep(1);
 document.getElementById('reg').addEventListener('input',e=>{if(e.target.classList.contains('bad')){clearBad(e.target);if(!el('reg').querySelector('.bad'))el('err').hidden=true}sum()});
 document.getElementById('reg').addEventListener('submit',async e=>{e.preventDefault();
   const v=id=>document.getElementById(id).value.trim(),ps=people().filter(p=>p.name),err=document.getElementById('err');
-  const miss=[!v('r-family')&&T('family name','姓氏'),!/^\S+@\S+\.\S+$/.test(v('r-email'))&&T('a valid email','有效電郵'),!ps.length&&T('at least one person','至少一位出席者')].filter(Boolean);
-  el('reg').querySelectorAll('.bad').forEach(clearBad);
-  if(miss.length){err.innerHTML=T('Please add: ','請補充：')+miss.join(', ');err.hidden=false;
-    if(!v('r-family'))markBad(el('r-family'),'Please add your family name.');
-    if(!v('r-email'))markBad(el('r-email'),'Please add your email.');else if(!/^\S+@\S+\.\S+$/.test(v('r-email')))markBad(el('r-email'),'Please check your email. It should look like name@example.com.');
-    if(!ps.length)markBad(document.querySelector('.person .p-name'),'Please add at least one name.');
-    const first=el('reg').querySelector('.bad');first.focus({preventScroll:true});first.scrollIntoView({block:'center'});return}
+  if(step<5){if(stepOk(step))showStep(step+1,true);return}   // pressing Enter in a box moves on one step
+  for(const n of[1,2])if(stepMiss(n).length){showStep(n,true);stepOk(n);return}   // a required box left empty: back to its step
   err.hidden=true;
   const chk=ids=>ids.filter(([id])=>document.getElementById(id).checked).map(([,t])=>t).join(', ')||'—';
   const txt=`Feast of Tabernacles 2027 registration
@@ -1632,7 +1801,7 @@ Notes: ${v('r-notes')||'—'}`;
       meals:chk([['m-meal','Last Great Day dinner'],['m-senior','dinner to honor seniors'],['m-veg','vegetarian'],['m-allergy','food allergy'],['m-trans','limited mobility'],['m-sight','limited sight'],['m-hear','hard of hearing']]),
       serving:chk([['h-music','special music'],['h-usher','ushering'],['h-kids',"children's activities"],['h-sermon','sermons'],['h-sermonette','sermonettes'],['h-song','song leading'],['h-audio','sound system']]),notes:v('r-notes'),summary:txt};
     try{const j=await sendStore(Object.assign({action:'register'},data));if(!j.ok)throw j;sent=true;regId=j.id||'';emailOff=j.email==='off'}
-    catch(x){if(x&&x.error==='email'){markBad(el('r-email'),'Please check your email. It should look like name@example.com.');el('r-email').focus()}
+    catch(x){if(x&&x.error==='email'){showStep(1,true);markBad(el('r-email'),'Please check your email. It should look like name@example.com.');el('r-email').focus()}
       err.textContent=x&&x.error==='email'?'Please check your email address.':x&&x.error==='word'?'This site and its storage do not agree on the members\u2019 word, so nothing was saved. Please tell the pastor.':'Your registration could not be saved. Please check your connection and try again.';err.hidden=false;return}
     finally{btn.disabled=false;btn.innerHTML=label}
   }
@@ -1641,7 +1810,7 @@ Notes: ${v('r-notes')||'—'}`;
   el('sum-box').hidden=true;   // "Your registration" is not needed once the registration is made
   {const was=regMine();if(was&&regAgain)store.set('m-reg',Object.assign(was,{more:(was.more||0)+1}));
     else store.set('m-reg',{y:FEAST.year,at:Date.now(),n:ps.length,id:regId,sent});
-    regAgain=false;drawDay()}
+    regAgain=false;if(COMING)COMING.people=(+COMING.people||0)+ps.length;drawDay()}
   store.del('m-reg-draft');el('draft-note').hidden=true;
   document.getElementById('reg').style.display='none';const d=document.getElementById('done');d.classList.add('on');d.scrollIntoView({block:'start'});
 });
@@ -1826,8 +1995,18 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden){openMe
   el('hs-tip-done').addEventListener('click',()=>{store.set('m-tip','done');tip.hidden=true})}
 
 /* ---------- larger text: remembered on this phone or computer ---------- */
-{const root=document.documentElement,btns=document.querySelectorAll('[data-big]'),show=()=>{const on=root.classList.contains('big');btns.forEach(b=>{b.setAttribute('aria-pressed',on);b.textContent=on?'Normal text':'Larger text'})};
-  btns.forEach(b=>b.addEventListener('click',()=>{const on=root.classList.toggle('big');try{on?localStorage.setItem('m-big','1'):localStorage.removeItem('m-big')}catch(e){}show()}));show()}
+/* Text size: Normal, Larger (15% bigger) or Largest (30% bigger). The choice is kept on this phone or computer. */
+{const root=document.documentElement,btn=el('size-btn'),pan=el('size-pan'),opts=[...pan.querySelectorAll('[data-size]')];
+  const cur=()=>root.classList.contains('bigger')?2:root.classList.contains('big')?1:0;
+  const show=()=>{const n=cur();opts.forEach(o=>o.setAttribute('aria-pressed',+o.dataset.size===n))};
+  const open=o=>{pan.hidden=!o;btn.setAttribute('aria-expanded',o);if(o){el('nav').hidden=true;el('menu-btn').setAttribute('aria-expanded','false')}};
+  btn.addEventListener('click',()=>open(pan.hidden));
+  opts.forEach(o=>o.addEventListener('click',()=>{const n=+o.dataset.size;root.classList.toggle('big',n>0);root.classList.toggle('bigger',n>1);
+    try{n?localStorage.setItem('m-big',String(n)):localStorage.removeItem('m-big')}catch(e){}show();open(false);btn.focus()}));
+  document.addEventListener('click',e=>{if(!pan.hidden&&!e.target.closest('.size'))open(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pan.hidden){open(false);btn.focus()}});
+  el('menu-btn').addEventListener('click',()=>open(false));
+  show()}
 
 /* ---------- routing ---------- */
 const views=['home','sermons','studies','course','booklets','feast','calendar','contact'];
@@ -2120,8 +2299,8 @@ function pastorOff(){pastorWord=null;for(const id of['plist-dlg','spk-dlg','msg-
   inp.addEventListener('input',()=>{err.hidden=true})}
 
 addPerson();restoreDraft();drawSerm();drawStudies();drawCourse();drawBooklets();drawCal();drawFeast();drawReg();route();sum();
-drawDay();drawRoll();refreshHeard();
-if(REG_ENDPOINT)sendStore({action:'speakers'}).then(j=>{if(j&&j.ok){SPK=j.speakers||{};annTake(j.announcements);drawDay();drawAnn()}}).catch(()=>{});   // the speakers and the announcements kept by the storage
+drawDay();drawRoll();quizIntro();refreshHeard();
+if(REG_ENDPOINT)sendStore({action:'speakers'}).then(j=>{if(j&&j.ok){SPK=j.speakers||{};annTake(j.announcements);if(j.coming)COMING=j.coming;drawDay();drawAnn();drawComing()}}).catch(()=>{});   // the speakers and the announcements kept by the storage
 setInterval(drawDay,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)drawDay()});
 const gotSheet=UPDATES?fetch(UPDATES,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const R=csv(t);if(R.length>1)applyUpdates(R)}).catch(()=>{}):Promise.resolve();
 const gotBucket=SERMONS_API?fetch(SERMONS_API,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>j&&j.ok?j.sermons:null).catch(()=>null):Promise.resolve(null);
