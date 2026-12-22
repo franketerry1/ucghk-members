@@ -69,20 +69,34 @@ After this, registrations, messages, speakers and announcements are real, and th
 
 These numbers are at the top of `store.js` and can be changed there.
 
-## Email to the pastor (optional)
+## Emails: registration confirmations and messages
 
-By default a member's message is kept in the storage and the pastor reads it under the Messages button. Cloudflare Pages has no built-in way to send email, so email is an extra step.
+Two kinds of email can go out from the storage, both through Cloudflare's Email Service:
 
-If you want each message emailed as well, set all four of these under Variables and Secrets:
+- Everyone who registers for the Feast gets an email confirming their registration, with a summary of what they entered and their reference number. The registration form asks for an email address and does not send without one.
+- If you choose, each member's message is emailed to the pastor too. Without this, messages are kept and the pastor reads them under the Messages button.
+
+Set these under Variables and Secrets:
 
 | Name | Value |
 |---|---|
-| `PASTOR_EMAIL` | The address the messages go to |
 | `EMAIL_FROM` | The sending address, on a domain set up for Cloudflare Email Sending |
 | `EMAIL_ACCOUNT_ID` | The Cloudflare account ID |
 | `EMAIL_API_TOKEN` | An API token allowed to send email |
+| `PASTOR_EMAIL` | Optional. The address members' messages are also emailed to |
 
-If the email cannot be sent, the message is still kept and shows under Messages. This part was tested only against a stand-in for Cloudflare's email service, not the live one, so send yourself a test message after setting it up.
+The first three turn on the confirmation emails. Add `PASTOR_EMAIL` as well to have messages emailed.
+
+Before any email can go out:
+
+1. Set up the sending domain in the Cloudflare dashboard: Compute, then Email Service, then Email Sending, then Onboard Domain. When the domain's DNS is on Cloudflare, it adds the records it needs (on `cf-bounce.` of the domain, plus DKIM and DMARC).
+2. Check the plan. On the Workers Free plan, Cloudflare sends only to verified destination addresses, which suits emails to the pastor but not confirmations to every member. Confirmations to members are likely to need the Workers Paid plan.
+
+Until the first three are set, registrations are still saved, and the thank-you screen gives the person their reference number instead of saying an email is on its way. If an email cannot be sent, the registration or message is still kept.
+
+This part was tested only against a stand-in for Cloudflare's email service, not the live one, so register yourself once and send yourself a test message after setting it up.
+
+Sources: [Send emails](https://developers.cloudflare.com/email-service/get-started/send-emails/) and [REST API](https://developers.cloudflare.com/email-service/api/send-emails/rest-api/) in Cloudflare's documentation.
 
 ## Cost
 
@@ -90,7 +104,7 @@ The D1 database is included in Cloudflare's free plan: 5 million rows read a day
 
 ## What was tested
 
-The storage was run on Cloudflare's own local runtime (the same engine as the live service) with a real D1 database file: 63 checks of the storage by itself, 13 of the email step and the not-set-up cases, and 21 with the site's page talking to it (a member registers, sends a message and enters an announcement; the pastor's word opens the list and the messages; a second member's phone sees the speaker and announcement and nothing private).
+The storage was run on Cloudflare's own local runtime (the same engine as the live service) with a real D1 database file: 65 checks of the storage by itself, 13 of the email to the pastor and the not-set-up cases, 15 of the registration confirmation email, and 22 with the site's page talking to it (a member registers and is told their reference, sends a message and enters an announcement; the pastor's word opens the list and the messages; a second member's phone sees the speaker and announcement and nothing private).
 
 Not tested: a live Cloudflare account, the live email service, and access from mainland China.
 

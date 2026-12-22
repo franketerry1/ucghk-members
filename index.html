@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-22 07:02 Alaska time -->
+<!-- build 2026-12-22 07:15 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -280,6 +280,7 @@ textarea{min-height:96px;resize:vertical}
 .dlg.wide .plist-scroll{max-height:calc(min(90vh / var(--z),900px) - 170px)}
 .done-box{display:none;background:var(--card);border:2px solid var(--navy);border-radius:18px;padding:26px}
 .done-box.on{display:block}
+.done-box #again{margin-top:6px}
 .done-box pre{white-space:pre-wrap;background:var(--navy-soft);border-radius:12px;padding:14px;font:14px/1.5 ui-monospace,Menlo,monospace;overflow-x:auto}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
 /* the banner's Register now button */
@@ -334,8 +335,7 @@ section.feast-info{padding-bottom:0}
 .fi-addcal{display:grid;gap:12px;margin:16px -22px -20px;padding:18px 22px 20px;background:var(--navy);border-top:1px solid var(--navy)}   /* add the Feast schedule to a phone: offered only once someone has registered (the thank-you screen and "You are registered") */
 :is(.fi-card,.done-box,.reg-have) .fi-addcal .fi-addcal-h{color:#fff;font-size:17px;font-weight:700}
 :is(.fi-card,.done-box,.reg-have) .fi-addcal p{color:#D4DDEB}
-.fi-addcal-b .btn.navy{background:#EEF2F8;color:var(--navy)}
-.fi-addcal-b .btn.navy:hover{background:#fff}
+.btn.android{background:#3DDC84;color:#04210F}   /* the calendar buttons: iPhone in gold, Android in green */
 .fi-addcal-b{display:flex;gap:10px;flex-wrap:wrap}
 .fi-addcal-b .btn{min-width:170px}
 .fi-addcal-steps{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:14px 18px;color:#D4DDEB}
@@ -923,7 +923,7 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
       <div class="acts"><a class="btn navy" href="#contact">Contact the pastor</a><button type="button" class="linkbtn" id="reg-another">Register another household</button><button type="button" class="linkbtn" id="reg-clear" hidden>Clear this note</button></div>
       <div class="fi-addcal">
         <div><p class="fi-addcal-h">Add the Feast schedule to your phone</p><p>Every service, dinner and sunset time of the Feast goes into your phone's calendar. Choose your phone.</p></div>
-        <div class="fi-addcal-b"><button class="btn navy" type="button" id="hcal-ios">iPhone or iPad</button><button class="btn navy" type="button" id="hcal-android">Android</button></div>
+        <div class="fi-addcal-b"><button class="btn" type="button" id="hcal-ios">iPhone or iPad</button><button class="btn android" type="button" id="hcal-android">Android</button></div>
         <div class="fi-addcal-steps" id="hcal-steps" role="status" hidden></div>
         <p class="fi-addcal-pc"><button type="button" id="hcal-pc">On a computer? Save the calendar file</button></p>
       </div>
@@ -934,7 +934,7 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
       <fieldset><legend><span class="en">Your household</span></legend>
         <div class="row">
           <label class="f"><span><span class="en">Family name</span></span><input type="text" id="r-family" required autocomplete="family-name"></label>
-          <label class="f"><span><span class="en">Email</span></span><input type="email" id="r-email" required autocomplete="email"></label>
+          <label class="f"><span><span class="en">Email</span><small> required. Your confirmation is sent here.</small></span><input type="email" id="r-email" required aria-required="true" autocomplete="email"></label>
         </div>
         <div class="row">
           <label class="f"><span><span class="en">Mobile or WhatsApp</span></span><input type="tel" id="r-phone" autocomplete="tel"></label>
@@ -989,12 +989,10 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
     <div class="done-box" id="done">
       <h2 id="done-h">Thank you, you are registered</h2>
       <p id="done-p"></p>
-      <pre id="done-txt"></pre>
-      <button class="btn navy" type="button" id="copy"><span class="en">Copy summary</span></button>
-      <button class="btn ghost" type="button" id="again" style="margin-left:8px"><span class="en">Start a new registration</span></button>
+      <button class="btn ghost" type="button" id="again"><span class="en">Start a new registration</span></button>
       <div class="fi-addcal">
         <div><p class="fi-addcal-h">Add the Feast schedule to your phone</p><p>Every service, dinner and sunset time of the Feast goes into your phone's calendar. Choose your phone.</p></div>
-        <div class="fi-addcal-b"><button class="btn navy" type="button" id="dcal-ios">iPhone or iPad</button><button class="btn navy" type="button" id="dcal-android">Android</button></div>
+        <div class="fi-addcal-b"><button class="btn" type="button" id="dcal-ios">iPhone or iPad</button><button class="btn android" type="button" id="dcal-android">Android</button></div>
         <div class="fi-addcal-steps" id="dcal-steps" role="status" hidden></div>
         <p class="fi-addcal-pc"><button type="button" id="dcal-pc">On a computer? Save the calendar file</button></p>
       </div>
@@ -1029,7 +1027,7 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
     <div class="addcal">
       <div><h2>Add the Holy Days to your phone</h2><p id="addcal-p">Put every Holy Day into your phone's calendar. Choose your phone.</p></div>
       <label class="addcal-sab"><input type="checkbox" id="cal-sab"><span id="cal-sab-t">Also add the weekly Sabbath service</span></label>
-      <div class="addcal-b"><button class="btn" type="button" id="cal-ios">iPhone or iPad</button><button class="btn" type="button" id="cal-android">Android</button></div>
+      <div class="addcal-b"><button class="btn" type="button" id="cal-ios">iPhone or iPad</button><button class="btn android" type="button" id="cal-android">Android</button></div>
       <div class="addcal-steps" id="cal-steps" role="status" hidden></div>
       <p class="addcal-pc"><button type="button" id="ics-cal">On a computer? Save the calendar file</button></p>
     </div>
@@ -1625,25 +1623,26 @@ ${ps.map(p=>`  - ${p.name}${p.age?`, ${p.age}`:''}${p.bap==='yes'?', baptized':'
 Meals and needs: ${chk([['m-meal','Last Great Day dinner'],['m-senior','dinner to honor seniors'],['m-veg','vegetarian'],['m-allergy','food allergy'],['m-trans','limited mobility'],['m-sight','limited sight'],['m-hear','hard of hearing']])}
 Serving: ${chk([['h-music','special music'],['h-usher','ushering'],['h-kids',"children's activities"],['h-sermon','sermons'],['h-sermonette','sermonettes'],['h-song','song leading'],['h-audio','sound system']])}
 Notes: ${v('r-notes')||'—'}`;
-  let sent=false,regId='';
+  let sent=false,regId='',emailOff=false;
   if(REG_ENDPOINT){
     const btn=document.getElementById('reg-send'),label=btn.innerHTML;btn.disabled=true;btn.textContent='Sending…';
     const data={household:v('r-family'),email:v('r-email'),phone:v('r-phone'),language:v('r-lang'),people:ps,
       meals:chk([['m-meal','Last Great Day dinner'],['m-senior','dinner to honor seniors'],['m-veg','vegetarian'],['m-allergy','food allergy'],['m-trans','limited mobility'],['m-sight','limited sight'],['m-hear','hard of hearing']]),
       serving:chk([['h-music','special music'],['h-usher','ushering'],['h-kids',"children's activities"],['h-sermon','sermons'],['h-sermonette','sermonettes'],['h-song','song leading'],['h-audio','sound system']]),notes:v('r-notes'),summary:txt};
-    try{const j=await sendStore(Object.assign({action:'register'},data));if(!j.ok)throw j;sent=true;regId=j.id||''}
-    catch(x){err.textContent=x&&x.error==='word'?'This site and its storage do not agree on the members\u2019 word, so nothing was saved. Please tell the pastor.':'Your registration could not be saved. Please check your connection and try again.';err.hidden=false;return}
+    try{const j=await sendStore(Object.assign({action:'register'},data));if(!j.ok)throw j;sent=true;regId=j.id||'';emailOff=j.email==='off'}
+    catch(x){if(x&&x.error==='email'){markBad(el('r-email'),'Please check your email. It should look like name@example.com.');el('r-email').focus()}
+      err.textContent=x&&x.error==='email'?'Please check your email address.':x&&x.error==='word'?'This site and its storage do not agree on the members\u2019 word, so nothing was saved. Please tell the pastor.':'Your registration could not be saved. Please check your connection and try again.';err.hidden=false;return}
     finally{btn.disabled=false;btn.innerHTML=label}
   }
-  document.getElementById('done-p').textContent=sent?'Your registration has been saved for the pastor and the Feast coordinator.'+(regId?' Your reference is '+regId+'.':'')+' Keep a copy of the summary below.':'Design preview: nothing has been saved. Once the site is connected to its storage, each registration is saved for the pastor and the Feast coordinator.';
-  document.getElementById('done-txt').textContent=txt;
+  // the thank-you screen: the summary itself goes by email, so the screen only says that it is on its way
+  el('done-p').innerHTML=sent&&emailOff?`Your registration has been saved.${regId?` Your reference is <b>${esc(regId)}</b>.`:''}`:`An email will be sent to <b>${esc(v('r-email'))}</b> confirming your registration.`;
+  el('sum-box').hidden=true;   // "Your registration" is not needed once the registration is made
   {const was=regMine();if(was&&regAgain)store.set('m-reg',Object.assign(was,{more:(was.more||0)+1}));
     else store.set('m-reg',{y:FEAST.year,at:Date.now(),n:ps.length,id:regId,sent});
     regAgain=false;drawDay()}
   store.del('m-reg-draft');el('draft-note').hidden=true;
   document.getElementById('reg').style.display='none';const d=document.getElementById('done');d.classList.add('on');d.scrollIntoView({block:'start'});
 });
-document.getElementById('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(document.getElementById('done-txt').textContent);e.currentTarget.innerHTML=T('Copied','已複製')}catch(x){}});
 document.getElementById('again').addEventListener('click',()=>{clearForm();el('reg').style.display='';document.getElementById('done').classList.remove('on');regAgain=true;drawReg()});
 
 /* ---------- calendar ---------- */
