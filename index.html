@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-22 08:12 Alaska time -->
+<!-- build 2026-12-22 08:37 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -161,6 +161,7 @@ section.s{padding:56px 0}
 .today-box button{background:none;border:0;padding:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
 
 .now small.count{color:var(--gold);font-weight:600}
+.now .nh-l{display:block;margin-top:4px}.now .nh-svc{color:#fff;font-weight:600}   /* under "Begins … at sunset": that day's sunset, then the Passover service time */
 .feast-count{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;border:1px solid rgba(240,195,103,.55);background:rgba(240,195,103,.1);border-radius:16px;padding:14px 18px;color:#fff;text-decoration:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .feast-count:hover{background:rgba(240,195,103,.18)}
 .now .feast-count b{display:inline;margin:0;font-size:22px;color:var(--gold)}
@@ -1395,7 +1396,9 @@ function drawDay(){
   const nx=ALLHD.find(h=>{const e=add(D(h[0]),-1);return at(e,sunset(e))>nowMs});
   if(nx){const eve=add(D(nx[0]),-1),days=Math.round((eve-today)/864e5),ss=hm(sunset(eve)),soon=days<=7;   // soon: the last seven days before it begins
     el('next-hd').innerHTML=`${esc(nx[1])} · <em>${soon?until(at(eve,sunset(eve))-nowMs):`in ${days} days`}</em>`;
-    el('next-hd-t').innerHTML=days<=0?`Begins this evening at ${ss}`:days===1?`Begins tomorrow at sunset, ${ss}`:soon?`Begins ${fmt(eve,{weekday:'long',day:'numeric',month:'long'})} at sunset, ${ss}`:`Begins ${eve.toLocaleDateString('en-GB',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short',year:'numeric'})} at sunset`;
+    // far off: the date, then that evening's sunset on its own line; the Passover also shows its service time
+    el('next-hd-t').innerHTML=(days<=0?`Begins this evening at ${ss}`:days===1?`Begins tomorrow at sunset, ${ss}`:soon?`Begins ${fmt(eve,{weekday:'long',day:'numeric',month:'long'})} at sunset, ${ss}`:`Begins ${eve.toLocaleDateString('en-GB',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short',year:'numeric'})} at sunset<span class="nh-l">Sunset: ${ss}</span>`)
+      +(nx[1]==='Passover'?'<span class="nh-l nh-svc">Passover service begins at 7:00 pm</span>':'');
   }else{el('next-hd').textContent='Dates to be added';el('next-hd-t').textContent='The next year\'s Holy Days will be listed here.'}
   // the line above the welcome
   // the gold box above the welcome: today's date in Hong Kong, and what today is
