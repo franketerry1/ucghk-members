@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-22 07:00 Alaska time -->
+<!-- build 2026-12-22 07:02 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -288,7 +288,7 @@ textarea{min-height:96px;resize:vertical}
 @media(max-width:560px){.feast-cta .btn{width:100%}}
 /* the questions card beside the schedule */
 .fi-card p.fi-book{margin-top:14px}
-.fi-book .btn{width:100%;min-height:52px;font-size:17px;font-weight:700}
+.fi-card .fi-book .btn{width:100%;min-height:52px;font-size:17px;font-weight:700;color:#1B1606}   /* gold, with the same dark lettering as the other gold buttons */
 .fi-ask-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .fi-ask-b .btn{flex:1 1 150px}
 .fi-ask-b .btn{font-size:17px;font-weight:700;min-height:52px}
@@ -1540,7 +1540,7 @@ function drawFeast(){
   el('fi-days-note').hidden=!missing;
   const tba=t=>`<p class="tba">${t}</p>`,link=u=>/^https?:\/\//i.test(u)?esc(u):'';
   el('fi-hall').innerHTML=FEAST.hall?`<p><b>${esc(FEAST.hall)}</b></p>`+(FEAST.hallAddress?`<p>${esc(FEAST.hallAddress)}</p><p><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(FEAST.hallAddress)}" target="_blank" rel="noopener">Get directions</a></p>`:''):tba('The hall for the Feast is to be announced.');
-  el('fi-hotel').innerHTML=(FEAST.hotel?`<p><b>${esc(FEAST.hotel)}</b></p>`:'')+(FEAST.hotelBooking?`<p>${esc(FEAST.hotelBooking)}</p>`:link(FEAST.hotelLink)?'':tba(FEAST.hotel?'Booking details are to be announced.':'The Feast hotel is to be announced.'))+(link(FEAST.hotelLink)?`<p class="fi-book"><a class="btn navy" href="${link(FEAST.hotelLink)}" target="_blank" rel="noopener">Book now</a></p>`:'');
+  el('fi-hotel').innerHTML=(FEAST.hotel?`<p><b>${esc(FEAST.hotel)}</b></p>`:'')+(FEAST.hotelBooking?`<p>${esc(FEAST.hotelBooking)}</p>`:link(FEAST.hotelLink)?'':tba(FEAST.hotel?'Booking details are to be announced.':'The Feast hotel is to be announced.'))+(link(FEAST.hotelLink)?`<p class="fi-book"><a class="btn" href="${link(FEAST.hotelLink)}" target="_blank" rel="noopener">Book now</a></p>`:'');
 }
 {const go=()=>(el('reg-have').hidden?el('reg-head'):el('reg-have')).scrollIntoView({behavior:'smooth',block:'start'});el('fi-jump').addEventListener('click',go);el('hero-reg').addEventListener('click',go)}
 // A registration made from this phone or computer is remembered here: how many people, the site, the dates and the reference. Names, email and phone are not kept.
