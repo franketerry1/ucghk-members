@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-23 08:10 Alaska time -->
+<!-- build 2026-12-23 08:15 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -498,6 +498,11 @@ section.feast-info{padding-bottom:0}
 .day .dstrip .db.num small{font-size:16px;font-weight:600;color:var(--ink2)}
 .day .dstrip .db.num.holy small{color:#5A3E07}
 .day .dstrip .dcap b{color:var(--ink)}
+/* when the row is wide enough (measured on the row itself, so the text size counts), the eight boxes sit on a grid of equal columns and "Days 1 to 7…" starts under the first box and "Day 8…" under the eighth. On a phone the boxes wrap and the three lines simply stack. */
+.day{container-type:inline-size}
+@container (min-width:790px){.day .dstrip.eight{display:grid;grid-template-columns:repeat(8,56px);gap:5px;justify-items:start}
+  .day .dstrip.eight .db.num{width:56px;box-sizing:border-box}
+  .day .dstrip.eight .c7{grid-column:1/8;margin-top:4px}.day .dstrip.eight .c8{grid-column:8/9;margin-top:4px;white-space:nowrap}.day .dstrip.eight .gold{grid-column:1/-1;margin-top:0}}
 .day .dstrip .db.wide{display:grid;justify-items:center;min-width:0;height:auto;padding:7px 14px;font-weight:600;line-height:1.25}
 .day .dstrip .db.wide b{font-size:18px;font-weight:700}
 .day .dstrip .join{width:18px;height:2px;background:#C1CDE1;align-self:center}   /* the short line joining sunset to the Passover service */
@@ -2028,7 +2033,7 @@ function drawCal(){
   const nbox=(r,k)=>`<span class="db num${r.holy.includes(k)?' holy':''}"><b>${add(r.d,k).getUTCDate()}</b><small>Day ${k+1}</small></span>`;
   const strip=r=>r.kind==='ub'?`<div class="dstrip" role="img" aria-label="Seven days; the first and the last are Holy Days">${[0,1,2,3,4,5,6].map(k=>box(r,k)).join('')}<small class="dcap">Gold boxes are Holy Days.</small></div>`
     // the Feast: eight boxes in one row, each with its date and its day number, one feast of eight days
-    :r.kind==='fot'?`<div class="dstrip" role="img" aria-label="One feast of eight days; days 1 to 7 are the Feast of Tabernacles, day 8 is the Last Great Day, and the first and the last are Holy Days">${[0,1,2,3,4,5,6,7].map(k=>nbox(r,k)).join('')}<small class="dcap"><b>Days 1 to 7</b> are the Feast of Tabernacles. <b>Day 8</b> is the Last Great Day. Gold boxes are Holy Days.</small></div>`
+    :r.kind==='fot'?`<div class="dstrip eight" role="img" aria-label="One feast of eight days; days 1 to 7 are the Feast of Tabernacles, day 8 is the Last Great Day, and the first and the last are Holy Days">${[0,1,2,3,4,5,6,7].map(k=>nbox(r,k)).join('')}<small class="dcap c7"><b>Days 1 to 7</b> are the Feast of Tabernacles.</small><small class="dcap c8"><b>Day 8</b> is the Last Great Day.</small><small class="dcap gold">Gold boxes are Holy Days.</small></div>`
     // Passover: the service is observed just after sunset, on the evening that begins the day
     :r.kind==='pass'?(()=>{const eve=add(r.d,-1),ss=hm(sunset(eve)),svc=(SVC[r.ids[0]]&&SVC[r.ids[0]].time)||'7:00 pm';
       return `<div class="dstrip groups" role="img" aria-label="Sunset, then the Passover service at ${svc}, on the evening that begins the day">
