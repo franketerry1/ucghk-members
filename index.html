@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-23 05:08 Alaska time -->
+<!-- build 2026-12-23 05:14 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -492,6 +492,10 @@ section.feast-info{padding-bottom:0}
 .day .dstrip .db.holy{background:var(--gold);border-color:var(--gold);color:#1B1606}
 .day .dstrip .gap{width:8px}
 .day .dstrip .dcap{flex-basis:100%;margin-top:4px;font-size:16px;color:var(--ink2)}
+.day .dstrip.groups{gap:6px 18px;align-items:flex-start}
+.day .dstrip .dgrp{display:inline-grid;gap:6px;justify-items:start}
+.day .dstrip .dboxes{display:flex;flex-wrap:wrap;gap:5px}
+.day .dstrip .dgrp>small{display:block;padding-top:5px;border-top:2px solid #C1CDE1;font-size:16px;font-weight:600;color:var(--ink);justify-self:stretch}   /* a line under the boxes, then the group's name */
 .day.span .d b{font-size:24px;letter-spacing:-.02em}
 @media(max-width:640px){.day{grid-template-columns:72px minmax(0,1fr);gap:14px}.day .t{grid-column:2;justify-content:flex-start}.day .d b{font-size:24px}.day .dstrip{grid-column:1/-1}.day.span .d b{font-size:20px}}
 @media(max-width:330px){.day{grid-template-columns:1fr;gap:10px}.day .d{width:88px}.day .t,.day .dstrip{grid-column:1}}   /* a small phone at the largest text size: the date box sits above the words, so no word is squeezed */
@@ -1999,27 +2003,30 @@ let yr=today.getUTCFullYear()>=2028?2028:2027;
 function drawCal(){
   document.getElementById('years').innerHTML=Object.keys(HD).map(y=>`<button class="chip" type="button" data-y="${y}" aria-pressed="${+y===yr}" style="background:${+y===yr?'var(--gold)':'transparent'};color:${+y===yr?'#1B1606':'#fff'};border-color:rgba(255,255,255,.4)">${y}</button>`).join('');
   const next=[...HD[2027],...HD[2028]].find(h=>D(h[0])>=today);
-  // The seven Days of Unleavened Bread are one row, with the first and the last as Holy Days. The Feast of Tabernacles shows its seven days
-  // and the eighth day, the Last Great Day, which keeps its own row. Each festival's days are drawn as a strip of boxes, the Holy Days in gold.
+  // The seven Days of Unleavened Bread are one row, with the first and the last as Holy Days. The Feast of Tabernacles and the Last Great Day
+  // are one row of eight days: the first seven are the Feast, the eighth is the Last Great Day, and the first and the last are Holy Days.
+  // Each festival's days are drawn as a strip of boxes, the Holy Days in gold.
   const L=HD[yr],rows=[];
   for(const h of L){const d=D(h[0]);
-    if(h[1]==='Last Day of Unleavened Bread')continue;
+    if(h[1]==='Last Day of Unleavened Bread'||h[1]==='Last Great Day')continue;   // drawn inside the festival's row
     if(h[1]==='First Day of Unleavened Bread'){const last=L.find(x=>x[1]==='Last Day of Unleavened Bread');
       rows.push({h,name:'Days of Unleavened Bread',zh:'除酵節',d,end:D(last[0]),holy:[0,6],ids:[h[0],last[0]],kind:'ub'});continue}
-    if(h[1]==='Feast of Tabernacles'){rows.push({h,name:h[1],zh:h[2],d,end:add(d,6),holy:[0],eighth:add(d,7),ids:[h[0]],kind:'fot',feast:1});continue}
-    rows.push({h,name:h[1],zh:h[2],d,end:d,ids:[h[0]],kind:h[1]==='Last Great Day'?'lgd':'',feast:h[5]})}
+    if(h[1]==='Feast of Tabernacles'){const lgd=L.find(x=>x[1]==='Last Great Day');
+      rows.push({h,name:'Feast of Tabernacles and the Last Great Day',zh:'住棚節與最後大日',d,end:D(lgd[0]),holy:[0,7],ids:[h[0],lgd[0]],kind:'fot',feast:1});continue}
+    rows.push({h,name:h[1],zh:h[2],d,end:d,ids:[h[0]],kind:'',feast:h[5]})}
   const span=r=>r.end>r.d?(r.d.getUTCMonth()===r.end.getUTCMonth()?`<b>${r.d.getUTCDate()}–${r.end.getUTCDate()}</b><span>${fmt(r.d,{month:'short'})}</span>`:`<b>${r.d.getUTCDate()}</b><span>${fmt(r.d,{month:'short'})}</span>`):`<b>${r.d.getUTCDate()}</b><span>${fmt(r.d,{month:'short'})}</span>`;
-  const strip=r=>r.holy?`<div class="dstrip" role="img" aria-label="${r.kind==='ub'?'Seven days; the first and the last are Holy Days':'Seven days; the first is a Holy Day, and the eighth day is the Last Great Day'}">`
-      +[0,1,2,3,4,5,6].map(k=>`<span class="db${r.holy.includes(k)?' holy':''}">${add(r.d,k).getUTCDate()}</span>`).join('')
-      +(r.eighth?`<span class="gap"></span><span class="db holy">${r.eighth.getUTCDate()}</span>`:'')
-      +`<small class="dcap">${r.kind==='ub'?'Gold boxes are Holy Days.':`Gold boxes are Holy Days. The eighth day, ${fmt(r.eighth,{day:'numeric',month:'long'})}, is the Last Great Day.`}</small></div>`:'';
+  const box=(r,k)=>`<span class="db${r.holy.includes(k)?' holy':''}">${add(r.d,k).getUTCDate()}</span>`;
+  const strip=r=>r.kind==='ub'?`<div class="dstrip" role="img" aria-label="Seven days; the first and the last are Holy Days">${[0,1,2,3,4,5,6].map(k=>box(r,k)).join('')}<small class="dcap">Gold boxes are Holy Days.</small></div>`
+    :r.kind==='fot'?`<div class="dstrip groups" role="img" aria-label="Eight days; the first seven are the Feast of Tabernacles, the eighth is the Last Great Day, and the first and the last are Holy Days">
+      <span class="dgrp"><span class="dboxes">${[0,1,2,3,4,5,6].map(k=>box(r,k)).join('')}</span><small>Feast of Tabernacles · seven days</small></span>
+      <span class="dgrp"><span class="dboxes">${box(r,7)}</span><small>Last Great Day · the eighth day</small></span>
+      <small class="dcap">Gold boxes are Holy Days.</small></div>`:'';
   const desc=r=>r.kind==='ub'?`Seven days, ${fmt(r.d,{weekday:'long',day:'numeric'})} to ${fmt(r.end,{weekday:'long',day:'numeric',month:'long'})}. The first and the last are Holy Days.`
-    :r.kind==='fot'?`Seven days, ${fmt(r.d,{weekday:'long',day:'numeric'})} to ${fmt(r.end,{weekday:'long',day:'numeric',month:'long'})}. The first is a Holy Day, and the eighth day is the Last Great Day.`
-    :r.kind==='lgd'?`The eighth day, after the seven days of the Feast · ${fmt(r.d,{weekday:'long'})}`
+    :r.kind==='fot'?`Eight days, ${fmt(r.d,{weekday:'long',day:'numeric'})} to ${fmt(r.end,{weekday:'long',day:'numeric',month:'long'})}. The first and the last are Holy Days.`
     :`${T(r.h[3],r.h[4])} · ${fmt(r.d,{weekday:'long'})}`;
   document.getElementById('cal').innerHTML=rows.map(r=>{const eve=add(r.d,-1),isNext=next&&r.ids.includes(next[0]),past=r.end<today;
     return `<div class="day${isNext?' next':''}${past?' past':''}${r.feast?' feast':''}${r.holy?' span':''}"><div class="d">${span(r)}</div>
-    <div><h3>${T(r.name,r.zh)}${isNext?`<span class="tag">${T('Next','下一個')}</span>`:''}</h3><p>${desc(r)}</p>${r.kind==='ub'?hdService(r.ids[0],' on the first day')+hdService(r.ids[1],' on the last day'):hdService(r.ids[0])}</div>
+    <div><h3>${T(r.name,r.zh)}${isNext?`<span class="tag">${T('Next','下一個')}</span>`:''}</h3><p>${desc(r)}</p>${r.kind==='ub'?hdService(r.ids[0],' on the first day')+hdService(r.ids[1],' on the last day'):r.kind==='fot'?hdService(r.ids[0],' on the first day')+hdService(r.ids[1],' on the Last Great Day'):hdService(r.ids[0])}</div>
     <div class="t"><span class="tt">${T('Begins at sunset','日落開始')}<br><b>${fmt(eve,{weekday:'short',day:'numeric',month:'short'})} · ${hm(sunset(eve))}</b></span><span class="tt">${T('Ends at sunset','日落結束')}<br><b>${fmt(r.end,{weekday:'short',day:'numeric',month:'short'})} · ${hm(sunset(r.end))}</b></span></div>${strip(r)}</div>`}).join('');
 }
 document.getElementById('years').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b){yr=+b.dataset.y;drawCal()}});
