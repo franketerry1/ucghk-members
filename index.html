@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-23 04:07 Alaska time -->
+<!-- build 2026-12-23 04:48 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -605,6 +605,26 @@ section.feast-info{padding-bottom:0}
 .camps a em{font-style:normal;margin-top:6px;font-size:16px;font-weight:700;color:var(--link)}
 .camps-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:28px;padding:20px 24px;border-radius:16px;background:var(--navy-soft);border:1px solid var(--line)}
 .camps-note p{margin:0;font-size:18px;color:var(--ink);max-width:40em}
+/* giving: two cards, FPS and bank transfer. Each shows "will be here soon" until its details are filled in at the top of the code. */
+.give-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:760px){.give-grid{grid-template-columns:1fr}}
+.give-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 26px 24px}
+.give-card h2{margin:0 0 6px}
+.give-lede{margin:0 0 18px;font-size:17px;color:var(--ink2)}
+.give-soon{padding:18px 20px;border-radius:14px;background:var(--navy-soft);color:var(--ink);font-size:17px;line-height:1.5}
+.fps-qr{display:block;width:min(100%,260px);height:auto;padding:10px;border-radius:14px;background:#fff;border:1px solid #D7DCE5;margin:0 0 16px}   /* the code stays black on white, as a scanner expects */
+.give-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.give-row:first-child{border-top:0;padding-top:0}
+.give-row>div{flex:1 1 200px;min-width:0}
+.give-row span{display:block;font-size:16px;color:var(--ink2)}
+.give-row b{display:block;font-size:20px;line-height:1.3;overflow-wrap:anywhere;color:var(--ink)}
+.give-row b.fps-id{font-size:clamp(26px,4vw,34px);letter-spacing:.04em}
+.copy-b{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);font:inherit;font-weight:700;cursor:pointer}
+.copy-b:hover{background:#FFF8E8;border-color:var(--gold)}
+.copy-b.done{background:var(--navy);color:#fff}
+.give-steps{margin:18px 0 0;padding-left:22px;font-size:17px;line-height:1.55}
+.give-steps li{margin-bottom:6px}
+.give-note{margin:18px 0 0;font-size:17px;color:var(--ink)}
 @media(max-width:1100px){.roll{grid-auto-columns:calc((100% - 32px)/3)}}
 @media(max-width:800px){.roll{grid-auto-columns:calc((100% - 16px)/2)}}
 @media(max-width:520px){.roll{grid-auto-columns:80%}}
@@ -830,6 +850,7 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
       <a href="#sermons"><span class="en">Sermons</span></a>
       <a href="#booklets"><span class="en">Booklets</span></a>
       <a href="#camps"><span class="en">Summer camps</span></a>
+      <a href="#giving"><span class="en">Giving</span></a>
     </nav>
   </div>
 </div></header>
@@ -1053,6 +1074,36 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
       <a class="btn navy" href="https://www.ucg.org/members/uyc" target="_blank" rel="noopener">All the camps on ucg.org</a>
     </div>
     <p class="note" style="margin-top:14px">Checked against ucg.org in December 2026. Dates change every year.</p>
+  </div></section>
+</div>
+
+<!-- GIVING -->
+<div class="view" id="v-giving">
+  <div class="band head"><div class="w">
+    <div><h1>Giving</h1>
+    <p>Tithes and offerings go straight to the church's bank account. Choose the way that suits you. This site never handles money.</p></div>
+  </div></div>
+  <section class="s"><div class="w">
+    <div class="give-grid">
+      <div class="give-card" id="give-fps">
+        <h2>Give by FPS</h2>
+        <p class="give-lede">Scan the code in your banking app, PayMe, AlipayHK or WeChat Pay HK, or type the FPS ID.</p>
+        <div class="fps-box" id="fps-box"></div>
+        <ol class="give-steps">
+          <li>Open your banking app and choose <b>FPS</b>, then <b>Scan</b> or <b>Pay by FPS ID</b>.</li>
+          <li>Scan the code, or enter the FPS ID.</li>
+          <li>Enter the amount.</li>
+          <li>In the remark, write <b>Tithe</b>, <b>Offering</b>, <b>Holy Day offering</b> or <b>Feast</b>.</li>
+          <li>Confirm. The gift arrives at once.</li>
+        </ol>
+      </div>
+      <div class="give-card" id="give-bank">
+        <h2>Give by bank transfer</h2>
+        <p class="give-lede">For a transfer from your bank, a monthly standing order, or a wire from outside Hong Kong.</p>
+        <div class="bank-box" id="bank-box"></div>
+        <p class="give-note">Write <b>Tithe</b>, <b>Offering</b>, <b>Holy Day offering</b> or <b>Feast</b> in the transfer remark, so the treasurer knows what the gift is for.</p>
+      </div>
+    </div>
   </div></section>
 </div>
 
@@ -1335,6 +1386,17 @@ const root=document.documentElement;
 /* ---------- settings to fill in before launch ---------- */
 const SERVICE={time:'11:00 am',minutes:120,place:'Urban Room, Shop 20A, G/F, Yick Cheong Building, 1046 King’s Road, Quarry Bay',speaker:'',
   map:'https://www.google.com/maps/search/?api=1&query=Yick+Cheong+Building%2C+1046+King%27s+Road%2C+Quarry+Bay%2C+Hong+Kong',online:'https://teams.live.com/meet/9363051319605?p=NRyJqqzjdDJ0q73XQd'};  // the congregation's Microsoft Teams meeting for Sabbath services
+// Giving: the church's FPS and bank details, shown on the Giving page. Fill them in when the bank sends them.
+// Leave a value empty ('') and the page says it will be here soon. The QR code picture goes in the img folder under the name given here.
+const GIVING={
+  fpsId:'',                 // the church's FPS ID from the bank, for example '1234567'. Shown in large print with a Copy button
+  fpsQr:'img/fps-qr.png',   // the FPS QR code picture from the bank, saved in the img folder with this name. Not shown until the file is there
+  bankName:'',              // for example 'HSBC'
+  accountName:'',           // the name on the account, exactly as the bank shows it
+  accountNumber:'',         // for example '123-456789-001'
+  swift:'',                 // the bank's SWIFT code, for a wire from outside Hong Kong, for example 'HSBCHKHHHKH'
+  bankAddress:''            // the bank's address, for a wire from outside Hong Kong
+};
 // The Feast of Tabernacles, shown under "Feast information" on the Festival Registration page.
 // Leave a value empty ('') and the page says it is to be announced. Service times can also come from the weekly updates sheet:
 // a Service row dated that day, with its Time column filled in, wins over the times written here.
@@ -2122,8 +2184,25 @@ const CAMPS=[['Philippines','Davao City, held in early June in 2026',UYC+'/inter
   ['South America','Lima, Peru, with campers from across Latin America','https://www.ucg.org/members/united-news/united-news-march-april-2026/united-youth-camps']];
 el('camps').innerHTML=CAMPS.map(c=>`<a href="${c[2]}" target="_blank" rel="noopener"><b>${esc(c[0])}</b><span>${esc(c[1])}</span><em>See it on ucg.org →</em></a>`).join('');
 
+/* ---------- giving ---------- */
+// A Copy button next to each detail: the detail goes to the clipboard and the button says Copied for a moment
+function copyBtn(v,what){return `<button type="button" class="copy-b" data-copy="${esc(v)}" aria-label="Copy the ${what}">Copy</button>`}
+function giveRow(label,v,cls){return v?`<div class="give-row"><div><span>${label}</span><b${cls?` class="${cls}"`:''}>${esc(v)}</b></div>${copyBtn(v,label.toLowerCase())}</div>`:''}
+function drawGiving(){const G=GIVING,f=el('fps-box'),b=el('bank-box');
+  f.innerHTML=(G.fpsQr?`<img class="fps-qr" id="fps-qr" src="${esc(G.fpsQr)}" alt="The church's FPS QR code" hidden>`:'')
+    +(G.fpsId?giveRow('FPS ID',G.fpsId,'fps-id'):'')
+    +`<p class="give-soon" id="fps-soon">${G.fpsId?'The QR code will be here once the bank issues it. Until then, use the FPS ID.':'The FPS QR code and FPS ID will be here once the bank issues them.'}</p>`;
+  const img=el('fps-qr');if(img){img.addEventListener('load',()=>{img.hidden=false;const s=el('fps-soon');if(s)s.hidden=true});img.addEventListener('error',()=>{img.remove()})}   // the picture shows only once the file is there
+  const rows=giveRow('Bank',G.bankName)+giveRow('Account name',G.accountName)+giveRow('Account number',G.accountNumber)+giveRow('SWIFT code',G.swift)+giveRow('Bank address',G.bankAddress);
+  b.innerHTML=rows||'<p class="give-soon">The bank details will be here soon.</p>';
+}
+drawGiving();
+document.getElementById('v-giving').addEventListener('click',async e=>{const x=e.target.closest('.copy-b');if(!x)return;
+  try{await navigator.clipboard.writeText(x.dataset.copy)}catch(err){const r=document.createRange();r.selectNodeContents(x.previousElementSibling.querySelector('b'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);return}   // no clipboard: the detail is selected for copying by hand
+  x.textContent='Copied';x.classList.add('done');setTimeout(()=>{x.textContent='Copy';x.classList.remove('done')},2000)});
+
 /* ---------- routing ---------- */
-const views=['home','sermons','studies','course','booklets','feast','calendar','contact','camps'];
+const views=['home','sermons','studies','course','booklets','feast','calendar','contact','camps','giving'];
 function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'home';
   views.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
   document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v){a.setAttribute('aria-current','page');document.getElementById('menu-cur').innerHTML=T('Menu','選單')+'<span class="cur"> · '+a.innerHTML+'</span>'}else a.removeAttribute('aria-current')});
