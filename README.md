@@ -61,3 +61,8 @@ messages and the pastor's list show as a design preview and nothing is saved.
 
 The pastor's word and the members' word for the storage are set as encrypted secrets in the Cloudflare dashboard,
 never in this repository.
+
+**Giving:** the Giving page shows the church's FPS and bank details from `GIVING`, just under `SERVICE` in the main
+script. Fill in `fpsId`, `bankName`, `accountName`, `accountNumber` and, for wires from abroad, `swift` and
+`bankAddress`. Save the FPS QR code picture from the bank as `img/fps-qr.png`. Until a value is filled in, the page
+says it will be here soon, and the QR code shows only once the file is there.
