@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-23 04:54 Alaska time -->
+<!-- build 2026-12-23 05:08 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -486,7 +486,15 @@ section.feast-info{padding-bottom:0}
 .day.past{opacity:.55}
 .day p.sv{margin-top:7px;color:var(--ink);font-size:16px}.day p.sv b{color:var(--navy);font-weight:700;margin-right:6px}
 .day.feast .d{background:var(--navy);color:#fff}.day.feast .d span{color:#D4DDEB}
-@media(max-width:640px){.day{grid-template-columns:72px minmax(0,1fr);gap:14px}.day .t{grid-column:2;justify-content:flex-start}.day .d b{font-size:24px}}
+/* the strip of day boxes under a seven-day festival: the Holy Days in gold, the eighth day of the Feast set a little apart */
+.day .dstrip{grid-column:2/-1;display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:2px}
+.day .dstrip .db{display:grid;place-items:center;min-width:36px;height:36px;padding:0 4px;border-radius:9px;border:2px solid #C1CDE1;background:var(--card);color:var(--ink);font-weight:700;font-size:16px}
+.day .dstrip .db.holy{background:var(--gold);border-color:var(--gold);color:#1B1606}
+.day .dstrip .gap{width:8px}
+.day .dstrip .dcap{flex-basis:100%;margin-top:4px;font-size:16px;color:var(--ink2)}
+.day.span .d b{font-size:24px;letter-spacing:-.02em}
+@media(max-width:640px){.day{grid-template-columns:72px minmax(0,1fr);gap:14px}.day .t{grid-column:2;justify-content:flex-start}.day .d b{font-size:24px}.day .dstrip{grid-column:1/-1}.day.span .d b{font-size:20px}}
+@media(max-width:330px){.day{grid-template-columns:1fr;gap:10px}.day .d{width:88px}.day .t,.day .dstrip{grid-column:1}}   /* a small phone at the largest text size: the date box sits above the words, so no word is squeezed */
 .tag{display:inline-block;font-size:16px;font-weight:600;background:var(--gold);color:#1B1606;border-radius:99px;padding:2px 9px;margin-left:8px;vertical-align:middle}
 .feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--navy-soft);border-radius:22px;padding:30px}
 @media(max-width:860px){.feature{grid-template-columns:1fr}}
@@ -1985,16 +1993,34 @@ document.getElementById('again').addEventListener('click',()=>{clearForm();el('r
 /* ---------- calendar ---------- */
 // A Holy Day's service: a Service row for that date in the weekly updates sheet gives its time (Time column) and place (Details column; the usual hall when left empty).
 // Until a row is there, the day shows no service line.
-const hdService=date=>{const v=SVC[date];
-  return v&&(v.time||v.place)?`<p class="sv"><b>Service</b> ${esc([v.time,v.place||SERVICE.place].filter(Boolean).join(' · '))}</p>`:''};
+const hdService=(date,when='')=>{const v=SVC[date];
+  return v&&(v.time||v.place)?`<p class="sv"><b>Service${when}</b> ${esc([v.time,v.place||SERVICE.place].filter(Boolean).join(' · '))}</p>`:''};
 let yr=today.getUTCFullYear()>=2028?2028:2027;
 function drawCal(){
   document.getElementById('years').innerHTML=Object.keys(HD).map(y=>`<button class="chip" type="button" data-y="${y}" aria-pressed="${+y===yr}" style="background:${+y===yr?'var(--gold)':'transparent'};color:${+y===yr?'#1B1606':'#fff'};border-color:rgba(255,255,255,.4)">${y}</button>`).join('');
   const next=[...HD[2027],...HD[2028]].find(h=>D(h[0])>=today);
-  document.getElementById('cal').innerHTML=HD[yr].map(h=>{const d=D(h[0]),eve=add(d,-1),end=add(d,h[1]==='Feast of Tabernacles'?6:0),isNext=next&&next[0]===h[0],past=d<today;   // a day ends at sunset on its date; the Feast runs seven days, so it ends on the seventh
-    return `<div class="day${isNext?' next':''}${past?' past':''}${h[5]?' feast':''}"><div class="d"><b>${d.getUTCDate()}</b><span>${fmt(d,{month:'short'})}</span></div>
-    <div><h3>${T(h[1],h[2])}${isNext?`<span class="tag">${T('Next','下一個')}</span>`:''}</h3><p>${T(h[3],h[4])} · ${fmt(d,{weekday:'long'})}</p>${hdService(h[0])}</div>
-    <div class="t"><span class="tt">${T('Begins at sunset','日落開始')}<br><b>${fmt(eve,{weekday:'short',day:'numeric',month:'short'})} · ${hm(sunset(eve))}</b></span><span class="tt">${T('Ends at sunset','日落結束')}<br><b>${fmt(end,{weekday:'short',day:'numeric',month:'short'})} · ${hm(sunset(end))}</b></span></div></div>`}).join('');
+  // The seven Days of Unleavened Bread are one row, with the first and the last as Holy Days. The Feast of Tabernacles shows its seven days
+  // and the eighth day, the Last Great Day, which keeps its own row. Each festival's days are drawn as a strip of boxes, the Holy Days in gold.
+  const L=HD[yr],rows=[];
+  for(const h of L){const d=D(h[0]);
+    if(h[1]==='Last Day of Unleavened Bread')continue;
+    if(h[1]==='First Day of Unleavened Bread'){const last=L.find(x=>x[1]==='Last Day of Unleavened Bread');
+      rows.push({h,name:'Days of Unleavened Bread',zh:'除酵節',d,end:D(last[0]),holy:[0,6],ids:[h[0],last[0]],kind:'ub'});continue}
+    if(h[1]==='Feast of Tabernacles'){rows.push({h,name:h[1],zh:h[2],d,end:add(d,6),holy:[0],eighth:add(d,7),ids:[h[0]],kind:'fot',feast:1});continue}
+    rows.push({h,name:h[1],zh:h[2],d,end:d,ids:[h[0]],kind:h[1]==='Last Great Day'?'lgd':'',feast:h[5]})}
+  const span=r=>r.end>r.d?(r.d.getUTCMonth()===r.end.getUTCMonth()?`<b>${r.d.getUTCDate()}–${r.end.getUTCDate()}</b><span>${fmt(r.d,{month:'short'})}</span>`:`<b>${r.d.getUTCDate()}</b><span>${fmt(r.d,{month:'short'})}</span>`):`<b>${r.d.getUTCDate()}</b><span>${fmt(r.d,{month:'short'})}</span>`;
+  const strip=r=>r.holy?`<div class="dstrip" role="img" aria-label="${r.kind==='ub'?'Seven days; the first and the last are Holy Days':'Seven days; the first is a Holy Day, and the eighth day is the Last Great Day'}">`
+      +[0,1,2,3,4,5,6].map(k=>`<span class="db${r.holy.includes(k)?' holy':''}">${add(r.d,k).getUTCDate()}</span>`).join('')
+      +(r.eighth?`<span class="gap"></span><span class="db holy">${r.eighth.getUTCDate()}</span>`:'')
+      +`<small class="dcap">${r.kind==='ub'?'Gold boxes are Holy Days.':`Gold boxes are Holy Days. The eighth day, ${fmt(r.eighth,{day:'numeric',month:'long'})}, is the Last Great Day.`}</small></div>`:'';
+  const desc=r=>r.kind==='ub'?`Seven days, ${fmt(r.d,{weekday:'long',day:'numeric'})} to ${fmt(r.end,{weekday:'long',day:'numeric',month:'long'})}. The first and the last are Holy Days.`
+    :r.kind==='fot'?`Seven days, ${fmt(r.d,{weekday:'long',day:'numeric'})} to ${fmt(r.end,{weekday:'long',day:'numeric',month:'long'})}. The first is a Holy Day, and the eighth day is the Last Great Day.`
+    :r.kind==='lgd'?`The eighth day, after the seven days of the Feast · ${fmt(r.d,{weekday:'long'})}`
+    :`${T(r.h[3],r.h[4])} · ${fmt(r.d,{weekday:'long'})}`;
+  document.getElementById('cal').innerHTML=rows.map(r=>{const eve=add(r.d,-1),isNext=next&&r.ids.includes(next[0]),past=r.end<today;
+    return `<div class="day${isNext?' next':''}${past?' past':''}${r.feast?' feast':''}${r.holy?' span':''}"><div class="d">${span(r)}</div>
+    <div><h3>${T(r.name,r.zh)}${isNext?`<span class="tag">${T('Next','下一個')}</span>`:''}</h3><p>${desc(r)}</p>${r.kind==='ub'?hdService(r.ids[0],' on the first day')+hdService(r.ids[1],' on the last day'):hdService(r.ids[0])}</div>
+    <div class="t"><span class="tt">${T('Begins at sunset','日落開始')}<br><b>${fmt(eve,{weekday:'short',day:'numeric',month:'short'})} · ${hm(sunset(eve))}</b></span><span class="tt">${T('Ends at sunset','日落結束')}<br><b>${fmt(r.end,{weekday:'short',day:'numeric',month:'short'})} · ${hm(sunset(r.end))}</b></span></div>${strip(r)}</div>`}).join('');
 }
 document.getElementById('years').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b){yr=+b.dataset.y;drawCal()}});
 document.getElementById('copy-cal').addEventListener('click',async()=>{
