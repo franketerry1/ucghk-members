@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-23 05:46 Alaska time -->
+<!-- build 2026-12-23 05:54 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -477,12 +477,12 @@ section.feast-info{padding-bottom:0}
 /* calendar */
 .years{display:flex;gap:6px}
 .cal{display:grid;gap:12px}
-.day{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,auto);gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+.day{display:grid;grid-template-columns:96px minmax(0,1fr) 210px;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
 .day .d{text-align:center;border-radius:12px;background:var(--navy-soft);padding:8px 0}
 .day .d b{display:block;font-size:30px;line-height:1}.day .d span{font-size:16px;color:var(--ink2);font-weight:600}
 .day h3{margin:0 0 2px}.day p{margin:0;color:var(--ink2);font-size:16px}
-.day .t{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:flex-end;font-size:16px;color:var(--ink2)}.day .t b{color:var(--ink);font-size:16px}.day .t .tt{display:block}   /* when the day begins and when it ends, side by side on a computer and one under the other on a phone */
-.day.next{border:2px solid var(--gold)}.day.next .d{background:var(--gold);color:#1B1606}.day.next .d span{color:#1B1606}
+.day .t{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:flex-start;font-size:16px;color:var(--ink2)}.day .t b{color:var(--ink);font-size:16px}.day .t .tt{display:block}   /* when the day begins and when it ends, side by side on a computer and one under the other on a phone */
+.day.next{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.day.next .d{background:var(--gold);color:#1B1606}.day.next .d span{color:#1B1606}
 .day.past{opacity:.55}
 .day p.sv{margin-top:7px;color:var(--ink);font-size:16px}.day p.sv b{color:var(--navy);font-weight:700;margin-right:6px}
 .day.feast .d{background:var(--navy);color:#fff}.day.feast .d span{color:#D4DDEB}
