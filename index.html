@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-23 06:59 Alaska time -->
+<!-- build 2026-12-23 07:42 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -492,6 +492,9 @@ section.feast-info{padding-bottom:0}
 .day .dstrip .dgrp{display:inline-grid;gap:6px;justify-items:start}
 .day .dstrip .dboxes{display:flex;flex-wrap:wrap;gap:5px}
 .day .dstrip .dgrp>small{display:block;padding-top:5px;border-top:2px solid #C1CDE1;font-size:16px;font-weight:600;color:var(--ink);justify-self:stretch}   /* a line under the boxes, then the group's name */
+.day .dstrip .dfeast{display:flex;flex-wrap:wrap;row-gap:6px;align-items:flex-start}   /* the Feast: both groups, then one navy line across them both with the name of the whole */
+.day .dstrip .dfeast>.dgrp:not(:last-of-type){margin-right:18px}   /* the space between the groups is a margin, not a gap, so the line below is exactly as wide as the groups */
+.day .dstrip .dall{flex:0 0 0;width:0;min-width:100%;padding-top:6px;border-top:3px solid var(--navy);font-size:16px;font-weight:700;color:var(--navy)}   /* width 0 then min-width 100%: the label adds nothing to the group's natural width, so the line is exactly as wide as the boxes above it */
 .day .dstrip .db.wide{display:grid;justify-items:center;min-width:0;height:auto;padding:7px 14px;font-weight:600;line-height:1.25}
 .day .dstrip .db.wide b{font-size:18px;font-weight:700}
 .day .dstrip .join{width:18px;height:2px;background:#C1CDE1;align-self:center}   /* the short line joining sunset to the Passover service */
@@ -2019,9 +2022,12 @@ function drawCal(){
   const span=r=>r.end>r.d?(r.d.getUTCMonth()===r.end.getUTCMonth()?`<b>${r.d.getUTCDate()}–${r.end.getUTCDate()}</b><span>${fmt(r.d,{month:'short'})}</span>`:`<b>${r.d.getUTCDate()}</b><span>${fmt(r.d,{month:'short'})}</span>`):`<b>${r.d.getUTCDate()}</b><span>${fmt(r.d,{month:'short'})}</span>`;
   const box=(r,k)=>`<span class="db${r.holy.includes(k)?' holy':''}">${add(r.d,k).getUTCDate()}</span>`;
   const strip=r=>r.kind==='ub'?`<div class="dstrip" role="img" aria-label="Seven days; the first and the last are Holy Days">${[0,1,2,3,4,5,6].map(k=>box(r,k)).join('')}<small class="dcap">Gold boxes are Holy Days.</small></div>`
-    :r.kind==='fot'?`<div class="dstrip groups" role="img" aria-label="Eight days; the first seven are the Feast of Tabernacles, the eighth is the Last Great Day, and the first and the last are Holy Days">
+    // the two groups sit on one line that spans all eight boxes: seven days and the eighth day, one feast
+    :r.kind==='fot'?`<div class="dstrip groups" role="img" aria-label="One feast of eight days; the first seven are the Feast of Tabernacles, the eighth is the Last Great Day, and the first and the last are Holy Days">
+      <span class="dfeast">
       <span class="dgrp"><span class="dboxes">${[0,1,2,3,4,5,6].map(k=>box(r,k)).join('')}</span><small>Feast of Tabernacles · seven days</small></span>
       <span class="dgrp"><span class="dboxes">${box(r,7)}</span><small>Last Great Day · the eighth day</small></span>
+      <small class="dall">One feast · eight days</small></span>
       <small class="dcap">Gold boxes are Holy Days.</small></div>`
     // Passover: the service is observed just after sunset, on the evening that begins the day
     :r.kind==='pass'?(()=>{const eve=add(r.d,-1),ss=hm(sunset(eve)),svc=(SVC[r.ids[0]]&&SVC[r.ids[0]].time)||'7:00 pm';
