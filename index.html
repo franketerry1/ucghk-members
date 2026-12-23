@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-23 08:04 Alaska time -->
+<!-- build 2026-12-23 08:08 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -2020,7 +2020,7 @@ function drawCal(){
     if(h[1]==='First Day of Unleavened Bread'){const last=L.find(x=>x[1]==='Last Day of Unleavened Bread');
       rows.push({h,name:'Days of Unleavened Bread',zh:'除酵節',d,end:D(last[0]),holy:[0,6],ids:[h[0],last[0]],kind:'ub'});continue}
     if(h[1]==='Feast of Tabernacles'){const lgd=L.find(x=>x[1]==='Last Great Day');
-      rows.push({h,name:'The Feast of the Lord, Lev. 23:39',zh:'耶和華的節期，利未記 23:39',sub:'Feast of Tabernacles and Last Great Day',d,end:D(lgd[0]),holy:[0,7],ids:[h[0],lgd[0]],kind:'fot',feast:1});continue}
+      rows.push({h,name:'Feast of Tabernacles and Last Great Day',zh:'住棚節與最後大日',d,end:D(lgd[0]),holy:[0,7],ids:[h[0],lgd[0]],kind:'fot',feast:1});continue}
     rows.push({h,name:h[1],zh:h[2],d,end:d,ids:[h[0]],kind:h[1]==='Passover'?'pass':'',feast:h[5]})}
   const span=r=>r.end>r.d?(r.d.getUTCMonth()===r.end.getUTCMonth()?`<b>${r.d.getUTCDate()}–${r.end.getUTCDate()}</b><span>${fmt(r.d,{month:'short'})}</span>`:`<b>${r.d.getUTCDate()}</b><span>${fmt(r.d,{month:'short'})}</span>`):`<b>${r.d.getUTCDate()}</b><span>${fmt(r.d,{month:'short'})}</span>`;
   const box=(r,k)=>`<span class="db${r.holy.includes(k)?' holy':''}">${add(r.d,k).getUTCDate()}</span>`;
