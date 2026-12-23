@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-23 08:20 Alaska time -->
+<!-- build 2026-12-23 09:18 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -849,7 +849,7 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
     <input id="gate-word" name="passphrase" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" aria-describedby="gate-err">
     <p class="gate-err" id="gate-err" role="alert" hidden></p>
     <button class="btn" type="submit" id="gate-go">Open the site</button>
-    <p class="gate-help">Don't have the word? Ask the pastor or another member at services.</p>
+    <p class="gate-help">Don't have the word? <a href="mailto:contact.ucghk@gmail.com">Ask the pastor</a> or another member at services.</p>
     <p class="gate-help">Looking for the public website? <a href="https://ucg.org.hk/">Go to ucg.org.hk</a></p>
     <p class="gate-help">For children and teens: <a href="https://franketerry1.github.io/ucghk-youth/">Go to the youth site</a></p>   <!-- the youth site's test address; change it when that site gets its own web address -->
   </form>
@@ -1452,7 +1452,7 @@ const REG_ENDPOINT='';  // the address of the site's storage on Cloudflare: '/ap
 const PASTOR_PREVIEW_KEY='k1ps08di';
 // The pastor's contact details shown to members. name and phone are the ones on the public site's visit page.
 // whatsapp: the number with its country code, such as +852 9123 4567. email is optional and would be shown to members.
-const PASTOR={name:'Terry Franke',phone:'+1 907-262-0919',phoneNote:'A United States number',whatsapp:'+1 907-262-0919',email:'',
+const PASTOR={name:'Terry Franke',phone:'+1 907-262-0919',phoneNote:'A United States number',whatsapp:'+1 907-262-0919',email:'contact.ucghk@gmail.com',
   wechat:''};   // wechat: the pastor's WeChat ID, for members in mainland China, where WhatsApp is blocked. Empty: the WeChat button and card say the ID is still to be added.
 const WHATSAPP_GROUP='';  // optional: the invite link to the congregation's WhatsApp group (https://chat.whatsapp.com/…)
 const CAL_URL='';  // at launch: the public web address of holy-days.ics, such as https://members.example.org/holy-days.ics. Then an iPhone subscribes in one tap and next year's dates arrive by themselves. Empty: the buttons hand over the calendar file itself.
