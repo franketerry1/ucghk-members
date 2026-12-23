@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-23 05:14 Alaska time -->
+<!-- build 2026-12-23 05:20 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -2027,7 +2027,7 @@ function drawCal(){
   document.getElementById('cal').innerHTML=rows.map(r=>{const eve=add(r.d,-1),isNext=next&&r.ids.includes(next[0]),past=r.end<today;
     return `<div class="day${isNext?' next':''}${past?' past':''}${r.feast?' feast':''}${r.holy?' span':''}"><div class="d">${span(r)}</div>
     <div><h3>${T(r.name,r.zh)}${isNext?`<span class="tag">${T('Next','下一個')}</span>`:''}</h3><p>${desc(r)}</p>${r.kind==='ub'?hdService(r.ids[0],' on the first day')+hdService(r.ids[1],' on the last day'):r.kind==='fot'?hdService(r.ids[0],' on the first day')+hdService(r.ids[1],' on the Last Great Day'):hdService(r.ids[0])}</div>
-    <div class="t"><span class="tt">${T('Begins at sunset','日落開始')}<br><b>${fmt(eve,{weekday:'short',day:'numeric',month:'short'})} · ${hm(sunset(eve))}</b></span><span class="tt">${T('Ends at sunset','日落結束')}<br><b>${fmt(r.end,{weekday:'short',day:'numeric',month:'short'})} · ${hm(sunset(r.end))}</b></span></div>${strip(r)}</div>`}).join('');
+    <div class="t"><span class="tt">${T('Begins at sunset','日落開始')}<br><b>${fmt(eve,{weekday:'short',day:'numeric',month:'short'})} · ${hm(sunset(eve))}</b></span></div>${strip(r)}</div>`}).join('');
 }
 document.getElementById('years').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b){yr=+b.dataset.y;drawCal()}});
 document.getElementById('copy-cal').addEventListener('click',async()=>{
