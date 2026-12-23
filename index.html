@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-23 08:19 Alaska time -->
+<!-- build 2026-12-23 08:20 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -2029,12 +2029,16 @@ function drawCal(){
       rows.push({h,name:'Feast of Tabernacles',zh:'住棚節',d,end:D(lgd[0]),holy:[0,7],ids:[h[0],lgd[0]],kind:'fot',feast:1});continue}
     rows.push({h,name:h[1],zh:h[2],d,end:d,ids:[h[0]],kind:h[1]==='Passover'?'pass':'',feast:h[5]})}
   const span=r=>r.end>r.d?(r.d.getUTCMonth()===r.end.getUTCMonth()?`<b>${r.d.getUTCDate()}–${r.end.getUTCDate()}</b><span>${fmt(r.d,{month:'short'})}</span>`:`<b>${r.d.getUTCDate()}</b><span>${fmt(r.d,{month:'short'})}</span>`):`<b>${r.d.getUTCDate()}</b><span>${fmt(r.d,{month:'short'})}</span>`;
-  const box=(r,k)=>`<span class="db${r.holy.includes(k)?' holy':''}">${add(r.d,k).getUTCDate()}</span>`;
+  // a box is gold on a Holy Day and on the weekly Sabbath (a Saturday inside the days)
+  const gold=(r,k)=>r.holy.includes(k)||add(r.d,k).getUTCDay()===6;
+  const box=(r,k)=>`<span class="db${gold(r,k)?' holy':''}">${add(r.d,k).getUTCDate()}</span>`;
   // a numbered box: the date over "Day 1" … "Day 8", for the Feast, where the count says it is one feast of eight days
-  const nbox=(r,k)=>`<span class="db num${r.holy.includes(k)?' holy':''}"><b>${add(r.d,k).getUTCDate()}</b><small>Day ${k+1}</small></span>`;
-  const strip=r=>r.kind==='ub'?`<div class="dstrip" role="img" aria-label="Seven days; the first and the last are Holy Days">${[0,1,2,3,4,5,6].map(k=>box(r,k)).join('')}<small class="dcap"><i class="sw"></i>are Holy Days.</small></div>`
+  const nbox=(r,k)=>`<span class="db num${gold(r,k)?' holy':''}"><b>${add(r.d,k).getUTCDate()}</b><small>Day ${k+1}</small></span>`;
+  // the key under the boxes: "are Holy Days", and "and the weekly Sabbath" when a Saturday falls on a day that is not a Holy Day
+  const key=(r,n)=>`<i class="sw"></i>are Holy Days${[...Array(n).keys()].some(k=>!r.holy.includes(k)&&add(r.d,k).getUTCDay()===6)?' and the weekly Sabbath':''}.`;
+  const strip=r=>r.kind==='ub'?`<div class="dstrip" role="img" aria-label="Seven days; the first and the last are Holy Days">${[0,1,2,3,4,5,6].map(k=>box(r,k)).join('')}<small class="dcap">${key(r,7)}</small></div>`
     // the Feast: eight boxes in one row, each with its date and its day number, one feast of eight days
-    :r.kind==='fot'?`<div class="dstrip eight" role="img" aria-label="One feast of eight days; days 1 to 7 are the Feast of Tabernacles, day 8 is the Last Great Day, and the first and the last are Holy Days">${[0,1,2,3,4,5,6,7].map(k=>nbox(r,k)).join('')}<small class="dcap c7"><b>Days 1 to 7</b> are the Feast of Tabernacles.</small><small class="dcap c8"><b>Day 8</b> is the Last Great Day.</small><small class="dcap gold"><i class="sw"></i>are Holy Days.</small></div>`
+    :r.kind==='fot'?`<div class="dstrip eight" role="img" aria-label="One feast of eight days; days 1 to 7 are the Feast of Tabernacles, day 8 is the Last Great Day, and the first and the last are Holy Days">${[0,1,2,3,4,5,6,7].map(k=>nbox(r,k)).join('')}<small class="dcap c7"><b>Days 1 to 7</b> are the Feast of Tabernacles.</small><small class="dcap c8"><b>Day 8</b> is the Last Great Day.</small><small class="dcap gold">${key(r,8)}</small></div>`
     // Passover: the service is observed just after sunset, on the evening that begins the day
     :r.kind==='pass'?(()=>{const eve=add(r.d,-1),ss=hm(sunset(eve)),svc=(SVC[r.ids[0]]&&SVC[r.ids[0]].time)||'7:00 pm';
       return `<div class="dstrip groups" role="img" aria-label="Sunset, then the Passover service at ${svc}, on the evening that begins the day">
