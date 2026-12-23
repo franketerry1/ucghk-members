@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-22 09:59 Alaska time -->
+<!-- build 2026-12-23 04:07 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -588,6 +588,23 @@ section.feast-info{padding-bottom:0}
 .bk h2{margin:0;color:#fff}
 .bk p{margin:8px 0 0;max-width:44em;color:#D4DDEB}
 .bk .btn{flex:none}
+/* summer camps: the home card carries the campfire drawing on its left; the camps page has the drawing beside the words, then a card for each place */
+.bk.camps-home{padding:0;align-items:stretch;gap:0}
+.bk.camps-home .camps-pic{flex:0 0 300px;min-height:210px;background:#123B4A url(img/campfire.svg) center/cover no-repeat}
+.bk.camps-home .camps-body{flex:1 1 320px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 44px;padding:30px 32px 30px 36px}
+@media(max-width:700px){.bk.camps-home .camps-pic{flex-basis:100%;min-height:190px}}
+.camps-intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 40px;align-items:center;margin-bottom:32px}
+.camps-intro p{margin:0 0 14px;font-size:18px;color:var(--ink)}
+.camps-intro img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 12px 30px rgba(14,23,38,.18)}
+@media(max-width:760px){.camps-intro{grid-template-columns:1fr}}
+.camps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:14px;margin-top:14px}
+.camps a{display:grid;align-content:start;gap:4px;padding:18px 20px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.camps a:hover{border-color:var(--navy)}
+.camps a b{font-size:20px;line-height:1.25;color:var(--ink)}
+.camps a span{font-size:16px;color:var(--ink2)}
+.camps a em{font-style:normal;margin-top:6px;font-size:16px;font-weight:700;color:var(--link)}
+.camps-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:28px;padding:20px 24px;border-radius:16px;background:var(--navy-soft);border:1px solid var(--line)}
+.camps-note p{margin:0;font-size:18px;color:var(--ink);max-width:40em}
 @media(max-width:1100px){.roll{grid-auto-columns:calc((100% - 32px)/3)}}
 @media(max-width:800px){.roll{grid-auto-columns:calc((100% - 16px)/2)}}
 @media(max-width:520px){.roll{grid-auto-columns:80%}}
@@ -812,6 +829,7 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
       <a href="#course"><span class="en">Bible Correspondence Course</span></a>
       <a href="#sermons"><span class="en">Sermons</span></a>
       <a href="#booklets"><span class="en">Booklets</span></a>
+      <a href="#camps"><span class="en">Summer camps</span></a>
     </nav>
   </div>
 </div></header>
@@ -914,6 +932,16 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
     </div>
   </div></section>
 
+  <section class="s" id="camps-sec"><div class="w">
+    <div class="bk camps-home">
+      <div class="camps-pic" role="img" aria-label="Four friends round a campfire at night, with two tents, pine trees and a sky full of stars"></div>
+      <div class="camps-body">
+        <div><h2>Summer camps</h2><p>United Youth Camps for children and teens: a week outdoors in the Philippines, Australia, the United States and other countries. See where they are and talk to the pastor about going.</p></div>
+        <a class="btn" href="#camps">See the camps</a>
+      </div>
+    </div>
+  </div></section>
+
   <section class="s"><div class="w home-contact">
     <div class="public-link">
       <h3><span class="en">Looking for the public website?</span></h3>
@@ -1001,6 +1029,30 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
     <div id="bk-list"></div>
     <p id="bk-none" class="soon" hidden>No booklet matches that search.</p>
     <p class="memo" style="margin-top:28px">The same booklets are listed with their Chinese titles on the public site. <a data-main="booklets.html" href="#" style="color:var(--link);font-weight:600">Open the Chinese list</a></p>
+  </div></section>
+</div>
+
+<!-- CAMPS -->
+<div class="view" id="v-camps">
+  <div class="band head"><div class="w">
+    <div><h1>Summer camps</h1>
+    <p>United Youth Camps: a week outdoors for children and teens, with friends who believe what they believe. The United Church of God runs them in countries around the world.</p></div>
+  </div></div>
+  <section class="s"><div class="w">
+    <div class="camps-intro">
+      <div>
+        <p>Days are full: sports, hiking, crafts, swimming, a class on living God's way, and time to talk. What is on offer depends on the camp.</p>
+        <p>Teen camps in the United States are for ages 13 to 18, and preteen camps there take ages 5 to 12. For other countries, ask about ages first.</p>
+      </div>
+      <img src="img/campfire.svg" width="900" height="640" alt="Four friends round a campfire at night, with two tents, pine trees and a sky full of stars">
+    </div>
+    <h2>Where the camps are</h2>
+    <div class="camps" id="camps"></div>
+    <div class="camps-note">
+      <p><b>Want to go, or to send your children?</b> Talk to the pastor first. He can help with dates, cost and travel, which change every year.</p>
+      <a class="btn navy" href="https://www.ucg.org/members/uyc" target="_blank" rel="noopener">All the camps on ucg.org</a>
+    </div>
+    <p class="note" style="margin-top:14px">Checked against ucg.org in December 2026. Dates change every year.</p>
   </div></section>
 </div>
 
@@ -2058,8 +2110,20 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden){openMe
   el('menu-btn').addEventListener('click',()=>open(false));
   show()}
 
+/* ---------- summer camps ---------- */
+// United Youth Camps around the world, checked against ucg.org in December 2026. Dates change every year, so only the season is given.
+const UYC='https://www.ucg.org/members/uyc';
+const CAMPS=[['Philippines','Davao City, held in early June in 2026',UYC+'/international/philippines'],
+  ['Australia','Southern Highlands of New South Wales, every December','https://www.ucg.org/newest-updates/camp-australia-2026'],
+  ['United States','Camps in many states each summer, and a winter camp in the snow',UYC+'/teen'],
+  ['Canada','Camp Wildrose and Camp Alberta, in summer',UYC+'/international'],
+  ['United Kingdom','A summer camp for the whole family',UYC+'/international'],
+  ['Africa','Camps in Ghana, Kenya and South Africa','https://www.ucg.org/members/united-news/united-news-march-april-2026/united-youth-camps'],
+  ['South America','Lima, Peru, with campers from across Latin America','https://www.ucg.org/members/united-news/united-news-march-april-2026/united-youth-camps']];
+el('camps').innerHTML=CAMPS.map(c=>`<a href="${c[2]}" target="_blank" rel="noopener"><b>${esc(c[0])}</b><span>${esc(c[1])}</span><em>See it on ucg.org →</em></a>`).join('');
+
 /* ---------- routing ---------- */
-const views=['home','sermons','studies','course','booklets','feast','calendar','contact'];
+const views=['home','sermons','studies','course','booklets','feast','calendar','contact','camps'];
 function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'home';
   views.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
   document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v){a.setAttribute('aria-current','page');document.getElementById('menu-cur').innerHTML=T('Menu','選單')+'<span class="cur"> · '+a.innerHTML+'</span>'}else a.removeAttribute('aria-current')});
