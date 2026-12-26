@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-26 05:38 Alaska time -->
+<!-- build 2026-12-26 05:55 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -287,6 +287,7 @@ textarea{min-height:96px;resize:vertical}
 .plist h3{margin:0;color:var(--navy)}
 .plist-sum{margin:4px 0 0;font-size:16px;color:var(--ink2)}
 .plist-scroll{overflow:auto;max-height:min(64vh,540px);border:1px solid var(--line);border-radius:10px;background:#fff;overscroll-behavior:contain}
+.plist-only{margin:0;padding:14px 16px;font-size:17px;line-height:1.5;color:#0E1726}
 .plist-t{border-collapse:separate;border-spacing:0;font-size:16px;line-height:1.35;white-space:nowrap;color:var(--ink)}
 .plist-t th,.plist-t td{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
 .plist-t thead th{position:sticky;top:0;z-index:2;background:#E4EAF4;color:var(--navy2);font-size:16px;font-weight:700}
@@ -1240,7 +1241,7 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
       </fieldset>
       <fieldset data-step="5" hidden><legend><span class="en">Check and send</span></legend>
         <p class="step-check">Please check that everything is right. To change anything, press Back. When all is well, press Register for the Feast.</p>
-        <p class="note" id="reg-privacy"><b>How your details are used.</b> Only to plan the Feast: seating, meals and serving. They are stored privately for Feast planning purposes only and are deleted after the Feast.</p>
+        <p class="note" id="reg-privacy"><b>How your details are used.</b> Only to plan the Feast: seating, meals and serving. Your registration goes by email to the Festival coordinator, is used for Feast planning only, and is deleted after the Feast.</p>
       </fieldset>
       <p id="err" class="note" hidden style="color:var(--seal)"></p>
       <div class="step-nav"><button type="button" class="btn ghost" id="step-back" hidden>Back</button><button type="button" class="btn navy" id="step-next">Next: Who is coming</button><button class="btn" type="submit" id="reg-send" hidden><span class="en">Register for the Feast</span></button></div>
@@ -1451,7 +1452,7 @@ const FEAST={year:2027,
 };
 const PREVIEW_TOOLS=false;  // true shows the "Preview a day" button for reviewing the design. It is off for members.
 // The members' word (MEMBER_WORD) is set at the very top of this page, just above </head>.
-const REG_ENDPOINT='';  // the address of the site's storage on Cloudflare: '/api/store' (functions/api/store.js; the cloudflare folder has its setup steps). It saves Festival registrations and emails each one to the Feast mailbox, hands the list to the site when the pastor's word is typed on the entry screen, keeps the speaker and the announcements for each Sabbath, and keeps messages for the pastor. Empty: design preview, nothing is sent.
+const REG_ENDPOINT='';  // the address of the site's storage on Cloudflare: '/api/store' (functions/api/store.js; the cloudflare folder has its setup steps). It emails each Festival registration to the Festival coordinator (and keeps it only if that is turned on there), hands the list to the site when the pastor's word is typed on the entry screen, keeps the speaker and the announcements for each Sabbath, and keeps messages for the pastor. Empty: design preview, nothing is sent.
 // The pastor's word itself is set in the storage's settings on Cloudflare, never in this page. The line below is for the design preview only: it lets the word be tried before the storage is connected,
 // and shows sample entries. It is a scrambled form, not the word. Delete it when REG_ENDPOINT is filled in.
 const PASTOR_PREVIEW_KEY='k1ps08di';
@@ -1999,7 +2000,7 @@ Notes: ${v('r-notes')||'—'}`;
       serving:chk([['h-music','special music'],['h-usher','ushering'],['h-kids',"children's activities"],['h-sermon','sermons'],['h-sermonette','sermonettes'],['h-song','song leading'],['h-audio','sound system']]),notes:v('r-notes'),summary:txt};
     try{const j=await sendStore(Object.assign({action:'register'},data));if(!j.ok)throw j;sent=true;regId=j.id||'';emailOff=j.email==='off';toCoord=j.coordinator==='on'}
     catch(x){if(x&&x.error==='email'){showStep(1,true);markBad(el('r-email'),'Please check your email. It should look like name@example.com.');el('r-email').focus()}
-      err.textContent=x&&x.error==='email'?'Please check your email address.':x&&x.error==='word'?'This site and its storage do not agree on the members\u2019 word, so nothing was saved. Please tell the pastor.':'Your registration could not be saved. Please check your connection and try again.';err.hidden=false;return}
+      const E=x&&x.error;err.textContent=E==='email'?'Please check your email address.':E==='word'?'This site and its storage do not agree on the members\u2019 word, so nothing was sent. Please tell the pastor.':E==='setup'?'The site\u2019s email is not set up yet, so your registration could not be sent. Please tell the pastor.':E==='send'?'Your registration could not be sent just now. Please try again in a minute, or contact the Festival coordinator.':'Your registration could not be sent. Please check your connection and try again.';err.hidden=false;return}
     finally{btn.disabled=false;btn.innerHTML=label}
   }
   // the thank-you screen: the summary itself goes by email, so the screen only says that it is on its way
@@ -2405,7 +2406,7 @@ async function sendStore(payload){
 // so a reload goes back to the members' view.
 let pastorWord=null;
 function pastorSample(){   // design preview only
-  return{ok:true,sample:true,asOf:'',households:3,people:6,adults:5,children:1,
+  return{ok:true,sample:true,kept:'no',asOf:'',households:3,people:6,adults:5,children:1,
     head:['Received (Hong Kong time)','Reference','Household','Email','Phone','Language','People','Adults','Children','Who is coming','Feast site','Arriving','Leaving','Nights','Accommodation','Meals and needs','Offering to serve','Notes'],
     rows:[['2027-08-02 20:14','R0802-201455-31','Chan','chan@example.org','+852 5550 0101','English','3','2','1','','','','','','','Last Great Day dinner, dinner to honor seniors, vegetarian','special music, ushering','Arriving late on opening night.'],
       ['2027-08-05 09:02','R0805-090233-58','Wong','wong@example.org','+852 5550 0102','English','1','1','0','','','','','','','Last Great Day dinner','sound system',''],
@@ -2427,10 +2428,12 @@ function pastorTable(j){
       body+=`<tr${i?'':' class="first"'}>`+who.concat([get('Household')],rest).map((v,k)=>`<td${wrap.has(k)?' class="wrap"':''}>${esc(String(v==null?'':v))}</td>`).join('')+'</tr>'})}
   return body?`<table class="plist-t"><thead><tr>${cols.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table>`:'<p class="plist-empty">Nobody has registered yet.</p>'}
 function drawPastor(j){
-  const n=(x,one,many)=>`${x} ${x===1?one:many}`;
-  const sum=`${n(+j.households||0,'household','households')}, ${n(+j.people||0,'person','people')} (${n(+j.adults||0,'adult','adults')}, ${n(+j.children||0,'child','children')})`+(j.asOf?`. As of ${esc(j.asOf)}, Hong Kong time.`:'.')+(j.sample?' <span class="sample">Sample entries. The real list shows here once the site is connected to its storage.</span>':'');
+  const n=(x,one,many)=>`${x} ${x===1?one:many}`,only=j.kept==='no';   // only: registrations are emailed to the Festival coordinator and not kept in the storage
+  const sum=only?(j.people==null?'':`${n(+j.households||0,'household','households')}, ${n(+j.people||0,'person','people')} so far: a tally, with no names.`)+(j.sample?' <span class="sample">Sample numbers, until the site is connected to its storage.</span>':'')
+    :`${n(+j.households||0,'household','households')}, ${n(+j.people||0,'person','people')} (${n(+j.adults||0,'adult','adults')}, ${n(+j.children||0,'child','children')})`+(j.asOf?`. As of ${esc(j.asOf)}, Hong Kong time.`:'.')+(j.sample?' <span class="sample">Sample entries. The real list shows here once the site is connected to its storage.</span>':'');
   el('plist-sum').innerHTML=sum;el('plist-dlg-sum').innerHTML=sum;
-  const t=pastorTable(j);el('plist-scroll').innerHTML=t;el('plist-dlg-scroll').innerHTML=t;
+  const t=only?'<p class="plist-only">Registrations are not kept on the site. Each one is emailed to the Festival coordinator as it comes in, and that email is the only record.</p>':pastorTable(j);
+  el('plist-scroll').innerHTML=t;el('plist-dlg-scroll').innerHTML=t;el('plist-wide').hidden=only;
   el('plist-msg').hidden=true;el('plist').hidden=false;el('plist').parentNode.classList.add('pastor')}
 async function pastorLoad(word){
   const j=REG_ENDPOINT?await sendStore({action:'list',code:word}):gateKey(word)===PASTOR_PREVIEW_KEY?pastorSample():{ok:false,error:'code'};

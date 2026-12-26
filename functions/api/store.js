@@ -3,9 +3,11 @@
 // A Cloudflare Pages Function with a D1 database. The setup steps are in the README beside this folder.
 //
 // What it does
-//   1. Saves every Festival registration from the Festival Registration page, emails the person who registered a summary
-//      of their registration, and emails the registration to the Feast mailbox as it comes in (once email is set up, see the README).
-//   2. Hands the list of everyone who has registered to the site, only when the pastor's word has been typed on the entry screen.
+//   1. Takes every Festival registration from the Festival Registration page and emails it to the Festival coordinator as it
+//      comes in, with a copy to the person who registered. Nothing about the registration is kept here, apart from a tally of
+//      how many people are coming (numbers only, no names), unless KEEP_REGISTRATIONS is set to yes.
+//   2. With KEEP_REGISTRATIONS set to yes, also saves each registration and hands the list of everyone who has registered to
+//      the site, only when the pastor's word has been typed on the entry screen. Otherwise the pastor's view says they are emailed.
 //   3. Keeps "Send a message" notes from the Contact the pastor page, to be read under the pastor's word.
 //      It can also email each one to the pastor; that part is optional (see the README).
 //   4. Keeps the speaker for each Sabbath, entered under the pastor's word and shown to every member.
@@ -17,14 +19,16 @@
 //   PASTOR_WORD     the pastor's word. Left out: every request that needs it is refused.
 //   ANNOUNCE_CODE   optional. A separate entry code for announcements. The pastor's word always works for them too.
 //   FEAST           optional. The heading for the list, such as "Feast of Tabernacles 2027".
-//   EMAIL_FROM, EMAIL_ACCOUNT_ID, EMAIL_API_TOKEN   all three together: email each person who registers a summary of their registration.
-//   PASTOR_EMAIL    optional, with the three above: also email each message to the pastor.
-//   REG_EMAIL       optional, with the three above: email each registration, as it comes in, to this address, such as a Festival
-//                   mailbox. Left out: registrations go to PASTOR_EMAIL instead, when that is set.
+//   EMAIL_FROM, EMAIL_ACCOUNT_ID, EMAIL_API_TOKEN   all three together: turn email on. Registrations cannot be sent without them.
+//   REG_EMAIL       the Festival coordinator's address, where each registration is emailed as it comes in. Left out: PASTOR_EMAIL.
+//   PASTOR_EMAIL    optional, with the three above: also email each message to the pastor. Registrations go here when REG_EMAIL is left out.
+//   KEEP_REGISTRATIONS   optional. yes: registrations are also saved here and the pastor sees the list on the site.
+//                   Left out, or anything else: they are only emailed, and nothing but the tally is kept.
 // The database is connected under Settings > Bindings > D1 database, with the variable name DB. Its tables are made here on first use.
 //
 // Who can see the data
-//   The registrations and the messages: whoever types the pastor's word on the site, and the owner of the Cloudflare account. Nobody else.
+//   The registrations: nobody here, because they are not kept. With KEEP_REGISTRATIONS set to yes: whoever types the pastor's word
+//   on the site, and the owner of the Cloudflare account. The messages: the same two. Nobody else.
 //   The speakers' names and the announcements: every member, on the home page.
 //   How many people have registered (a number only, no names): every member, on the Feast page.
 //   The pastor's word is checked here, never on the site, and too many wrong tries close the door for a while.
@@ -59,9 +63,10 @@ export async function onRequestGet({ env }) {
     database: env.DB ? 'connected' : 'not connected yet (binding DB)',
     membersWord: env.MEMBER_WORD ? 'set' : 'not set',
     pastorsWord: env.PASTOR_WORD ? 'set' : 'not set',
-    confirmationEmail: sendReady(env) ? 'set' : 'not set yet (EMAIL_FROM, EMAIL_ACCOUNT_ID, EMAIL_API_TOKEN)',
+    registrations: keeps(env) ? 'emailed and saved here' : 'emailed to the Festival coordinator, not saved here',
+    email: sendReady(env) ? 'set' : 'not set yet (EMAIL_FROM, EMAIL_ACCOUNT_ID, EMAIL_API_TOKEN)',
+    registrationEmail: regReady(env) ? 'set' : (keeps(env) ? 'not set (optional)' : 'NOT SET: registrations cannot be sent until REG_EMAIL and the three email settings are set'),
     emailToPastor: emailReady(env) ? 'set' : 'not set (optional)',
-    registrationEmail: regReady(env) ? 'set' : 'not set (optional)',
   });
 }
 
@@ -92,7 +97,7 @@ export async function handleStore(request, env, ctx) {
     if (env.MEMBER_WORD && !(await same(d.word, env.MEMBER_WORD))) return json({ ok: false, error: 'word' });
     if (action === 'register') return json(await register(env, d, ctx));
     if (action === 'message') return json(await message(env, d, ctx));
-    if (action === 'speakers') return json({ ok: true, speakers: await speakers(env.DB), announcements: await announcements(env.DB), coming: await coming(env.DB) });
+    if (action === 'speakers') return json({ ok: true, speakers: await speakers(env.DB), announcements: await announcements(env.DB), coming: await coming(env) });
     return json({ ok: false, error: 'action' });
   } catch (err) {
     console.error(err);
@@ -119,6 +124,16 @@ async function register(env, d, ctx) {
   const id = 'R' + t.slice(5, 7) + t.slice(8, 10) + '-' + t.slice(11).replace(/:/g, '') + '-' + Math.floor(10 + Math.random() * 90);
 
   const db = env.DB;
+  if (!keeps(env)) {
+    // Email only: the email to the Festival coordinator is the only record, so it has to get through before the site is told "sent".
+    if (!regReady(env)) return { ok: false, error: 'setup' };
+    const went = await sendEmail(env, regTo(env), subjectFor(household, people), notice(env, d, id, household, email, people, now, false), 'the Festival coordinator', email);
+    if (!went) return { ok: false, error: 'send' };
+    await tally(db, now, people.length);
+    const copy = sendEmail(env, email, 'Your registration for the ' + feastName(env), confirmation(env, d, id, household, email, people), 'the confirmation to ' + email);
+    if (ctx && ctx.waitUntil) ctx.waitUntil(copy); else await copy;
+    return { ok: true, id, email: 'on', coordinator: 'on', kept: 'no' };
+  }
   await db.batch([
     db.prepare(`INSERT INTO registrations (id, received, household, email, phone, language, people, adults, children, who, site, arriving, leaving, nights, accommodation, meals, serving, notes)
                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18)`)
@@ -127,18 +142,20 @@ async function register(env, d, ctx) {
     ...people.map(p => db.prepare('INSERT INTO people (reg_id, household, name, age, baptized, site, arriving, leaving) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)')
       .bind(id, household, p.name, p.age, p.baptized, site, arriving, leaving)),
   ]);
+  await tally(db, now, people.length);
   // The registration is saved. The emails are an extra, so a failure there does not lose it.
   if (sendReady(env)) {
     const sending = Promise.all([
       sendEmail(env, email, 'Your registration for the ' + feastName(env), confirmation(env, d, id, household, email, people), 'the confirmation to ' + email),
-      regReady(env) ? sendEmail(env, regTo(env), 'Feast registration: ' + household + ' (' + people.length + (people.length === 1 ? ' person)' : ' people)'),
-        notice(env, d, id, household, email, people, now), 'the Feast mailbox', email) : null,
+      regReady(env) ? sendEmail(env, regTo(env), subjectFor(household, people), notice(env, d, id, household, email, people, now, true), 'the Festival coordinator', email) : null,
     ]);
     if (ctx && ctx.waitUntil) ctx.waitUntil(sending); else await sending;
   }
-  return { ok: true, id, email: sendReady(env) ? 'on' : 'off', coordinator: regReady(env) ? 'on' : 'off' };
+  return { ok: true, id, email: sendReady(env) ? 'on' : 'off', coordinator: regReady(env) ? 'on' : 'off', kept: 'yes' };
 }
 
+const keeps = env => String(env.KEEP_REGISTRATIONS || '').trim().toLowerCase() === 'yes';   // whether registrations are saved here, or only emailed
+const subjectFor = (household, people) => 'Feast registration: ' + household + ' (' + people.length + (people.length === 1 ? ' person)' : ' people)');
 const feastName = env => env.FEAST || 'Feast of Tabernacles 2027';
 
 /** The lines of one registration. They are written here from what was saved, not taken from the page. */
@@ -173,14 +190,16 @@ function confirmation(env, d, id, household, email, people) {
   ].join('\n');
 }
 
-/** The same registration, emailed to the Feast mailbox as it comes in. Replying to it reaches the household. */
-function notice(env, d, id, household, email, people, now) {
+/** The same registration, emailed to the Festival coordinator as it comes in. Replying to it reaches the household. */
+function notice(env, d, id, household, email, people, now, kept) {
   return [
     'A new registration for the ' + feastName(env) + ' came in through the members site on ' + asOf(now) + ' (Hong Kong time).',
     '',
     ...summary(d, id, household, email, people),
     '',
-    'Reply to this email to reach ' + household + '. The whole list is on the Festival Registration page of the members site, under the pastor\'s word.',
+    'Reply to this email to reach ' + household + '. ' + (kept
+      ? 'The whole list is on the Festival Registration page of the members site, under the pastor\'s word.'
+      : 'Nothing is kept on the site: this email is the only record of the registration.'),
   ].join('\n');
 }
 
@@ -188,12 +207,16 @@ function notice(env, d, id, household, email, people, now) {
 async function list(env, d) {
   const refused = await guard(env, d.code);
   if (refused) return refused;
+  if (!keeps(env)) {   // registrations are emailed, not kept: the pastor's view gets the tally and a note
+    const c = await coming(env);
+    return { ok: true, kept: 'no', feast: feastName(env), asOf: asOf(Date.now()), households: c.households, people: c.people, head: REG_HEAD, rows: [], peopleHead: PEOPLE_HEAD, peopleRows: [] };
+  }
   const db = env.DB, s = v => (v == null ? '' : String(v));
   const reg = (await db.prepare('SELECT * FROM registrations ORDER BY received, id').all()).results || [];
   const ppl = (await db.prepare('SELECT p.* FROM people p JOIN registrations r ON r.id = p.reg_id ORDER BY r.received, r.id, p.rowid').all()).results || [];
   const sum = k => reg.reduce((a, r) => a + (Number(r[k]) || 0), 0);
   return {
-    ok: true, feast: env.FEAST || 'Feast of Tabernacles 2027', asOf: asOf(Date.now()),
+    ok: true, kept: 'yes', feast: feastName(env), asOf: asOf(Date.now()),
     households: reg.length, people: sum('people'), adults: sum('adults'), children: sum('children'),
     head: REG_HEAD,
     rows: reg.map(r => [r.received, r.id, r.household, r.email, r.phone, r.language, r.people, r.adults, r.children, r.who, r.site, r.arriving, r.leaving, r.nights,
@@ -268,7 +291,7 @@ function emailPastor(env, name, reply, body) {
     'From: ' + name + '\nAnswer at: ' + reply + '\n\n' + body + '\n\nSent from the Contact the pastor page of the members site. It is also kept in the pastor\'s view of the site.', 'the pastor');
 }
 
-/** Sends one plain-text email through Cloudflare Email Service. A failure is logged and never thrown. replyTo is optional. */
+/** Sends one plain-text email through Cloudflare Email Service. Returns whether it was accepted; a failure is logged and never thrown. replyTo is optional. */
 async function sendEmail(env, to, subject, body, what, replyTo) {
   try {
     const r = await fetch('https://api.cloudflare.com/client/v4/accounts/' + encodeURIComponent(env.EMAIL_ACCOUNT_ID) + '/email/sending/send', {
@@ -276,10 +299,12 @@ async function sendEmail(env, to, subject, body, what, replyTo) {
       headers: { authorization: 'Bearer ' + env.EMAIL_API_TOKEN, 'content-type': 'application/json' },
       body: JSON.stringify(Object.assign({ to, from: env.EMAIL_FROM, subject, text: body }, replyTo ? { reply_to: replyTo } : {})),
     });
-    if (!r.ok) console.error('The email to ' + what + ' was not accepted:', r.status, (await r.text()).slice(0, 300));
+    if (r.ok) return true;
+    console.error('The email to ' + what + ' was not accepted:', r.status, (await r.text()).slice(0, 300));
   } catch (err) {
     console.error('The email to ' + what + ' could not be sent:', err);
   }
+  return false;
 }
 
 /* ---------- 4. the speaker for each Sabbath ---------- */
@@ -299,10 +324,24 @@ async function speaker(env, d) {
 }
 
 /** The speakers from two weeks ago onward, as { '2026-12-26': 'Name' }. Members' pages ask for this to show "Speaker". */
-/** How many have registered for the Feast so far, for the Feast page: the numbers only, never names. */
-async function coming(db) {
-  const r = await db.prepare('SELECT COUNT(*) AS h, COALESCE(SUM(people), 0) AS p FROM registrations').first();
+/**
+ * How many have registered for this Feast so far, for the Feast page: a tally of numbers only, never names.
+ * Counted from 1 November before the Feast's year, so last year's registrations are not included.
+ */
+async function coming(env) {
+  const year = Number((feastName(env).match(/\d{4}/) || [hk(Date.now()).getUTCFullYear()])[0]);
+  const r = await env.DB.prepare(`SELECT COALESCE(SUM(CASE WHEN kind = 'people' THEN n END), 0) AS p, COALESCE(SUM(CASE WHEN kind = 'households' THEN n END), 0) AS h
+                                  FROM counts WHERE kind IN ('people', 'households') AND day >= ?1`).bind((year - 1) + '-11-01').first();
   return { people: Number(r && r.p) || 0, households: Number(r && r.h) || 0 };
+}
+
+/** Adds one household and its people to the tally. */
+async function tally(db, now, people) {
+  const today = day(now);
+  await db.batch([
+    db.prepare('INSERT INTO counts (kind, day, n) VALUES (?1, ?2, ?3) ON CONFLICT (kind, day) DO UPDATE SET n = n + ?3').bind('people', today, people),
+    db.prepare('INSERT INTO counts (kind, day, n) VALUES (?1, ?2, 1) ON CONFLICT (kind, day) DO UPDATE SET n = n + 1').bind('households', today),
+  ]);
 }
 
 async function speakers(db) {
@@ -347,11 +386,11 @@ async function ready(db) {
   made = true;
 }
 
-/** Counts one more of this kind today (Hong Kong time) and returns the new count. Counts older than a month are cleared. */
+/** Counts one more of this kind today (Hong Kong time) and returns the new count. These counts are cleared after a month; the tally of who is coming is not. */
 async function bump(db, kind, now) {
   const today = day(now);
   const r = await db.batch([
-    db.prepare('DELETE FROM counts WHERE day < ?1').bind(day(now - 31 * 86400000)),
+    db.prepare("DELETE FROM counts WHERE day < ?1 AND kind IN ('registrations', 'messages')").bind(day(now - 31 * 86400000)),
     db.prepare('INSERT INTO counts (kind, day, n) VALUES (?1, ?2, 1) ON CONFLICT (kind, day) DO UPDATE SET n = n + 1 RETURNING n').bind(kind, today),
   ]);
   const row = r[1] && r[1].results && r[1].results[0];
