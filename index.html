@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-26 07:34 Alaska time -->
+<!-- build 2026-12-26 07:45 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -856,9 +856,8 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
     <p class="gate-brand">United Church of God, Hong Kong<span>Members</span></p>
     <blockquote class="gate-verse">Jesus Christ said, “I will build My church, and the gates of Hades shall not prevail against it.”<cite>Matthew 16:18</cite></blockquote>
     <h1 id="gate-h">This site is for members</h1>
-    <p>Enter the members' word to open it.</p>
-    <label for="gate-word">Members' word</label>
-    <input id="gate-word" name="passphrase" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" aria-describedby="gate-err">
+    <p id="gate-lede">Enter the members' word to open it.</p>
+    <input id="gate-word" name="passphrase" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" aria-labelledby="gate-lede" aria-describedby="gate-err">
     <p class="gate-err" id="gate-err" role="alert" hidden></p>
     <button class="btn" type="submit" id="gate-go">Open the site</button>
     <p class="gate-help">Don't have the word? <a href="mailto:contact.ucghk@gmail.com">Ask the pastor</a> or another member at services.</p>
@@ -1562,7 +1561,7 @@ function holyNow(hday){
   return null}
 /* How many people have registered for the Feast so far: a number only, never names. It comes from the storage with the speakers.
    Until the site is connected to its storage, the design preview shows the same sample as the pastor's list (3 households, 6 people). */
-let COMING=REG_ENDPOINT?null:{people:6,households:3,sample:true},feastPast=false;
+let COMING=null,feastPast=false;   // how many are coming: handed over by the storage only when registrations are kept there; otherwise the box stays hidden
 function drawComing(over){if(over!==undefined)feastPast=over;const box=el('fb-coming'),n=COMING?+COMING.people||0:-1;
   box.hidden=n<0||feastPast;if(box.hidden)return;
   if(n===0){el('fb-people').textContent='Be the first';el('fb-people-t').textContent='to register for the Feast'}
@@ -2432,7 +2431,7 @@ async function sendStore(payload){
 // so a reload goes back to the members' view.
 let pastorWord=null;
 function pastorSample(){   // design preview only
-  return{ok:true,sample:true,kept:'no',asOf:'',households:3,people:6,adults:5,children:1,
+  return{ok:true,sample:true,kept:'no',asOf:'',
     head:['Received (Hong Kong time)','Reference','Household','Email','Phone','Language','People','Adults','Children','Who is coming','Feast site','Arriving','Leaving','Nights','Accommodation','Meals and needs','Offering to serve','Notes'],
     rows:[['2027-08-02 20:14','R0802-201455-31','Chan','chan@example.org','+852 5550 0101','English','3','2','1','','','','','','','Last Great Day dinner, dinner to honor seniors, vegetarian','special music, ushering','Arriving late on opening night.'],
       ['2027-08-05 09:02','R0805-090233-58','Wong','wong@example.org','+852 5550 0102','English','1','1','0','','','','','','','Last Great Day dinner','sound system',''],
@@ -2455,7 +2454,7 @@ function pastorTable(j){
   return body?`<table class="plist-t"><thead><tr>${cols.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table>`:'<p class="plist-empty">Nobody has registered yet.</p>'}
 function drawPastor(j){
   const n=(x,one,many)=>`${x} ${x===1?one:many}`,only=j.kept==='no';   // only: registrations are emailed to the Festival coordinator and not kept in the storage
-  const sum=only?(j.people==null?'':`${n(+j.households||0,'household','households')}, ${n(+j.people||0,'person','people')} so far: a tally, with no names.`)+(j.sample?' <span class="sample">Sample numbers, until the site is connected to its storage.</span>':'')
+  const sum=only?(j.people==null?'':`${n(+j.households||0,'household','households')}, ${n(+j.people||0,'person','people')} so far: numbers only, with no names.`)
     :`${n(+j.households||0,'household','households')}, ${n(+j.people||0,'person','people')} (${n(+j.adults||0,'adult','adults')}, ${n(+j.children||0,'child','children')})`+(j.asOf?`. As of ${esc(j.asOf)}, Hong Kong time.`:'.')+(j.sample?' <span class="sample">Sample entries. The real list shows here once the site is connected to its storage.</span>':'');
   el('plist-sum').innerHTML=sum;el('plist-dlg-sum').innerHTML=sum;
   const t=only?'<p class="plist-only">Registrations are not kept on the site. Each one is emailed to the Festival coordinator as it comes in, and that email is the only record.</p>':pastorTable(j);
