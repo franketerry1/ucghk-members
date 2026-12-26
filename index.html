@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-26 06:17 Alaska time -->
+<!-- build 2026-12-26 06:26 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -695,6 +695,8 @@ section.feast-info{padding-bottom:0}
 /* the pop-up for entering announcements */
 .dlg{width:min(580px,calc(100vw / var(--z) - 24px));max-height:min(90vh / var(--z),900px);padding:0;border:0;border-radius:20px;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:auto}
 .dlg::backdrop{background:rgba(6,12,22,.66)}
+.dlg.thanks{width:min(520px,calc(100vw / var(--z) - 24px))}
+.dlg.thanks .dlg-lede{font-size:18px;line-height:1.5}
 .dlg form{display:grid;gap:16px;padding:22px 24px 24px}
 .dlg p{margin:0}
 .dlg-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -1360,6 +1362,15 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
   <div><b style="color:#fff">United Church of God, Hong Kong</b><br><span class="en">A members' site for the Hong Kong congregation.</span></div>
 </div></footer>
 
+<!-- after Register: a Thank you pop-up. Close returns to the entry screen, so nothing is left open on a shared screen -->
+<dialog class="dlg thanks" id="thanks-dlg" aria-labelledby="thanks-h">
+  <div class="dlg-body">
+    <div class="dlg-head"><h2 id="thanks-h">Thank you</h2></div>
+    <p class="dlg-lede" id="thanks-p"></p>
+    <div class="dlg-actions"><button class="btn navy" type="button" id="thanks-close">Close</button></div>
+  </div>
+</dialog>
+
 <dialog class="dlg wide" id="plist-dlg" aria-labelledby="plist-dlg-h">
   <div class="dlg-body">
     <div class="dlg-head"><h2 id="plist-dlg-h">Everyone who has registered</h2><button type="button" class="dlg-x" id="plist-dlg-x" aria-label="Close">×</button></div>
@@ -2020,7 +2031,13 @@ Notes: ${v('r-notes')||'—'}`;
     regAgain=false;if(COMING)COMING.people=(+COMING.people||0)+ps.length;drawDay()}
   store.del('m-reg-draft');el('draft-note').hidden=true;
   document.getElementById('reg').style.display='none';const d=document.getElementById('done');d.classList.add('on');d.scrollIntoView({block:'start'});
+  thanks(el('done-p').innerHTML);
 });
+// The Thank you pop-up after Register. Close, or Escape, locks the site and returns to the entry screen, so nothing is left open on a shared screen.
+function lockSite(){history.replaceState(null,'',location.pathname+location.search);location.reload()}
+function thanks(html){const dlg=el('thanks-dlg');el('thanks-p').innerHTML=html;if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');setTimeout(()=>el('thanks-close').focus(),50)}
+el('thanks-close').addEventListener('click',()=>{const dlg=el('thanks-dlg');if(dlg.close)dlg.close();else lockSite()});
+el('thanks-dlg').addEventListener('close',lockSite);
 document.getElementById('again').addEventListener('click',()=>{clearForm();el('reg').style.display='';document.getElementById('done').classList.remove('on');regAgain=true;drawReg()});
 
 /* ---------- calendar ---------- */
@@ -2567,7 +2584,7 @@ function pastorOff(){pastorWord=null;for(const id of['plist-dlg','spk-dlg','msg-
     say(j.error==='locked'?'Too many wrong words were tried just now. Please wait 15 minutes and try again.':j.error==='net'?'The word could not be checked. Please check your connection and try again.':'That is not the word. Please check it and try again.');inp.select()});
   inp.addEventListener('input',()=>{err.hidden=true});
   // The site's name in the header locks the site again: the page reloads at the home page and the word is asked once more.
-  document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'',location.pathname+location.search);location.reload()})}
+  document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();lockSite()})}
 
 addPerson();restoreDraft();drawSerm();drawStudies();drawCourse();drawBooklets();drawCal();drawFeast();drawReg();route();sum();
 drawDay();drawRoll();quizIntro();refreshHeard();drawProg();
