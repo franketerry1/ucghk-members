@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-26 05:28 Alaska time -->
+<!-- build 2026-12-26 05:32 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -860,7 +860,7 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
   </form>
 </div>
 <header class="top"><div class="w">
-  <a class="brand" href="#home"><b><span class="en">United Church of God, Hong Kong</span><span class="short">UCG Hong Kong</span></b><small><span class="en">Members</span></small></a>
+  <a class="brand" href="#home" title="Lock the site and ask for the word again"><b><span class="en">United Church of God, Hong Kong</span><span class="short">UCG Hong Kong</span></b><small><span class="en">Members</span></small></a>
   <div class="size">
     <button type="button" class="big-btn" id="size-btn" aria-expanded="false" aria-controls="size-pan">Text size</button>
     <div class="size-pan" id="size-pan" role="group" aria-label="Text size" hidden>
@@ -2555,7 +2555,9 @@ function pastorOff(){pastorWord=null;for(const id of['plist-dlg','spk-dlg','msg-
     go.disabled=false;go.textContent='Open the site';
     if(j.ok){openSite();if(location.hash!=='#feast')location.hash='#feast';setTimeout(()=>el('plist').scrollIntoView({block:'start'}),80);return}
     say(j.error==='locked'?'Too many wrong words were tried just now. Please wait 15 minutes and try again.':j.error==='net'?'The word could not be checked. Please check your connection and try again.':'That is not the word. Please check it and try again.');inp.select()});
-  inp.addEventListener('input',()=>{err.hidden=true})}
+  inp.addEventListener('input',()=>{err.hidden=true});
+  // The site's name in the header locks the site again: the page reloads at the home page and the word is asked once more.
+  document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'',location.pathname+location.search);location.reload()})}
 
 addPerson();restoreDraft();drawSerm();drawStudies();drawCourse();drawBooklets();drawCal();drawFeast();drawReg();route();sum();
 drawDay();drawRoll();quizIntro();refreshHeard();drawProg();
