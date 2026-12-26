@@ -25,7 +25,7 @@ project (Settings, Access policy), so members sign in with a code sent to their 
 | `_headers`, `robots.txt` | The search-engine settings described above |
 | `functions/api/sermons.js` | `/api/sermons`: lists the recordings in the R2 bucket `sermons` for the Sermons page |
 | `functions/audio/[[path]].js` | `/audio/…`: plays one recording from the bucket, with jumping and resuming |
-| `functions/api/store.js` | `/api/store`: the site's storage (Festival registrations, the pastor's list, messages to the pastor, speakers, announcements) in a Cloudflare D1 database. Setup steps: [STORAGE.md](STORAGE.md) |
+| `functions/api/store.js` | `/api/store`: the site's storage (Festival registrations, emailed to the Festival coordinator and kept only if that is turned on; messages to the pastor; speakers; announcements) in a Cloudflare D1 database. Setup steps: [STORAGE.md](STORAGE.md) |
 
 ## Sermons from R2
 

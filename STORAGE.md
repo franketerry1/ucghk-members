@@ -6,7 +6,7 @@
 
 | What | Who can see it |
 |---|---|
-| Festival registrations | Only whoever types the pastor's word on the entry screen |
+| Festival registrations | Not kept. Each one is emailed to the Festival coordinator as it comes in, and only a tally of how many are coming (numbers, no names) stays here. With `KEEP_REGISTRATIONS` set to `yes` they are saved too, and only whoever types the pastor's word on the entry screen sees them |
 | "Send a message" notes from the Contact the pastor page | Only whoever types the pastor's word (the Messages button in the pastor's view) |
 | The speaker for each Sabbath | Every member, on the home page. Entering it needs the pastor's word |
 | The announcements for each Sabbath | Every member, on the home page. Entering them needs the entry code or the pastor's word |
@@ -59,7 +59,7 @@ Ask Claude to do this, or in `index.html`, in the settings near the top of the m
 
 The second line only exists so the design can be previewed without storage. Emptying it means the pastor's word is checked by the storage alone.
 
-After this, registrations, messages, speakers and announcements are real, and the samples are gone.
+After this, registrations, messages, speakers and announcements are real, and the samples are gone. Registrations are emailed to the Festival coordinator and not kept, so the email settings below must be in place first.
 
 ## Safeguards built in
 
@@ -76,7 +76,7 @@ These numbers are at the top of `store.js` and can be changed there.
 Three kinds of email can go out from the storage, both through Cloudflare's Email Service:
 
 - Everyone who registers for the Feast gets an email confirming their registration, with a summary of what they entered and their reference number. The registration form asks for an email address and does not send without one.
-- Each registration is also emailed, as it comes in, to the Feast mailbox: the address in `REG_EMAIL`, or `PASTOR_EMAIL` when only that one is set. Replying to it reaches the household.
+- Each registration is emailed, as it comes in, to the Festival coordinator: the address in `REG_EMAIL`, or `PASTOR_EMAIL` when only that one is set. Replying to it reaches the household. Unless `KEEP_REGISTRATIONS` is `yes`, this email is the only record, so until email is set up the Festival Registration page tells members that registrations cannot be sent yet.
 - If you choose, each member's message is emailed to the pastor too. Without this, messages are kept and the pastor reads them under the Messages button.
 
 Set these under Variables and Secrets:
@@ -86,10 +86,11 @@ Set these under Variables and Secrets:
 | `EMAIL_FROM` | The sending address, on a domain set up for Cloudflare Email Sending |
 | `EMAIL_ACCOUNT_ID` | The Cloudflare account ID |
 | `EMAIL_API_TOKEN` | An API token allowed to send email |
-| `REG_EMAIL` | Optional. The address each Feast registration is emailed to as it comes in, such as a Festival mailbox. Left out, registrations go to `PASTOR_EMAIL` |
+| `REG_EMAIL` | The Festival coordinator's address, where each registration is emailed as it comes in. Left out, registrations go to `PASTOR_EMAIL` |
+| `KEEP_REGISTRATIONS` | Optional. `yes` saves registrations in the database as well, so the pastor sees the list on the site. Left out, they are only emailed and nothing but the tally is kept |
 | `PASTOR_EMAIL` | Optional. The address members' messages are also emailed to |
 
-The first three turn on the confirmation emails. Add `REG_EMAIL` to have each registration emailed as it comes in, and `PASTOR_EMAIL` to have messages emailed.
+The first three turn email on. `REG_EMAIL` (or `PASTOR_EMAIL`) is where registrations go, and without one of them registrations cannot be sent. `PASTOR_EMAIL` also has messages emailed.
 
 Before any email can go out:
 
