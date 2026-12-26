@@ -53,7 +53,8 @@ appears on the site the next time the page is opened; nothing in this repository
 
 These are near the top of the main script in `index.html`: `MAIN` (the public site's address), `CAL_URL`,
 `WHATSAPP_GROUP`, and the pastor's WeChat ID in `PASTOR`. `PREVIEW_TOOLS` is already `false`. The members' word is set
-in the small script just above `</head>`.
+in the small script just above `</head>`, and beside it the Feast word `FEAST_WORD`: whoever types that word sees only the
+Festival Registration page, with no menu. Set it to `''` to switch it off.
 
 **Storage:** `REG_ENDPOINT` stays empty until the D1 database and the words are set up in Cloudflare (see
 [STORAGE.md](STORAGE.md)). Then set it to `'/api/store'` and empty `PASTOR_PREVIEW_KEY`. Until then registrations,

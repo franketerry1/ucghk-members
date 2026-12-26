@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-23 09:18 Alaska time -->
+<!-- build 2026-12-26 05:21 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -762,6 +762,8 @@ footer{background:var(--navy2);color:#CCD6E6;padding:40px 0;margin-top:40px;font
 /* ---------- the members' word: asked every time the site is opened ---------- */
 .gate{display:none}
 html.locked body>*:not(.gate){display:none!important}
+/* after the Feast word: no menu, and the Feast page's buttons to the Contact page are hidden, since there is nowhere else to go */
+html.feast-only .menu,html.feast-only #v-feast a[href="#contact"]{display:none!important}
 html.locked .gate{display:grid;place-items:center;min-height:calc(100vh / var(--z));min-height:calc(100dvh / var(--z));padding:28px 20px;background:linear-gradient(180deg,rgba(6,12,22,.72),rgba(6,12,22,.5)),#070D17 url(img/night-sky-1200.jpg) center 70%/cover no-repeat}
 .gate-card{width:100%;max-width:440px;background:var(--card);color:var(--ink);border-radius:22px;padding:30px 28px 26px;box-shadow:0 24px 60px rgba(0,0,0,.45);border-top:6px solid var(--gold)}
 .gate-brand{margin:0 0 18px;font-weight:600;font-size:16px;line-height:1.3;color:var(--ink)}
@@ -826,6 +828,9 @@ a.way:hover{border-color:var(--navy);border-left-color:var(--gold)}
 // Capitals and extra spaces do not matter. Change the word here and every device is asked again.
 // Empty ('') switches the entry screen off and leaves the site open to anyone who has the address.
 var MEMBER_WORD='Servant of God';
+// A second word for the Feast: whoever types it sees the Festival Registration page and nothing else, with no menu.
+// For brethren from other congregations who are coming to the Feast and are not given the members' word. '' switches it off.
+var FEAST_WORD='Tabernacles';
 function gateKey(w){w=String(w).trim().toLowerCase().replace(/\s+/g,' ');var h=5381;for(var i=0;i<w.length;i++)h=(h*33^w.charCodeAt(i))>>>0;return'k'+h.toString(36)}
 // A fresh start: change RESET to any new value and every phone and computer is treated as a first visit once more.
 // The saved marks and places (sermons, studies, course lessons, booklets) are cleared. Announcements are kept.
@@ -2260,7 +2265,8 @@ document.getElementById('v-giving').addEventListener('click',async e=>{const x=e
 
 /* ---------- routing ---------- */
 const views=['home','sermons','studies','course','booklets','feast','calendar','contact','camps','giving'];
-function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'home';
+let FEAST_ONLY=false;   // true after the Feast word: only the Festival Registration page is shown, whatever the address says
+function route(){const h=location.hash.slice(1),v=FEAST_ONLY?'feast':views.includes(h)?h:'home';
   views.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
   document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v){a.setAttribute('aria-current','page');document.getElementById('menu-cur').innerHTML=T('Menu','選單')+'<span class="cur"> · '+a.innerHTML+'</span>'}else a.removeAttribute('aria-current')});
   el('pv').hidden=!PREVIEW_TOOLS||v!=='home';if(v!=='home')pvOpen(false);
@@ -2541,6 +2547,7 @@ function pastorOff(){pastorWord=null;for(const id of['plist-dlg','spk-dlg','msg-
   f.addEventListener('submit',async e=>{e.preventDefault();const v=inp.value;
     if(!v.trim()){say('Please type the members\u2019 word.');inp.focus();return}
     if(gateKey(v)===gateKey(MEMBER_WORD)){pastorOff();openSite();return}
+    if(FEAST_WORD&&gateKey(v)===gateKey(FEAST_WORD)){pastorOff();FEAST_ONLY=true;root.classList.add('feast-only');openSite();if(location.hash!=='#feast')location.hash='#feast';else route();return}   // the Feast word: Festival Registration only
     go.disabled=true;go.textContent='Checking\u2026';
     let j;try{j=await pastorLoad(v.trim())}catch(x){j={ok:false,error:'net'}}
     go.disabled=false;go.textContent='Open the site';
