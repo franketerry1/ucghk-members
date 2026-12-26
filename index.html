@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-26 05:21 Alaska time -->
+<!-- build 2026-12-26 05:28 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -1451,7 +1451,7 @@ const FEAST={year:2027,
 };
 const PREVIEW_TOOLS=false;  // true shows the "Preview a day" button for reviewing the design. It is off for members.
 // The members' word (MEMBER_WORD) is set at the very top of this page, just above </head>.
-const REG_ENDPOINT='';  // the address of the site's storage on Cloudflare: '/api/store' (functions/api/store.js; the cloudflare folder has its setup steps). It saves Festival registrations, hands the list to the site when the pastor's word is typed on the entry screen, keeps the speaker and the announcements for each Sabbath, and keeps messages for the pastor. Empty: design preview, nothing is sent.
+const REG_ENDPOINT='';  // the address of the site's storage on Cloudflare: '/api/store' (functions/api/store.js; the cloudflare folder has its setup steps). It saves Festival registrations and emails each one to the Feast mailbox, hands the list to the site when the pastor's word is typed on the entry screen, keeps the speaker and the announcements for each Sabbath, and keeps messages for the pastor. Empty: design preview, nothing is sent.
 // The pastor's word itself is set in the storage's settings on Cloudflare, never in this page. The line below is for the design preview only: it lets the word be tried before the storage is connected,
 // and shows sample entries. It is a scrambled form, not the word. Delete it when REG_ENDPOINT is filled in.
 const PASTOR_PREVIEW_KEY='k1ps08di';
@@ -1991,19 +1991,21 @@ ${ps.map(p=>`  - ${p.name}${p.age?`, ${p.age}`:''}${p.bap==='yes'?', baptized':'
 Meals and needs: ${chk([['m-meal','Last Great Day dinner'],['m-senior','dinner to honor seniors'],['m-veg','vegetarian'],['m-allergy','food allergy'],['m-trans','limited mobility'],['m-sight','limited sight'],['m-hear','hard of hearing']])}
 Serving: ${chk([['h-music','special music'],['h-usher','ushering'],['h-kids',"children's activities"],['h-sermon','sermons'],['h-sermonette','sermonettes'],['h-song','song leading'],['h-audio','sound system']])}
 Notes: ${v('r-notes')||'—'}`;
-  let sent=false,regId='',emailOff=false;
+  let sent=false,regId='',emailOff=false,toCoord=false;
   if(REG_ENDPOINT){
     const btn=document.getElementById('reg-send'),label=btn.innerHTML;btn.disabled=true;btn.textContent='Sending…';
     const data={household:v('r-family'),email:v('r-email'),phone:v('r-phone'),language:v('r-lang'),people:ps,
       meals:chk([['m-meal','Last Great Day dinner'],['m-senior','dinner to honor seniors'],['m-veg','vegetarian'],['m-allergy','food allergy'],['m-trans','limited mobility'],['m-sight','limited sight'],['m-hear','hard of hearing']]),
       serving:chk([['h-music','special music'],['h-usher','ushering'],['h-kids',"children's activities"],['h-sermon','sermons'],['h-sermonette','sermonettes'],['h-song','song leading'],['h-audio','sound system']]),notes:v('r-notes'),summary:txt};
-    try{const j=await sendStore(Object.assign({action:'register'},data));if(!j.ok)throw j;sent=true;regId=j.id||'';emailOff=j.email==='off'}
+    try{const j=await sendStore(Object.assign({action:'register'},data));if(!j.ok)throw j;sent=true;regId=j.id||'';emailOff=j.email==='off';toCoord=j.coordinator==='on'}
     catch(x){if(x&&x.error==='email'){showStep(1,true);markBad(el('r-email'),'Please check your email. It should look like name@example.com.');el('r-email').focus()}
       err.textContent=x&&x.error==='email'?'Please check your email address.':x&&x.error==='word'?'This site and its storage do not agree on the members\u2019 word, so nothing was saved. Please tell the pastor.':'Your registration could not be saved. Please check your connection and try again.';err.hidden=false;return}
     finally{btn.disabled=false;btn.innerHTML=label}
   }
   // the thank-you screen: the summary itself goes by email, so the screen only says that it is on its way
-  el('done-p').innerHTML=sent&&emailOff?`Your registration has been saved.${regId?` Your reference is <b>${esc(regId)}</b>.`:''}`:`An email will be sent to <b>${esc(v('r-email'))}</b> confirming your registration.`;
+  const ref=regId?` Your reference is <b>${esc(regId)}</b>.`:'';
+  el('done-p').innerHTML=toCoord?(emailOff?`Your registration has been sent to the Festival coordinator.${ref}`:`Your registration has been sent to the Festival coordinator, and an email will be sent to <b>${esc(v('r-email'))}</b> confirming it.`)
+    :sent&&emailOff?`Your registration has been saved.${ref}`:`An email will be sent to <b>${esc(v('r-email'))}</b> confirming your registration.`;
   el('sum-box').hidden=true;   // "Your registration" is not needed once the registration is made
   {const was=regMine();if(was&&regAgain)store.set('m-reg',Object.assign(was,{more:(was.more||0)+1}));
     else store.set('m-reg',{y:FEAST.year,at:Date.now(),n:ps.length,id:regId,sent});
