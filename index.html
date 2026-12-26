@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-26 06:26 Alaska time -->
+<!-- build 2026-12-26 07:34 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -2033,11 +2033,13 @@ Notes: ${v('r-notes')||'—'}`;
   document.getElementById('reg').style.display='none';const d=document.getElementById('done');d.classList.add('on');d.scrollIntoView({block:'start'});
   thanks(el('done-p').innerHTML);
 });
-// The Thank you pop-up after Register. Close, or Escape, locks the site and returns to the entry screen, so nothing is left open on a shared screen.
+// The Thank you pop-up after Register. For someone who came in with the Feast word, Close (or Escape) locks the site and returns
+// to the entry screen, so nothing is left open on a shared screen. Members who used their own word stay on the thank-you screen.
 function lockSite(){history.replaceState(null,'',location.pathname+location.search);location.reload()}
 function thanks(html){const dlg=el('thanks-dlg');el('thanks-p').innerHTML=html;if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');setTimeout(()=>el('thanks-close').focus(),50)}
-el('thanks-close').addEventListener('click',()=>{const dlg=el('thanks-dlg');if(dlg.close)dlg.close();else lockSite()});
-el('thanks-dlg').addEventListener('close',lockSite);
+const thanksOff=()=>{if(FEAST_ONLY)lockSite();else el('done').scrollIntoView({block:'start'})};
+el('thanks-close').addEventListener('click',()=>{const dlg=el('thanks-dlg');if(dlg.close)dlg.close();else{dlg.removeAttribute('open');thanksOff()}});
+el('thanks-dlg').addEventListener('close',thanksOff);
 document.getElementById('again').addEventListener('click',()=>{clearForm();el('reg').style.display='';document.getElementById('done').classList.remove('on');regAgain=true;drawReg()});
 
 /* ---------- calendar ---------- */
