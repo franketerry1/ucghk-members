@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 2026-12-26 07:47 Alaska time -->
+<!-- build 2026-12-26 08:20 Alaska time -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Hong Kong members</title>
 <meta name="claude:search" content="A design for a church members website: the Sabbath and Holy Day times, In Black and White Bible studies, a Bible Correspondence Course tracker, Feast of Tabernacles registration, a Holy Day calendar and sermons. Deep navy and gold with a starry night-sky photograph over Hong Kong hills as the banner,.">
@@ -829,6 +829,67 @@ a.way:hover{border-color:var(--navy);border-left-color:var(--gold)}
 .now .hc .btn{min-height:44px;padding:0 20px;font-size:16px}
 .btn.wa{background:#1FAF5A;color:#04210F;font-weight:700}
 .linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--link);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+/* ---- what each Holy Day pictures, and the leave planner ---- */
+.day p.dmean{margin-top:6px;color:var(--ink);font-size:16px;line-height:1.45}.day p.dmean b{color:var(--navy)}.day p.dmean a{white-space:nowrap}
+.day p.dleave{margin-top:4px;font-size:16px;line-height:1.45;color:var(--ink2)}.day p.dleave b{color:var(--ink)}.day p.dleave.work b{color:#7A4B00}
+.now .nh-mean{display:block;margin-top:8px;color:#D4DDEB;font-weight:400;font-size:16px;line-height:1.45}.now .nh-mean:empty{display:none}.now .nh-mean a{color:var(--gold);font-weight:600;white-space:nowrap}
+.leave{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+.leave h2{margin:0 0 4px;font-size:22px}.leave .lsum{font-size:18px;font-weight:700;color:var(--navy);margin:0 0 8px}
+.leave ul{margin:0 0 10px;padding-left:22px;font-size:16px;line-height:1.5}.leave li{margin-bottom:2px}
+.leave p{margin:0 0 6px;font-size:16px;line-height:1.5;color:var(--ink2)}.leave p b{color:var(--ink)}.leave p:last-child{margin:0}
+/* ---- search the site ---- */
+.gsw{flex:none}.nav-s{display:none}
+@media(max-width:560px){.gsw{display:none}.nav-s{display:block;width:100%;text-align:left;padding:12px 16px;border-radius:10px;border:0;background:var(--navy-soft);color:var(--ink);font:inherit;font-weight:600;font-size:18px;line-height:1.3;cursor:pointer}}
+html.feast-only .gsw,html.feast-only .nav-s{display:none!important}
+.gs-in{width:100%;max-width:none;font-size:18px}
+.gs-res{display:grid;gap:14px}.gs-res:empty{display:none}
+.gs-grp h3{margin:0 0 4px;font-size:17px;color:var(--navy)}.gs-grp h3 span{color:var(--ink2);font-weight:400}
+.gs-grp ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.gs-grp li a,.gs-grp li button{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:10px;border:0;background:none;font:inherit;color:var(--ink);text-decoration:none;cursor:pointer}
+.gs-grp li a:hover,.gs-grp li button:hover,.gs-grp li a:focus-visible,.gs-grp li button:focus-visible{background:var(--navy-soft)}
+.gs-grp li b{display:block;font-size:17px;line-height:1.3}.gs-grp li small{display:block;font-size:16px;color:var(--ink2);line-height:1.35}
+.gs-grp .gs-more{padding:4px 10px;font-size:16px;color:var(--ink2)}.gs-all{margin:4px 0 0 10px;font-size:16px}
+.gs-none{margin:0;font-size:17px;color:var(--ink2);line-height:1.5}
+/* ---- how to watch online ---- */
+.svc-help{margin-top:10px;font-size:16px}.svc-help summary{cursor:pointer;color:var(--gold);font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+.svc-help ol{margin:8px 0 0;padding-left:22px;color:#fff;line-height:1.5}.svc-help li{margin-bottom:5px}.now .svc-help b{display:inline;font-size:inherit;font-weight:700;line-height:inherit;margin:0;color:#fff}.svc-help a{color:var(--gold);font-weight:600}
+/* ---- print buttons ---- */
+.fi-acts{display:flex;gap:6px 20px;flex-wrap:wrap}.print-only{display:none}
+@media print{
+  @page{size:A4;margin:9mm}
+  html,html.big,html.bigger{zoom:1}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;color:#000;font-size:12px}
+  body.print-cal>*:not(main),body.print-feast>*:not(main),body.print-cal main>*:not(#v-calendar),body.print-feast main>*:not(#v-feast){display:none!important}
+  body.print-cal #v-calendar,body.print-feast #v-feast{display:block!important}
+  .print-only{display:block!important}
+  .band.head,.head{background:#fff!important;color:#000!important;padding:0 0 6px!important}.head h1{font-size:20px!important;margin:0!important;line-height:1.2!important;color:#000!important}.head p{font-size:12px!important;color:#000!important;margin:2px 0 0!important;max-width:none!important}
+  section.s{padding:0!important}.w{padding:0!important;max-width:none!important}
+  /* the calendar: six rows and the leave planner, each kept whole */
+  body.print-cal .years,body.print-cal .addcal,body.print-cal .cal-actions,body.print-cal .dmean a,body.print-cal .day .tag{display:none!important}
+  .cal{gap:5px!important}
+  .day{padding:5px 9px!important;gap:4px 10px!important;grid-template-columns:52px minmax(0,1fr) 150px!important;border-radius:6px!important;border-color:#999!important;break-inside:avoid;opacity:1!important}
+  .day .d{padding:4px 0!important;border-radius:5px!important}.day .d b{font-size:17px!important}.day .d span{font-size:10px!important}
+  .day h3{font-size:13.5px!important;margin:0!important}.day p,.day .t,.day .t b,.day p.sv,.day p.sv b{font-size:11.5px!important;line-height:1.3!important;margin:0!important}
+  .day p.dmean,.day p.dleave{margin-top:1px!important}
+  .day .dstrip{gap:3px!important;margin-top:1px!important}.day .dstrip .db{min-width:22px!important;height:22px!important;border-width:1.5px!important;border-radius:5px!important;font-size:10px!important;padding:0 3px!important}
+  .day .dstrip .db.num{height:auto!important;padding:1px 4px!important}.day .dstrip .db.num b{font-size:10px!important}.day .dstrip .db.num small{font-size:8px!important}
+  .day .dstrip .dcap,.day .dstrip .dgrp>small{font-size:10px!important;margin-top:1px!important}.day .dstrip .db.wide{height:auto!important;padding:2px 6px!important}.day .dstrip .db.wide b{font-size:10px!important}
+  .leave{padding:6px 10px!important;margin-top:5px!important;border-radius:6px!important;border-color:#999!important;break-inside:avoid}
+  .leave h2{font-size:13.5px!important;margin:0!important}.leave .lsum,.leave ul,.leave p,.leave li{font-size:11.5px!important;line-height:1.3!important;margin:0 0 2px!important}.leave ul{padding-left:16px!important}
+  /* the Feast schedule: the dates, the Day of Atonement, the daily schedule, where we meet and the hotel */
+  body.print-feast .feast-buzz,body.print-feast .feast-cta,body.print-feast #fgrid,body.print-feast .fi-ask,body.print-feast .fi-acts,body.print-feast .band.head h1 .en,body.print-feast #fi-days-note,body.print-feast .np{display:none!important}
+  .feast-dates{gap:6px!important;margin-top:6px!important}.feast-dates div{background:none!important;border:1px solid #999!important;border-radius:6px!important;padding:4px 8px!important}.feast-dates div>span{font-size:10px!important;color:#000!important}.feast-dates b{font-size:12px!important;color:#000!important}
+  .fi-atone{margin-bottom:6px!important}.fi-head{margin:6px 0 4px!important}.fi-head h2{font-size:14px!important;margin:0!important}
+  .fi-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important;gap:8px!important}.fi-side{display:grid;gap:8px}
+  .fi-card{padding:0 10px 6px!important;border-radius:6px!important;border-color:#999!important;break-inside:avoid;margin:0!important}
+  .fi-card h3{margin:0 -10px 4px!important;padding:4px 10px!important;font-size:13px!important;background:#000!important;color:#fff!important}
+  .fi-card,.fi-card p,.fi-card li,.fi-card small,.fi-card b,.fi-card span,.fi-card div{font-size:12px!important;line-height:1.35!important}
+  :is(#fi-days,#atone-days) li{grid-template-columns:86px minmax(0,1fr) auto!important;gap:6px!important;padding:3px 0!important}
+  :is(#fi-days,#atone-days) .d{padding:1px 6px!important;border-radius:4px!important;font-size:11px!important}
+  .feast-dates div>span{font-size:11px!important}.feast-dates b{font-size:13px!important}.head p{font-size:12.5px!important}
+  :is(#fi-days,#atone-days) li.holy .n b::after{font-size:9px!important;padding:0 5px!important;margin-left:5px!important}
+  .fi-card .btn,.fi-card .linkbtn{display:none!important}
+}
 </style>
 <script>
 // The members' word. Members type it once on each phone or computer, and that device is remembered.
@@ -876,9 +937,11 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
       <button type="button" data-size="2" aria-pressed="false">Largest</button>
     </div>
   </div>
+  <div class="gsw"><button type="button" class="big-btn" id="gs-btn" aria-haspopup="dialog">Search</button></div>
   <div class="menu">
     <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav"><span id="menu-cur"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <nav id="nav" aria-label="Main" hidden>
+      <button type="button" class="nav-s" id="gs-nav">Search the site</button>
       <a href="#home"><span class="en">Home</span></a>
       <a href="#feast"><span class="en">Festival Registration</span></a>
       <a href="#calendar"><span class="en">Holy Day calendar</span></a>
@@ -911,6 +974,13 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
         <div class="svc"><span class="en">This week's Sabbath service</span><b id="svc-when">…</b><small id="svc-title" hidden></small><small id="svc-where"></small><small id="svc-speaker"></small>
           <p class="svc-join" id="svc-join" hidden><a class="btn" id="svc-join-a" href="#">Join the service now</a><small id="svc-join-t"></small></p>
           <p class="svc-links"><a id="svc-map" href="#">Get directions</a><a id="svc-online" href="#">Watch a service online</a></p>
+          <details class="svc-help" id="svc-help"><summary>How to watch online</summary>
+            <ol>
+              <li>On the Sabbath, about ten minutes before <b id="help-time">11:00 am</b>, press <b>Watch a service online</b> above. It opens Microsoft Teams.</li>
+              <li>If Teams asks how you want to join, choose <b>Continue on this browser</b> or <b>Join on the web</b>. You do not need a Teams account or the Teams app.</li>
+              <li>Type your name, then press <b>Join now</b>. If it says you are waiting, stay on the page: you will be let in.</li>
+              <li>If it does not work, <a id="help-wa" href="#">WhatsApp the pastor</a> or phone <a id="help-tel" href="#"></a><span id="help-tel-n"></span>.</li>
+            </ol></details>
           <section class="svc-ann" id="svc-ann" hidden><h2>Announcements</h2><ul id="ann"></ul></section>
           <p class="svc-enter"><button type="button" id="spk-open" hidden>Enter the speaker</button><button type="button" id="ann-open">Enter announcements</button></p></div>
         <div class="tiles">
@@ -920,7 +990,7 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
       <a class="tile" href="#calendar"><h3><span class="en">Holy Day calendar</span></h3>
         <p><span class="en">God's festivals with their dates and Hong Kong sunset times.</span></p><span class="go"><span class="en">See all the dates</span></span></a>
     </div>
-        <div class="nh"><span class="en">Next Annual Holy Day</span><b id="next-hd">…</b><small id="next-hd-t"></small></div>
+        <div class="nh"><span class="en">Next Annual Holy Day</span><b id="next-hd">…</b><small id="next-hd-t"></small><small class="nh-mean" id="next-hd-m"></small></div>
         <div class="hc"><span class="en">Contact the pastor</span><small id="hc-p"></small><p class="hc-btns" id="hc-btns"></p></div>
         <a class="feast-count" id="feast-count" href="#feast" hidden></a>
       </div>
@@ -1145,8 +1215,8 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
 <!-- FEAST -->
 <div class="view" id="v-feast">
   <div class="band head"><div class="w">
-    <div><h1><span class="en">Festival Registration</span></h1>
-    <p><span class="en">Feast of Tabernacles 2027. “You shall keep the feast of the LORD for seven days; on the first day there shall be a sabbath-rest, and on the eighth day a sabbath-rest.” Leviticus 23:39 (NKJV). Register your whole household once, here.</span></p>
+    <div><h1><span class="en">Festival Registration</span><span class="print-only" id="feast-print-h"></span></h1>
+    <p><span class="en">Feast of Tabernacles 2027. “You shall keep the feast of the LORD for seven days; on the first day there shall be a sabbath-rest, and on the eighth day a sabbath-rest.” Leviticus 23:39 (NKJV). <span class="np">Register your whole household once, here.</span></span></p>
     <div class="feast-dates">
       <div><span class="en">Opening night</span><b id="fd1"></b></div>
       <div><span class="en">Feast of Tabernacles</span><b id="fd2"></b></div>
@@ -1163,7 +1233,7 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
       <div class="fi-head"><h2>Day of Atonement</h2></div>
       <div class="fi-card"><h3 id="atone-h">If you are in town</h3><ol id="atone-days" aria-labelledby="atone-h"></ol></div>
     </div>
-    <div class="fi-head"><h2>Feast information</h2><button type="button" class="linkbtn" id="fi-jump">Go to the registration form</button></div>
+    <div class="fi-head"><h2>Feast information</h2><span class="fi-acts"><button type="button" class="linkbtn" id="fi-print">Print the schedule</button><button type="button" class="linkbtn" id="fi-jump">Go to the registration form</button></span></div>
     <div class="fi-grid">
       <div class="fi-card"><h3>Daily schedule</h3><ol id="fi-days"></ol><p class="tba" id="fi-days-note" hidden></p></div>
       <div class="fi-side">
@@ -1286,7 +1356,7 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
 <div class="view" id="v-calendar">
   <div class="band head"><div class="w">
     <div><h1><span class="en">Holy Day calendar</span></h1>
-    <p><span class="en">Each Holy Day begins at sunset the evening before. Times are for Hong Kong.</span></p></div>
+    <p><span class="en">Each Holy Day begins at sunset the evening before. Times are for Hong Kong.</span></p><p class="print-only" id="cal-print-h"></p></div>
     <div class="years" id="years"></div>
   </div></div>
   <section class="s"><div class="w">
@@ -1298,7 +1368,8 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
       <p class="addcal-pc"><button type="button" id="ics-cal">On a computer? Save the calendar file</button></p>
     </div>
     <div class="cal" id="cal"></div>
-    <div class="cal-actions"><button class="btn navy" type="button" id="copy-cal"><span class="en">Copy these dates</span></button><span id="copied" class="sample" role="status" style="margin:0"></span></div>
+    <div class="leave" id="leave"></div>
+    <div class="cal-actions"><button class="btn navy" type="button" id="copy-cal"><span class="en">Copy these dates</span></button><button class="btn ghost" type="button" id="print-cal">Print this calendar</button><span id="copied" class="sample" role="status" style="margin:0"></span></div>
   </div></section>
 </div>
 <!-- CONTACT -->
@@ -1393,6 +1464,14 @@ if(MEMBER_WORD){document.documentElement.classList.add('locked');try{history.scr
 </dialog>
 
 <!-- the pastor's view: messages sent from the Contact the pastor page -->
+<dialog class="dlg" id="gs-dlg" aria-labelledby="gs-h">
+  <div class="dlg-body">
+    <div class="dlg-head"><h2 id="gs-h">Search the site</h2><button type="button" class="dlg-x" id="gs-x" aria-label="Close">×</button></div>
+    <input class="search gs-in" id="gs-q" type="search" placeholder="A subject, a title, a speaker or a scripture" aria-label="Search In Black and White, the booklets, the course and the sermons" autocomplete="off">
+    <p class="dlg-lede" id="gs-lede">Searches In Black and White, the booklets, the Bible Correspondence Course and the sermons together. Start typing.</p>
+    <div class="gs-res" id="gs-res" aria-live="polite"></div>
+  </div>
+</dialog>
 <dialog class="dlg" id="msg-dlg" aria-labelledby="msg-dlg-h">
   <div class="dlg-body">
     <div class="dlg-head"><h2 id="msg-dlg-h">Messages to the pastor</h2><button type="button" class="dlg-x" id="msg-x" aria-label="Close">×</button></div>
@@ -1534,6 +1613,18 @@ document.querySelectorAll('[data-main]').forEach(a=>a.href=MAIN+a.dataset.main);
 /* ---------- home: the day, the Sabbath and the Holy Days ---------- */
 const ALLHD=[...HD[2027],...HD[2028]];
 // What each festival means, shown on the day itself. Wording to be checked by the pastor.
+// One line on what each Holy Day pictures, for the calendar rows and the home page, each linking to the booklet "God's Holy Day Plan" on ucg.org.
+const HD_BK='https://www.ucg.org/learn/bible-study-tools/bible-study-aids/gods-holy-day-plan-promise-hope-all-mankind';
+const PIC={'Passover':'the death of Jesus Christ, our Passover Lamb, for the forgiveness of our sins.',
+ 'Unleavened Bread':'putting sin out of our lives and living by Jesus Christ, the Bread of Life.',
+ 'Pentecost':'the firstfruits of God\'s harvest: His Holy Spirit given, and His Church begun.',
+ 'Feast of Trumpets':'the return of Jesus Christ at the last trumpet and the resurrection of the saints.',
+ 'Day of Atonement':'Satan put away and all mankind made at one with God. A day of fasting.',
+ 'Feast of Tabernacles':'the thousand-year reign of Jesus Christ on earth.',
+ 'Last Great Day':'the time when all who never knew God are raised to life and given their chance to understand.'};
+const picKey=n=>/Unleavened/.test(n)?'Unleavened Bread':n,picCap=t=>t.replace(/^./,c=>c.toUpperCase());
+const bkLink=`<a href="${HD_BK}" target="_blank" rel="noopener">Read the booklet</a>`;
+const picLine=n=>PIC[picKey(n)]?`It pictures ${PIC[picKey(n)]} ${bkLink}`:'';
 const MEAN={
  'Passover':['Jesus Christ, our Passover Lamb, gave His life so that our sins can be forgiven. We remember His sacrifice with the bread and the wine, as He commanded.',['Leviticus 23:5','Luke 22:14-20','John 13:1-17','1 Corinthians 5:7','1 Corinthians 11:23-26']],
  'Unleavened Bread':['For seven days we put leaven out of our homes and eat unleavened bread. It pictures putting sin out of our lives and living in sincerity and truth, with Jesus Christ living in us.',['Leviticus 23:6-8','Exodus 12:15-20','1 Corinthians 5:6-8','Galatians 2:20']],
@@ -1578,7 +1669,8 @@ function drawDay(){
     // far off: the date, then that evening's sunset on its own line; the Passover also shows its service time
     el('next-hd-t').innerHTML=(days<=0?`Begins this evening at ${ss}`:days===1?`Begins tomorrow at sunset, ${ss}`:soon?`Begins ${fmt(eve,{weekday:'long',day:'numeric',month:'long'})} at sunset, ${ss}`:`Begins ${eve.toLocaleDateString('en-GB',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short',year:'numeric'})} at sunset<span class="nh-l">Sunset: ${ss}</span>`)
       +(nx[1]==='Passover'?'<span class="nh-l nh-svc">Passover service begins at 7:00 pm</span>':'');
-  }else{el('next-hd').textContent='Dates to be added';el('next-hd-t').textContent='The next year\'s Holy Days will be listed here.'}
+    el('next-hd-m').innerHTML=picLine(nx[1]);   // one line on what the day pictures, with the booklet
+  }else{el('next-hd').textContent='Dates to be added';el('next-hd-t').textContent='The next year\'s Holy Days will be listed here.';el('next-hd-m').innerHTML=''}
   // the line above the welcome
   // the gold box above the welcome: today's date in Hong Kong, and what today is
   const eveOf=!after&&ALLHD.find(h=>+add(D(h[0]),-1)===+today),tonight=hm(sunset(today));
@@ -1689,7 +1781,7 @@ el('subjects').addEventListener('change',e=>{const p=e.target.dataset.s;if(!p)re
 document.getElementById('chips').innerHTML=[`<button class="chip" type="button" data-i="-1" aria-pressed="true">${T('All','全部')}</button>`,...SUBJ.map((g,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="false">${g.en}</button>`)].join('');
 document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;subj=+b.dataset.i;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));drawStudies()});
 document.getElementById('q').addEventListener('input',drawStudies);
-for(const id of['subjects','roll','quiz-body'])for(const ev of['click','auxclick'])el(id).addEventListener(ev,e=>{const a=e.target.closest('a[data-p]');if(!a)return;const card=a.closest('.study'),bt=card?card.querySelector('b'):a.querySelector('b');store.set('m-study',{p:a.dataset.p,t:(bt||a).textContent,g:a.dataset.g||(card?card.dataset.g:''),at:Date.now()});
+for(const id of['subjects','roll','quiz-body','gs-res'])for(const ev of['click','auxclick'])el(id).addEventListener(ev,e=>{const a=e.target.closest('a[data-p]');if(!a)return;const card=a.closest('.study'),bt=card?card.querySelector('b'):a.querySelector('b');store.set('m-study',{p:a.dataset.p,t:(bt||a).textContent,g:a.dataset.g||(card?card.dataset.g:''),at:Date.now()});
   const R=mapOf('m-read');R[a.dataset.p]=Date.now();store.set('m-read',R);keep()});
 
 /* ---------- the pop-up for entering announcements ---------- */
@@ -2047,6 +2139,33 @@ document.getElementById('again').addEventListener('click',()=>{clearForm();el('r
 const hdService=(date,when='')=>{const v=SVC[date];
   return v&&(v.time||v.place)?`<p class="sv"><b>Service${when}</b> ${esc([v.time,v.place||SERVICE.place].filter(Boolean).join(' · '))}</p>`:''};
 let yr=today.getUTCFullYear()>=2028?2028:2027;
+/* Leave planner. A Holy Day on a Monday to Friday that is not a Hong Kong general holiday is a working day, so a day of leave.
+   The general holidays: 2027 from the Government's gazetted list; 2028 is not yet gazetted, so those dates are the expected ones (Easter Monday falls on the Last Day of Unleavened Bread). */
+const HK_HOL={'2027-01-01':'New Year’s Day','2027-02-06':'Lunar New Year','2027-02-08':'Lunar New Year','2027-02-09':'Lunar New Year','2027-03-26':'Good Friday','2027-03-27':'the day after Good Friday','2027-03-29':'Easter Monday','2027-04-05':'Ching Ming Festival','2027-05-01':'Labour Day','2027-05-13':'the Birthday of the Buddha','2027-06-09':'Tuen Ng Festival','2027-07-01':'HKSAR Establishment Day','2027-09-16':'the day after the Mid-Autumn Festival','2027-10-01':'National Day','2027-10-08':'Chung Yeung Festival','2027-12-25':'Christmas Day','2027-12-27':'the second weekday after Christmas Day',
+ '2028-04-04':'Ching Ming Festival','2028-04-14':'Good Friday','2028-04-15':'the day after Good Friday','2028-04-17':'Easter Monday','2028-05-01':'Labour Day','2028-10-02':'the day after National Day','2028-10-04':'the day after the Mid-Autumn Festival','2028-10-26':'Chung Yeung Festival'};
+const HOL_SURE={2027:true,2028:false};
+// every Holy Day of a year, and every day of the Feast, with whether it is a working day. The Passover is not listed: its service is in the evening.
+function leaveFor(y){const out=[];
+  for(const h of HD[y]){if(h[1]==='Passover'||h[1]==='Last Great Day')continue;   // the Last Great Day is counted with the Feast
+    const n=h[1]==='Feast of Tabernacles'?8:1;
+    for(let k=0;k<n;k++){const d=add(D(h[0]),k),wd=d.getUTCDay(),hol=HK_HOL[iso(d)];
+      out.push({d,name:n===8?(k===7?'Last Great Day':'Feast of Tabernacles'):h[1],feast:n===8,holy:n===1||k===0||k===7,work:wd>=1&&wd<=5&&!hol,r:wd===6?'sab':wd===0?'sun':hol?'hol':'',hol,sure:!!HOL_SURE[y]})}}
+  return out}
+const lvWhy=(e,subj)=>e.r==='sab'?`${subj} falls on the Sabbath.`:e.r==='sun'?`${subj} falls on a Sunday.`:e.r==='hol'?`${subj} is ${e.sure?'':'expected to be '}a public holiday (${e.hol}).`:'';
+const lvDate=d=>fmt(d,{weekday:'long',day:'numeric',month:'long'});
+function drawLeave(){const LV=leaveFor(yr),W=LV.filter(e=>e.work),F=W.filter(e=>e.feast),n=W.length,items=[];
+  for(const e of W){if(e.feast){if(e===F[0])items.push(`<li><b>${fmt(F[0].d,{weekday:'long',day:'numeric'})} to ${lvDate(F[F.length-1].d)}</b>, the Feast of Tabernacles${F.some(x=>x.name==='Last Great Day')?' and the Last Great Day':''}: ${F.length} days</li>`)}
+    else items.push(`<li><b>${lvDate(e.d)}</b>, ${e.name}: 1 day</li>`)}
+  const pass=HD[yr].find(h=>h[1]==='Passover');
+  const none=[pass?`Passover, ${fmt(add(D(pass[0]),-1),{weekday:'long'})} evening (an evening service)`:'',
+    ...LV.filter(e=>e.holy&&!e.work).map(e=>`${e.feast?(e.name==='Last Great Day'?'the Last Great Day':'the first day of the Feast'):e.name}, ${lvDate(e.d)}${e.r==='sab'?' (the Sabbath)':e.r==='hol'?` (${e.sure?'':'expected to be '}a public holiday, ${e.hol})`:''}`)].filter(Boolean);
+  const sat=LV.filter(e=>e.holy&&e.r==='sab');
+  el('leave').innerHTML=`<h2>Leave to book in ${yr}</h2><p class="lsum">${n} working day${n===1?'':'s'} of leave cover every Holy Day and the whole Feast.</p>
+    <ul>${items.join('')}</ul>
+    <p><b>No leave needed:</b> ${none.join('; ')}.</p>
+    ${sat.length?`<p>If you work on Saturdays, add ${sat.length} more: ${sat.map(e=>lvDate(e.d)).join(', ')}.</p>`:''}
+    <p>Counted Monday to Friday, leaving out Hong Kong general holidays.${HOL_SURE[yr]?'':` The Government has not yet gazetted ${yr}'s general holidays, so the public holiday shown is expected, not confirmed.`} Book your leave early.</p>`;
+  el('cal-print-h').textContent=`${yr} · United Church of God, Hong Kong`}
 function drawCal(){
   document.getElementById('years').innerHTML=Object.keys(HD).map(y=>`<button class="chip" type="button" data-y="${y}" aria-pressed="${+y===yr}" style="background:${+y===yr?'var(--gold)':'transparent'};color:${+y===yr?'#1B1606':'#fff'};border-color:rgba(255,255,255,.4)">${y}</button>`).join('');
   const next=[...HD[2027],...HD[2028]].find(h=>D(h[0])>=today);
@@ -2080,10 +2199,23 @@ function drawCal(){
     :r.kind==='ub'?`Seven days, ${fmt(r.d,{weekday:'long',day:'numeric'})} to ${fmt(r.end,{weekday:'long',day:'numeric',month:'long'})}. The first and the last are Holy Days.`
     :r.kind==='fot'?`Eight days, ${fmt(r.d,{weekday:'long',day:'numeric'})} to ${fmt(r.end,{weekday:'long',day:'numeric',month:'long'})}. The first and the last are Holy Days.`
     :`${T(r.h[3],r.h[4])} · ${fmt(r.d,{weekday:'long'})}`;
+  // what each day pictures, with the booklet; for the Feast, days 1 to 7 and then day 8
+  const mean=r=>r.kind==='fot'?`<p class="dmean"><b>Days 1 to 7 picture:</b> ${picCap(PIC['Feast of Tabernacles'])}</p><p class="dmean"><b>Day 8 pictures:</b> ${picCap(PIC['Last Great Day'])} ${bkLink}</p>`
+    :`<p class="dmean"><b>What it pictures:</b> ${picCap(PIC[picKey(r.h[1])])} ${bkLink}</p>`;
+  // the leave line: which of the row's Holy Days fall on a working day, and how many days of leave that is
+  const LV=leaveFor(yr),lvOf=k=>LV.find(e=>iso(e.d)===k),nd=n=>`<b>${n} working day${n===1?'':'s'}</b>`;
+  const leaveLine=r=>{
+    if(r.kind==='pass')return `<p class="dleave"><b>Leave:</b> none needed. The service is on ${fmt(add(r.d,-1),{weekday:'long'})} evening.</p>`;
+    if(r.kind==='fot'){const W=LV.filter(e=>e.feast&&e.work),span=W.length?Math.round((W[W.length-1].d-W[0].d)/864e5)+1:0,E=r.ids.map(lvOf);
+      return `<p class="dleave${W.length?' work':''}"><b>Leave:</b> ${W.length?`${fmt(W[0].d,{weekday:'long',day:'numeric'})} to ${lvDate(W[W.length-1].d)}, ${nd(W.length)}${span>W.length?' (the weekend needs none)':''}.`:'none needed.'}${E[0]&&!E[0].work?' '+lvWhy(E[0],'The first day'):''}${E[1]&&!E[1].work?' '+lvWhy(E[1],'The Last Great Day'):''}</p>`}
+    const E=r.ids.map(lvOf).filter(Boolean),W=E.filter(e=>e.work),N=E.filter(e=>!e.work);
+    if(E.length===1)return W.length?`<p class="dleave work"><b>Leave:</b> ${nd(1)}. It falls on a ${fmt(r.d,{weekday:'long'})}.</p>`:`<p class="dleave"><b>Leave:</b> none needed. ${lvWhy(E[0],'It')}</p>`;
+    return `<p class="dleave${W.length?' work':''}"><b>Leave:</b> ${W.length?`${W.map(e=>lvDate(e.d)).join(' and ')}, ${nd(W.length)}.`:'none needed.'}${N.map(e=>' '+lvWhy(e,lvDate(e.d))).join('')}</p>`};
   document.getElementById('cal').innerHTML=rows.map(r=>{const eve=add(r.d,-1),isNext=next&&r.ids.includes(next[0]),past=r.end<today;
     return `<div class="day${isNext?' next':''}${past?' past':''}${r.feast?' feast':''}${r.holy?' span':''}"><div class="d">${span(r)}</div>
-    <div><h3>${T(r.name,r.zh)}${isNext?`<span class="tag">${T('Next','下一個')}</span>`:''}</h3>${r.sub?`<p class="dsub">${r.sub}</p>`:''}<p>${desc(r)}</p>${r.kind==='ub'?hdService(r.ids[0],' on the first day')+hdService(r.ids[1],' on the last day'):r.kind==='fot'?hdService(r.ids[0],' on the first day')+hdService(r.ids[1],' on the Last Great Day'):hdService(r.ids[0])}</div>
+    <div><h3>${T(r.name,r.zh)}${isNext?`<span class="tag">${T('Next','下一個')}</span>`:''}</h3>${r.sub?`<p class="dsub">${r.sub}</p>`:''}<p>${desc(r)}</p>${r.kind==='ub'?hdService(r.ids[0],' on the first day')+hdService(r.ids[1],' on the last day'):r.kind==='fot'?hdService(r.ids[0],' on the first day')+hdService(r.ids[1],' on the Last Great Day'):hdService(r.ids[0])}${mean(r)}${leaveLine(r)}</div>
     <div class="t"><span class="tt">${r.kind==='pass'?T('Sunset','日落'):T('Begins at sunset','日落開始')}<br><b>${fmt(eve,{weekday:'short',day:'numeric',month:'short'})} · ${hm(sunset(eve))}</b></span></div>${strip(r)}</div>`}).join('');
+  drawLeave();
 }
 document.getElementById('years').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b){yr=+b.dataset.y;drawCal()}});
 document.getElementById('copy-cal').addEventListener('click',async()=>{
@@ -2294,8 +2426,45 @@ document.getElementById('v-giving').addEventListener('click',async e=>{const x=e
 /* ---------- routing ---------- */
 const views=['home','sermons','studies','course','booklets','feast','calendar','contact','camps','giving'];
 let FEAST_ONLY=false;   // true after the Feast word: only the Festival Registration page is shown, whatever the address says
+/* ---------- search the whole site: In Black and White, the booklets, the course and the sermons, from the Search button in the header ---------- */
+const gsDlg=el('gs-dlg');
+function gsOpen(){el('nav').hidden=true;el('menu-btn').setAttribute('aria-expanded','false');if(gsDlg.showModal){if(!gsDlg.open)gsDlg.showModal()}else gsDlg.setAttribute('open','');setTimeout(()=>{el('gs-q').focus();el('gs-q').select()},50)}
+function gsClose(){if(gsDlg.open){if(gsDlg.close)gsDlg.close();else gsDlg.removeAttribute('open')}}
+el('gs-btn').addEventListener('click',gsOpen);el('gs-nav').addEventListener('click',gsOpen);el('gs-x').addEventListener('click',gsClose);
+function gsFind(){const q=el('gs-q').value.trim().toLowerCase().replace(/\s+/g,' '),res=el('gs-res');
+  if(q.length<2){res.innerHTML='';el('gs-lede').hidden=false;return}
+  const hit=t=>{const h=t.toLowerCase();return q.split(' ').every(w=>h.includes(w))},MAXN=8,p2=n=>String(n).padStart(2,'0');
+  const studies=[];SUBJ.forEach(g=>g.s.forEach(x=>{if(hit(x[2]+' '+g.en))studies.push(`<li><a href="${MAIN}${x[1]}" data-p="${x[1]}" data-g="${esc(g.en)}"><b>${esc(x[2])}</b><small>${esc(g.en)} · ${esc(x[3])}</small></a></li>`)}));
+  const books=[];BOOKLETS.forEach(g=>g[1].forEach(b=>{if(hit(b[1]+' '+g[0]))books.push(`<li><a href="${BK_AT}${b[0]}" data-b="${b[0]}" target="_blank" rel="noopener"><b>${esc(b[1])}</b><small>${esc(g[0])} · opens on ucg.org</small></a></li>`)}));
+  const lessons=[];LESSONS.forEach((l,i)=>{if(hit(`${l[0]} lesson ${i+1}`))lessons.push(`<li><a href="${MAIN}course/lesson-${p2(i+1)}.html" data-k="${i+1}"><b>${esc(l[0])}</b><small>Lesson ${i+1}</small></a></li>`)});
+  const was=sq;sq=q;const serms=SERM.map((x,i)=>[x,i]).filter(([x])=>sFind(x));sq=was;   // the sermons page's own search, so a speaker, a scripture or a date is found too
+  const sermL=serms.map(([x])=>`<li><button type="button" class="gs-serm" data-t="${esc(x[1])}"><b>${esc(x[1])}</b><small>${esc([x[6],sMeta(x),D(x[0]).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'})].filter(Boolean).join(' · '))}</small></button></li>`);
+  const grp=(h,L,foot)=>L.length?`<section class="gs-grp"><h3>${h} <span>${L.length}</span></h3><ul>${L.slice(0,MAXN).join('')}${L.length>MAXN?`<li class="gs-more">and ${L.length-MAXN} more. Add a word to narrow it down.</li>`:''}</ul>${foot||''}</section>`:'';
+  const n=studies.length+books.length+lessons.length+sermL.length;el('gs-lede').hidden=true;
+  res.innerHTML=n?grp('In Black and White',studies)+grp('Booklets',books)+grp('Bible Correspondence Course',lessons)+grp('Sermons',sermL,`<p class="gs-all"><a href="#sermons" class="gs-serm-all">See these ${serms.length} in the sermons list</a></p>`)
+    :`<p class="gs-none">Nothing found for “${esc(el('gs-q').value.trim())}”. Try one word, such as Sabbath, prophecy or Passover.</p>`}
+el('gs-q').addEventListener('input',gsFind);
+// a sermon chosen here opens the Sermons page with the search already typed in; a study, booklet or lesson opens as it does from its own page and is remembered the same way
+const gsSerm=q=>{el('sq').value=q;sq=q;sk='all';document.querySelectorAll('#schips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k==='all'));drawSerm();gsClose();if(location.hash==='#sermons')scrollTo(0,0);else location.hash='#sermons'};
+for(const ev of['click','auxclick'])el('gs-res').addEventListener(ev,e=>{const a=e.target.closest('a[data-b],a[data-k],button.gs-serm,a.gs-serm-all');if(!a)return;
+  if(a.dataset.b){if(!demo){const B=mapOf('m-bk'),m=B[a.dataset.b]||{};m.o=Date.now();B[a.dataset.b]=m;store.set('m-bk',B);keep()}setTimeout(gsClose,0)}
+  else if(a.dataset.k){const M=mapOf('m-lessons');M[a.dataset.k]=Date.now();store.set('m-lessons',M);keep()}
+  else if(ev==='click'){e.preventDefault();gsSerm(a.dataset.t!=null?a.dataset.t:el('gs-q').value.trim())}});
+
+/* ---------- how to watch online: the steps under the service, with whom to contact if it fails ---------- */
+{const wa=String(PASTOR.whatsapp||'').replace(/\D/g,''),a=el('help-wa'),t=el('help-tel');el('help-time').textContent=SERVICE.time;
+  if(wa){a.href=`https://wa.me/${wa}?text=${encodeURIComponent('Hello, I cannot join the service online. This is ')}`;a.target='_blank';a.rel='noopener'}else a.hidden=true;
+  if(PASTOR.phone){t.href='tel:'+PASTOR.phone.replace(/[^\d+]/g,'');t.textContent=PASTOR.phone;el('help-tel-n').textContent=PASTOR.phoneNote?` (${PASTOR.phoneNote.replace(/^A /,'a ')})`:''}else{t.hidden=true;el('help-tel-n').hidden=true}}
+
+/* ---------- print: the Holy Day calendar, or the Feast schedule, laid out for one sheet ---------- */
+function printPart(cls){const off=()=>document.body.classList.remove('print-cal','print-feast');document.body.classList.add(cls);
+  addEventListener('afterprint',off,{once:true});setTimeout(off,90000);try{window.print()}catch(e){off()}}
+el('print-cal').addEventListener('click',()=>printPart('print-cal'));
+el('fi-print').addEventListener('click',()=>printPart('print-feast'));
+el('feast-print-h').textContent=`Feast of Tabernacles ${FEAST.year} · United Church of God, Hong Kong`;
+
 function route(){const h=location.hash.slice(1),v=FEAST_ONLY?'feast':views.includes(h)?h:'home';
-  views.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
+  views.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));gsClose();
   document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v){a.setAttribute('aria-current','page');document.getElementById('menu-cur').innerHTML=T('Menu','選單')+'<span class="cur"> · '+a.innerHTML+'</span>'}else a.removeAttribute('aria-current')});
   el('pv').hidden=!PREVIEW_TOOLS||v!=='home';if(v!=='home')pvOpen(false);
   if(views.includes(h))scrollTo(0,0);}
