@@ -73,9 +73,10 @@ These numbers are at the top of `store.js` and can be changed there.
 
 ## Emails: registration confirmations and messages
 
-Two kinds of email can go out from the storage, both through Cloudflare's Email Service:
+Three kinds of email can go out from the storage, both through Cloudflare's Email Service:
 
 - Everyone who registers for the Feast gets an email confirming their registration, with a summary of what they entered and their reference number. The registration form asks for an email address and does not send without one.
+- Each registration is also emailed, as it comes in, to the Feast mailbox: the address in `REG_EMAIL`, or `PASTOR_EMAIL` when only that one is set. Replying to it reaches the household.
 - If you choose, each member's message is emailed to the pastor too. Without this, messages are kept and the pastor reads them under the Messages button.
 
 Set these under Variables and Secrets:
@@ -85,9 +86,10 @@ Set these under Variables and Secrets:
 | `EMAIL_FROM` | The sending address, on a domain set up for Cloudflare Email Sending |
 | `EMAIL_ACCOUNT_ID` | The Cloudflare account ID |
 | `EMAIL_API_TOKEN` | An API token allowed to send email |
+| `REG_EMAIL` | Optional. The address each Feast registration is emailed to as it comes in, such as a Festival mailbox. Left out, registrations go to `PASTOR_EMAIL` |
 | `PASTOR_EMAIL` | Optional. The address members' messages are also emailed to |
 
-The first three turn on the confirmation emails. Add `PASTOR_EMAIL` as well to have messages emailed.
+The first three turn on the confirmation emails. Add `REG_EMAIL` to have each registration emailed as it comes in, and `PASTOR_EMAIL` to have messages emailed.
 
 Before any email can go out:
 
