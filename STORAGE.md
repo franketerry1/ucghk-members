@@ -6,7 +6,7 @@
 
 | What | Who can see it |
 |---|---|
-| Festival registrations | Not kept. Each one is emailed to the Festival coordinator as it comes in, and only a tally of how many are coming (numbers, no names) stays here. With `KEEP_REGISTRATIONS` set to `yes` they are saved too, and only whoever types the pastor's word on the entry screen sees them |
+| Festival registrations | Not kept. Each one is emailed to the Festival coordinator as it comes in. With `KEEP_REGISTRATIONS` set to `yes` they are saved too, and only whoever types the pastor's word on the entry screen sees them |
 | "Send a message" notes from the Contact the pastor page | Only whoever types the pastor's word (the Messages button in the pastor's view) |
 | The speaker for each Sabbath | Every member, on the home page. Entering it needs the pastor's word |
 | The announcements for each Sabbath | Every member, on the home page. Entering them needs the entry code or the pastor's word |
@@ -87,7 +87,7 @@ Set these under Variables and Secrets:
 | `EMAIL_ACCOUNT_ID` | The Cloudflare account ID |
 | `EMAIL_API_TOKEN` | An API token allowed to send email |
 | `REG_EMAIL` | The Festival coordinator's address, where each registration is emailed as it comes in. Left out, registrations go to `PASTOR_EMAIL` |
-| `KEEP_REGISTRATIONS` | Optional. `yes` saves registrations in the database as well, so the pastor sees the list on the site. Left out, they are only emailed and nothing but the tally is kept |
+| `KEEP_REGISTRATIONS` | Optional. `yes` saves registrations in the database as well, so the pastor sees the list on the site. Left out, they are only emailed and nothing is kept |
 | `PASTOR_EMAIL` | Optional. The address members' messages are also emailed to |
 
 The first three turn email on. `REG_EMAIL` (or `PASTOR_EMAIL`) is where registrations go, and without one of them registrations cannot be sent. `PASTOR_EMAIL` also has messages emailed.
